@@ -1,7 +1,7 @@
 import { Resend } from 'resend';
 
 export const RESEND_FROM_EMAIL = process.env.RESEND_INBOX_EMAIL || 'pawan.prajapati@sizesnap.in';
-export const RESEND_FROM_NAME = process.env.RESEND_FROM_NAME || 'Pawan Prajapati';
+export const RESEND_FROM_NAME = process.env.RESEND_FROM_NAME || 'Sizesnap';
 export const DEFAULT_FROM_ADDRESS = `${RESEND_FROM_NAME} <${RESEND_FROM_EMAIL}>`;
 
 let _resendClient: Resend | null = null;

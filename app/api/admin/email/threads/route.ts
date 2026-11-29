@@ -41,18 +41,114 @@ export async function GET(req: NextRequest) {
 
     // If specific thread ID requested, return thread emails/messages
     if (threadId) {
-      const threadRes = await resend.inboxes.threads.get({ inboxId, threadId });
-      const emailsRes = await resend.inboxes.threads.emails.list({ inboxId, threadId });
+      try {
+        const threadRes = await resend.inboxes.threads.get({ inboxId, threadId });
+        if (threadRes.data) {
+          const emailsRes = await resend.inboxes.threads.emails.list({ inboxId, threadId });
+          return NextResponse.json({
+            success: true,
+            thread: threadRes.data,
+            messages: emailsRes.data?.data || [],
+          });
+        }
+      } catch (err) {
+        // Fallback to checking sent transactional email
+      }
+
+      // Check resend.emails for sent emails
+      try {
+        const emailRes = await resend.emails.get(threadId);
+        if (emailRes.data) {
+          const email = emailRes.data;
+          const toList = Array.isArray(email.to) ? email.to : [email.to];
+          return NextResponse.json({
+            success: true,
+            thread: {
+              id: email.id,
+              subject: email.subject || '(No Subject)',
+              from: email.from,
+              to: toList,
+              read: true,
+              received_at: email.created_at,
+              folder: 'sent',
+              email_count: 1,
+            },
+            messages: [
+              {
+                id: email.id,
+                direction: 'outbound',
+                from: email.from,
+                to: toList,
+                subject: email.subject || '(No Subject)',
+                text: email.text || '',
+                html: email.html || (email.text ? `<p style="white-space: pre-wrap;">${email.text}</p>` : ''),
+                received_at: email.created_at,
+                message_id: email.message_id,
+              },
+            ],
+          });
+        }
+      } catch (err: any) {
+        console.error('Email get error:', err);
+      }
+
+      return NextResponse.json(
+        { success: false, error: 'Email or thread not found' },
+        { status: 404 }
+      );
+    }
+
+    // Special handling for "sent" folder to combine inbox sent threads & transactional sent emails
+    if (folder === 'sent') {
+      let inboxSentThreads: any[] = [];
+      try {
+        const threadsRes = await resend.inboxes.threads.list({
+          inboxId,
+          folders: ['sent' as any],
+        });
+        inboxSentThreads = threadsRes.data?.data || [];
+      } catch (err) {
+        console.warn('Could not list inbox sent threads:', err);
+      }
+
+      let sentEmails: any[] = [];
+      try {
+        const emailsRes = await resend.emails.list();
+        const rawEmails = emailsRes.data?.data || [];
+        sentEmails = rawEmails.map((email: any) => ({
+          id: email.id,
+          subject: email.subject || '(No Subject)',
+          from: email.from,
+          to: Array.isArray(email.to) ? email.to : [email.to],
+          read: true,
+          received_at: email.created_at,
+          folder: 'sent',
+          email_count: 1,
+        }));
+      } catch (err) {
+        console.warn('Could not list sent emails:', err);
+      }
+
+      const existingIds = new Set(inboxSentThreads.map((t: any) => t.id));
+      const combined = [
+        ...inboxSentThreads,
+        ...sentEmails.filter((e: any) => !existingIds.has(e.id)),
+      ];
+
+      combined.sort(
+        (a, b) => new Date(b.received_at).getTime() - new Date(a.received_at).getTime()
+      );
 
       return NextResponse.json({
         success: true,
-        thread: threadRes.data,
-        messages: emailsRes.data?.data || [],
+        inboxEmail: RESEND_FROM_EMAIL,
+        inboxId,
+        threads: combined,
       });
     }
 
-    // List threads in folder
-    const validFolder = folder === 'trash' ? 'trash' : folder === 'sent' ? 'sent' : 'inbox';
+    // List threads in inbox or trash folder
+    const validFolder = folder === 'trash' ? 'trash' : 'inbox';
     const threadsRes = await resend.inboxes.threads.list({
       inboxId,
       folders: [validFolder as any],
@@ -95,29 +191,41 @@ export async function POST(req: NextRequest) {
     const inboxId = await getTargetInboxId();
 
     if (action === 'mark_read') {
-      await resend.inboxes.threads.update({
-        inboxId,
-        threadId,
-        read: true,
-      });
+      try {
+        await resend.inboxes.threads.update({
+          inboxId,
+          threadId,
+          read: true,
+        });
+      } catch (err) {
+        // Ignored for non-thread emails
+      }
       return NextResponse.json({ success: true, message: 'Marked as read' });
     }
 
     if (action === 'move_folder') {
       const targetFolder = folder === 'trash' ? 'trash' : 'inbox';
-      await resend.inboxes.threads.update({
-        inboxId,
-        threadId,
-        folder: targetFolder,
-      });
+      try {
+        await resend.inboxes.threads.update({
+          inboxId,
+          threadId,
+          folder: targetFolder,
+        });
+      } catch (err) {
+        // Ignored for non-thread emails
+      }
       return NextResponse.json({ success: true, message: `Moved to ${targetFolder}` });
     }
 
     if (action === 'delete') {
-      await resend.inboxes.threads.remove({
-        inboxId,
-        threadId,
-      });
+      try {
+        await resend.inboxes.threads.remove({
+          inboxId,
+          threadId,
+        });
+      } catch (err) {
+        // Ignored for non-thread emails
+      }
       return NextResponse.json({ success: true, message: 'Thread deleted permanently' });
     }
 

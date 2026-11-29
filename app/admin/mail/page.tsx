@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 
 const SENDER_EMAIL = 'pawan.prajapati@sizesnap.in';
-const SENDER_NAME = 'Pawan Prajapati';
+const SENDER_NAME = 'Sizesnap';
 
 interface ThreadSummary {
   id: string;
@@ -186,7 +186,10 @@ export default function MailPage() {
       setAlert({ type: 'success', text: `Email sent to ${composeTo}!` });
       setComposeOpen(false);
       setComposeTo(''); setComposeSubject(''); setComposeBody(''); setInReplyTo(undefined);
-      if (activeFolder === 'sent') loadThreads('sent');
+      if (activeFolder === 'sent') {
+        loadThreads('sent');
+        setTimeout(() => loadThreads('sent'), 1000);
+      }
     } catch (err: any) {
       setAlert({ type: 'error', text: err.message || 'Failed to send' });
     } finally {
@@ -196,10 +199,13 @@ export default function MailPage() {
 
   const openReply = (thread: ThreadSummary, lastMsg?: ThreadEmailMessage) => {
     const sub = (thread.subject || '').startsWith('Re:') ? thread.subject || '' : `Re: ${thread.subject || ''}`;
-    setComposeTo(lastMsg?.from || thread.from || '');
+    const replyTarget = activeFolder === 'sent'
+      ? (thread.to?.[0] || lastMsg?.to?.[0] || '')
+      : (lastMsg?.from || thread.from || '');
+    setComposeTo(replyTarget);
     setComposeSubject(sub);
     setInReplyTo(lastMsg?.message_id || thread.id);
-    setComposeBody(`\n\n--- Original Message ---\nFrom: ${lastMsg?.from || thread.from}\nDate: ${formatFullDate(lastMsg?.received_at || thread.received_at)}\n\n${lastMsg?.text || ''}`);
+    setComposeBody(`\n\n--- Original Message ---\nFrom: ${lastMsg?.from || thread.from}\nTo: ${(lastMsg?.to || thread.to)?.join(', ')}\nDate: ${formatFullDate(lastMsg?.received_at || thread.received_at)}\n\n${lastMsg?.text || ''}`);
     setComposeOpen(true);
     setComposeMinimized(false);
   };
@@ -284,8 +290,8 @@ export default function MailPage() {
             <Mail className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-slate-900 leading-tight">Email</h1>
-            <p className="text-xs text-slate-500 leading-none mt-0.5">{SENDER_EMAIL}</p>
+            <h1 className="text-lg font-bold text-slate-900 leading-tight">Email Webmail</h1>
+            <p className="text-xs text-slate-500 leading-none mt-0.5">{SENDER_NAME} &lt;{SENDER_EMAIL}&gt;</p>
           </div>
         </div>
 
@@ -405,7 +411,7 @@ export default function MailPage() {
                   const senderDisplay = activeFolder === 'sent'
                     ? (thread.to?.[0] || 'Recipient')
                     : (thread.from?.split('<')[0].trim() || thread.from || 'Unknown');
-                  const avatarKey = thread.from || 'U';
+                  const avatarKey = activeFolder === 'sent' ? (thread.to?.[0] || 'R') : (thread.from || 'U');
 
                   return (
                     <button
@@ -507,22 +513,28 @@ export default function MailPage() {
                   </div>
                 </div>
 
-                {/* Sender meta */}
+                {/* Sender / Recipient meta */}
                 <div className="flex items-center gap-2.5">
-                  <div className={`w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0 ${getAvatarColor(selectedThread.from || 'U')}`}>
-                    {getInitials(selectedThread.from || 'Unknown')}
+                  <div className={`w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0 ${
+                    getAvatarColor(activeFolder === 'sent' ? (selectedThread.to?.[0] || 'R') : (selectedThread.from || 'U'))
+                  }`}>
+                    {getInitials(activeFolder === 'sent' ? (selectedThread.to?.[0] || 'Recipient') : (selectedThread.from || 'Unknown'))}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-sm font-semibold text-slate-900">
-                        {selectedThread.from?.split('<')[0].trim() || selectedThread.from}
+                        {activeFolder === 'sent'
+                          ? `To: ${selectedThread.to?.join(', ')}`
+                          : (selectedThread.from?.split('<')[0].trim() || selectedThread.from)}
                       </span>
-                      <span className="text-xs text-slate-400 font-mono">
-                        {selectedThread.from?.match(/<(.+)>/)?.[1] || ''}
-                      </span>
+                      {activeFolder !== 'sent' && (
+                        <span className="text-xs text-slate-400 font-mono">
+                          {selectedThread.from?.match(/<(.+)>/)?.[1] || ''}
+                        </span>
+                      )}
                     </div>
                     <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                      <span>To: {selectedThread.to?.join(', ')}</span>
+                      <span>{activeFolder === 'sent' ? `From: ${selectedThread.from || `${SENDER_NAME} <${SENDER_EMAIL}>`}` : `To: ${selectedThread.to?.join(', ')}`}</span>
                       <span>·</span>
                       <Clock className="w-3 h-3" />
                       <span>{formatFullDate(selectedThread.received_at)}</span>
@@ -554,7 +566,7 @@ export default function MailPage() {
                         <div className={`w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold shrink-0 ${
                           msg.direction === 'outbound' ? 'bg-indigo-600' : getAvatarColor(msg.from)
                         }`}>
-                          {msg.direction === 'outbound' ? 'PP' : getInitials(msg.from)}
+                          {msg.direction === 'outbound' ? getInitials(SENDER_NAME) : getInitials(msg.from)}
                         </div>
                         <div className="flex-1 min-w-0">
                           <span className="text-xs font-semibold text-slate-900">
@@ -601,10 +613,12 @@ export default function MailPage() {
                   className="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 hover:shadow-sm transition-all cursor-pointer text-left group"
                 >
                   <div className="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center shrink-0">
-                    <span className="text-white text-[10px] font-bold">PP</span>
+                    <span className="text-white text-[10px] font-bold">{getInitials(SENDER_NAME)}</span>
                   </div>
                   <span className="text-sm text-slate-400 group-hover:text-slate-500 flex-1">
-                    Click to reply to {selectedThread.from?.split('<')[0].trim() || 'this email'}...
+                    {activeFolder === 'sent'
+                      ? `Click to send another email to ${selectedThread.to?.[0] || 'recipient'}...`
+                      : `Click to reply to ${selectedThread.from?.split('<')[0].trim() || 'this email'}...`}
                   </span>
                   <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-indigo-400 transition-colors" />
                 </button>

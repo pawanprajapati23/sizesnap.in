@@ -571,10 +571,18 @@ export default function MailPage() {
                       </div>
 
                       {msg.html ? (
-                        <div
-                          className="prose prose-sm max-w-none text-slate-800 leading-relaxed [&_a]:text-indigo-600 [&_img]:max-w-full overflow-x-auto text-sm"
-                          style={{ colorScheme: 'light', backgroundColor: 'white', color: '#1e293b' }}
-                          dangerouslySetInnerHTML={{ __html: msg.html }}
+                        <iframe
+                          srcDoc={`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light only"><style>*{color-scheme:light only!important;}body{margin:0;padding:8px;font-family:sans-serif;background:#fff!important;color:#1e293b!important;}img{max-width:100%;height:auto;}a{color:#4f46e5;}@media(prefers-color-scheme:dark){body{background:#fff!important;color:#1e293b!important;}}</style></head><body>${msg.html}</body></html>`}
+                          className="w-full border-0 overflow-hidden"
+                          style={{ minHeight: '200px', height: 'auto', colorScheme: 'light' }}
+                          onLoad={(e) => {
+                            const iframe = e.currentTarget;
+                            if (iframe.contentDocument?.body) {
+                              iframe.style.height = iframe.contentDocument.body.scrollHeight + 32 + 'px';
+                            }
+                          }}
+                          sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                          title="Email content"
                         />
                       ) : (
                         <p className="text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">

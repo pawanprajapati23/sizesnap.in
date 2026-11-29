@@ -573,6 +573,7 @@ export default function MailPage() {
                       {msg.html ? (
                         <div
                           className="prose prose-sm max-w-none text-slate-800 leading-relaxed [&_a]:text-indigo-600 [&_img]:max-w-full overflow-x-auto text-sm"
+                          style={{ colorScheme: 'light', backgroundColor: 'white', color: '#1e293b' }}
                           dangerouslySetInnerHTML={{ __html: msg.html }}
                         />
                       ) : (

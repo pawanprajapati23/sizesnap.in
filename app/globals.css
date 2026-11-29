@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+/* Force Tailwind v4 dark-mode to only activate with an explicit .dark class,
+   NOT via the OS/browser "prefers-color-scheme: dark" media query.
+   This keeps the admin panel always in light mode regardless of system theme. */
+@variant dark (&:where(.dark, .dark *));

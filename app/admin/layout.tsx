@@ -100,7 +100,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <AdminGuard>
-      <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans antialiased">
+      <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans antialiased" style={{ colorScheme: 'light' }}>
         {/* Top Bar Contract: Zone 1 (Brand + Breadcrumb), Zone 2 (Spacer/Context), Zone 3 (Primary Actions) */}
         <header className="sticky top-0 z-40 h-14 w-full bg-white border-b border-slate-200">
           <div className="flex h-full items-center justify-between gap-8 px-4 sm:px-6">

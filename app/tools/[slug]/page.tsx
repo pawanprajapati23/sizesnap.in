@@ -172,11 +172,31 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
     };
   }
 
+  const baseTitle = `${tool.name} Online Free`;
+  const seoTitle = baseTitle.length <= 49 ? `${baseTitle} | SizeSnap` : baseTitle;
+  const rawDesc = tool.shortDescription
+    ? `${tool.shortDescription} Use ${tool.name} online free — fast, accurate, 100% private in your browser with zero sign-up.`
+    : `Use SizeSnap ${tool.name} online for free. Fast, accurate, 100% browser-side ${tool.categoryTitle.toLowerCase()} with zero uploads or watermarks.`;
+  const seoDesc = rawDesc.length > 158 ? rawDesc.slice(0, 155).trimEnd() + '...' : rawDesc;
+
   return {
-    title: `${tool.name} Online Free | SizeSnap`,
-    description: tool.shortDescription || `Use SizeSnap ${tool.name} online for free. Fast, high-quality, privacy-focused image and document processing without watermark.`,
+    title: seoTitle,
+    description: seoDesc,
+    keywords: Array.from(new Set([
+      ...(tool.keywords || []),
+      ...(tool.aliases || []),
+      `${tool.name.toLowerCase()} online`,
+      `free ${tool.name.toLowerCase()}`,
+    ])),
     alternates: {
       canonical: `https://www.sizesnap.in/tools/${tool.slug}`,
+    },
+    openGraph: {
+      title: seoTitle,
+      description: seoDesc,
+      url: `https://www.sizesnap.in/tools/${tool.slug}`,
+      siteName: 'SizeSnap',
+      type: 'website',
     },
   };
 }
@@ -548,7 +568,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
         <ToolSeoContent
           title={tool.name}
           subtitle={`Category: ${tool.categoryTitle} | Processing Mode: ${tool.processingType === 'server' ? 'Secure Server' : '100% Client-Side Private'}`}
-          description={tool.shortDescription || `SizeSnap ${tool.name} is a high-speed, free online utility designed to streamline your daily workflow with accuracy and privacy.`}
+          description={`${tool.shortDescription || `SizeSnap ${tool.name} is a fast, free online ${tool.categoryTitle.toLowerCase()} utility built for Indian students, developers, and professionals.`} Ideal when searching for ${targetKeywords.slice(0, 4).join(', ')}. Every action runs instantaneously inside your browser with deterministic output, zero registration, and zero file uploads.`}
           howToSteps={howToSteps}
           features={toolFeatures}
           faqs={toolFaqs}

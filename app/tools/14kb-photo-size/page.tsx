@@ -3,9 +3,9 @@ import type { Metadata } from 'next';
 import { ExactKbPage } from '@/components/templates/ExactKbPage';
 
 export const metadata: Metadata = {
-  title: '14 KB Photo Size - Resize Image to 14KB (JPG Compressor) | SizeSnap',
+  title: '14 KB Photo Size Converter - Resize Image to 14KB Free',
   description:
-    'Compress image to 14KB online for free. Resize photo and signature to exact 14 KB JPG format for SSC, UPSC, and government job portals without blur or rejection. 100% private.',
+    'Resize photo or signature to exact 14 KB JPG online free in 2 seconds. Zero blur, accepted on SSC, UPSC & Sarkari exam portals. 100% private in browser.',
   keywords: [
     '14 kb photo size',
     '14kb photo size',

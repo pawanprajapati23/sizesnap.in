@@ -7,6 +7,9 @@ import { ArrowLeft, Mail, Clock, ShieldAlert } from 'lucide-react';
 export const metadata = {
   title: 'Contact Us & Support - SizeSnap',
   description: 'Get in touch with the SizeSnap team and owner Pawan Prajapati for support, feature suggestions, or feedback.',
+  alternates: {
+    canonical: 'https://www.sizesnap.in/contact',
+  },
 };
 
 export default function ContactPage() {

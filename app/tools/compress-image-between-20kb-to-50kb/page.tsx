@@ -72,7 +72,7 @@ export default function CompressImageBetween20KbTo50KbPage() {
       description="Compress your photo and JPEG images strictly between 20KB and 50KB. Pre-configured with the golden 35KB target to guarantee 100% acceptance on SSC, UPSC, Police, and government application portals."
       breadcrumbs={[
         { name: 'Home', url: '/' },
-        { name: 'Compress Image', url: '/category/compress' },
+        { name: 'Compress Image', url: '/compress-image' },
         { name: 'Between 20KB to 50KB', url: '/tools/compress-image-between-20kb-to-50kb' },
       ]}
       relatedSlugs={RELATED_SLUGS}

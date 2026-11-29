@@ -594,9 +594,9 @@ export const BUILTIN_ARTICLES: Article[] = [
 <h2>Explore More Student Tools on SizeSnap</h2>
 <ul>
   <li>Convert individual semester SGPA scores using our <a href="/sgpa-to-percentage">SGPA to Percentage Calculator</a>.</li>
-  <li>Calculate overall semester marks using our <a href="/marks-percentage-calculator">Marks Percentage Calculator</a>.</li>
-  <li>Worried about exam eligibility? Use our <a href="/attendance-calculator">75% Attendance Calculator</a> to see how many classes you can afford to miss safely.</li>
-  <li>Convert general ratios and scores with our <a href="/percentage-calculator">All-in-One Percentage Calculator</a>.</li>
+  <li>Calculate overall semester marks using our <a href="/tools/marks-percentage-calculator">Marks Percentage Calculator</a>.</li>
+  <li>Worried about exam eligibility? Use our <a href="/tools/attendance-calculator">75% Attendance Calculator</a> to see how many classes you can afford to miss safely.</li>
+  <li>Convert general ratios and scores with our <a href="/tools/percentage-calculator">All-in-One Percentage Calculator</a>.</li>
 </ul>
 
 <h2>Conclusion</h2>
@@ -1041,8 +1041,8 @@ export const BUILTIN_ARTICLES: Article[] = [
 <h2>Explore Related Calculators</h2>
 <ul>
   <li>Engineering student? Read our <a href="/blog/aktu-cgpa-to-percentage-formula-conversion-guide">AKTU CGPA Conversion Guide</a>.</li>
-  <li>Calculate aggregate semester percentages using our <a href="/marks-percentage-calculator">Marks Percentage Calculator</a>.</li>
-  <li>Plan study schedules with our <a href="/study-hours-calculator">Study Hours Planner</a>.</li>
+  <li>Calculate aggregate semester percentages using our <a href="/tools/marks-percentage-calculator">Marks Percentage Calculator</a>.</li>
+  <li>Plan study schedules with our <a href="/tools/study-hours-calculator">Study Hours Planner</a>.</li>
 </ul>
 
 <h2>Conclusion</h2>
@@ -1079,7 +1079,7 @@ export const BUILTIN_ARTICLES: Article[] = [
 
 <div style="background-color: #EEF1FB; border-left: 4px solid #414FA8; padding: 20px; margin: 24px 0; border-radius: 6px;">
   <h3 style="margin: 0 0 8px 0; color: #414FA8; font-size: 1.25rem;">⚡ Instant Attendance Calculator:</h3>
-  <p style="margin: 0; color: #1F2937;">Want to know exactly how many classes you can skip right now without dropping below 75%? Or how many consecutive classes you must attend to recover from a shortage? Use our free <a href="/attendance-calculator" style="color: #414FA8; text-decoration: underline; font-weight: bold;">SizeSnap College Attendance Calculator</a>.</p>
+  <p style="margin: 0; color: #1F2937;">Want to know exactly how many classes you can skip right now without dropping below 75%? Or how many consecutive classes you must attend to recover from a shortage? Use our free <a href="/tools/attendance-calculator" style="color: #414FA8; text-decoration: underline; font-weight: bold;">SizeSnap College Attendance Calculator</a>.</p>
 </div>
 
 <h2>The Mathematical Formula for Attendance</h2>
@@ -1122,7 +1122,7 @@ You must attend the next <strong>25 classes in a row</strong> to climb back to 7
 </ol>
 
 <h2>Conclusion</h2>
-<p>Never let attendance stress jeopardize your final grades. Keep track of your numbers with our <a href="/attendance-calculator">75% Attendance Calculator</a> and balance your academic life effectively.</p>
+<p>Never let attendance stress jeopardize your final grades. Keep track of your numbers with our <a href="/tools/attendance-calculator">75% Attendance Calculator</a> and balance your academic life effectively.</p>
 `,
   },
   {
@@ -2326,7 +2326,7 @@ Yes, religious headgear (such as a turban or hijab) is permitted, provided it do
     seoTitle: "SSC Live Photo Capture Error Fix & Signature Size 10KB-20KB (2026) | ssc.gov.in",
     seoDescription: "Fix SSC live photo capture errors (Face Not Detected, Camera Permission Blocked) on mobile/PC and resize signature to exact 10KB-20KB (14KB sweet spot) for ssc.gov.in.",
     canonicalUrl: "https://www.sizesnap.in/blog/ssc-live-photo-capture-signature-upload-error-fix-2026",
-    relatedTools: ["14kb-photo-size", "compress-image-between-10kb-to-20kb", "ssc-photo-signature-resizer", "passport-photo-maker", "white-background-passport-photo"],
+    relatedTools: ["14kb-photo-size", "compress-image-between-10kb-to-20kb", "photo-and-signature-joiner", "passport-photo-maker", "white-background-passport-photo"],
     relatedArticles: ["ssc-cgl-photo-size-name-date-guidelines-2026", "ssc-chsl-photo-signature-size-guidelines-2026", "how-to-resize-signature-to-10kb-20kb-online"],
     officialSources: [{"name": "Staff Selection Commission Official Portal", "url": "https://ssc.gov.in"}],
     examYear: "2026",
@@ -2374,7 +2374,7 @@ Yes, religious headgear (such as a turban or hijab) is permitted, provided it do
 
 <div style="background-color: #EEF2FF; border-left: 4px solid #414FA8; padding: 16px; margin: 24px 0; border-radius: 4px;">
   <p style="margin: 0; font-weight: bold; color: #1E1B4B;">⚡ Instant Fix for SSC Signature Resizing:</p>
-  <p style="margin: 6px 0 0 0; color: #312E81;">SSC servers strictly reject signatures below 10KB or above 20KB. Resize your signature instantly to the golden 14KB target using the <a href="/tools/14kb-photo-size" style="color: #414FA8; font-weight: bold; text-decoration: underline;">SizeSnap 14KB Photo &amp; Signature Resizer</a> or explore our dedicated <a href="/tools/ssc-photo-signature-resizer" style="color: #414FA8; font-weight: bold; text-decoration: underline;">SSC Photo &amp; Signature Resizer Tool</a>.</p>
+  <p style="margin: 6px 0 0 0; color: #312E81;">SSC servers strictly reject signatures below 10KB or above 20KB. Resize your signature instantly to the golden 14KB target using the <a href="/tools/14kb-photo-size" style="color: #414FA8; font-weight: bold; text-decoration: underline;">SizeSnap 14KB Photo &amp; Signature Resizer</a> or explore our dedicated <a href="/exams/ssc-photo-signature-resizer" style="color: #414FA8; font-weight: bold; text-decoration: underline;">SSC Photo &amp; Signature Resizer Tool</a>.</p>
 </div>
 
 <h2>Common SSC Live Photo Errors &amp; Step-by-Step Fixes</h2>

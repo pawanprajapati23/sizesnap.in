@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { Navbar } from '@/components/Navbar';
 import { HeroQuickDropzone } from '@/components/HeroQuickDropzone';
 import { ToolDirectory } from '@/components/ToolDirectory';
@@ -7,6 +8,12 @@ import { Footer } from '@/components/Footer';
 import FAQSection from '@/components/FAQSection';
 
 export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: 'https://www.sizesnap.in/',
+  },
+};
 
 export default function HomePage() {
   return (

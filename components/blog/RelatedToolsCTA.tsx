@@ -18,7 +18,7 @@ export default function RelatedToolsCTA({ toolSlugs }: { toolSlugs: string[] }) 
             <p className="text-sm text-gray-500 line-clamp-1">{tool.shortDescription || tool.shortDesc}</p>
           </div>
           <Link
-            href={`/tools/${tool.slug}`}
+            href={tool.route || `/tools/${tool.slug}`}
             className="flex-shrink-0 ml-4 px-5 py-2 bg-[#EEF1FB] text-[#414FA8] text-sm font-semibold rounded-lg hover:bg-[#414FA8] hover:text-white transition-colors"
           >
             Use Tool

@@ -3,9 +3,9 @@ import type { Metadata } from 'next';
 import { ExactKbPage } from '@/components/templates/ExactKbPage';
 
 export const metadata: Metadata = {
-  title: '110KB Photo Size - Resize Image to 110KB (Exact KB) Online Free | SizeSnap',
+  title: '110 KB Photo Size Converter - Resize Image to 110KB Free',
   description:
-    'Convert and resize photo to exact 110KB (under 110 KB) online for free without blur. Instant 110 KB photo converter for banking, IBPS, police & govt recruitment forms. 100% private.',
+    'Convert and resize photo to exact 110 KB JPG online free without blur. Ideal 110kb photo size converter for IBPS, banking, police & govt portals.',
   keywords: [
     '110 kb photo size',
     '110kb photo size',

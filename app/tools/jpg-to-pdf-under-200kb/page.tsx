@@ -78,7 +78,7 @@ export default function JpgToPdfUnder200KbPage() {
       description="Turn your JPG, JPEG, and PNG images into an official PDF document strictly under 200 KB. Optimized for Indian recruitment exams (SSC, UPSC, RRB), marksheet uploads, and certificate submissions."
       breadcrumbs={[
         { name: 'Home', url: '/' },
-        { name: 'PDF Tools', url: '/category/pdf' },
+        { name: 'PDF Tools', url: '/pdf-tools' },
         { name: 'JPG to PDF Under 200 KB', url: '/tools/jpg-to-pdf-under-200kb' },
       ]}
       relatedSlugs={RELATED_SLUGS}

@@ -7,6 +7,9 @@ import { ArrowLeft, FileText } from 'lucide-react';
 export const metadata = {
   title: 'Terms of Service | SizeSnap',
   description: 'Read the Terms of Service for using SizeSnap. Understand your rights and responsibilities while using our free online image and PDF processing tools.',
+  alternates: {
+    canonical: 'https://www.sizesnap.in/terms',
+  },
 };
 
 export default function TermsPage() {

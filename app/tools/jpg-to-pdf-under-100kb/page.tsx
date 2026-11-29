@@ -77,7 +77,7 @@ export default function JpgToPdfUnder100KbPage() {
       description="Convert your JPG, JPEG, and PNG images into a compact PDF document strictly under 100 KB. Optimized for National Scholarship Portal (NSP), college admissions, and government verification forms."
       breadcrumbs={[
         { name: 'Home', url: '/' },
-        { name: 'PDF Tools', url: '/category/pdf' },
+        { name: 'PDF Tools', url: '/pdf-tools' },
         { name: 'JPG to PDF Under 100 KB', url: '/tools/jpg-to-pdf-under-100kb' },
       ]}
       relatedSlugs={RELATED_SLUGS}

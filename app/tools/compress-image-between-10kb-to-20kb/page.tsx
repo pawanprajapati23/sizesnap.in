@@ -67,7 +67,7 @@ export default function CompressImageBetween10KbTo20KbPage() {
       description="Resize your signature and photos strictly between 10KB and 20KB. Pre-set to 15KB to guarantee 100% acceptance on SSC, UPSC, Banking, and Police recruitment forms without losing stroke clarity."
       breadcrumbs={[
         { name: 'Home', url: '/' },
-        { name: 'Compress Image', url: '/category/compress' },
+        { name: 'Compress Image', url: '/compress-image' },
         { name: 'Between 10KB to 20KB', url: '/tools/compress-image-between-10kb-to-20kb' },
       ]}
       relatedSlugs={RELATED_SLUGS}

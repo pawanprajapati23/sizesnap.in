@@ -23,9 +23,9 @@ import {
 import { WhatsAppShareButton } from '@/components/WhatsAppShareButton';
 
 export const metadata: Metadata = {
-  title: 'Compress PDF to 140KB Online Free - 140 KB PDF Converter & Resizer | SizeSnap',
+  title: 'Compress PDF to 140KB Online Free - 140 KB PDF Resizer',
   description:
-    'Compress and resize PDF to exact 140KB (under 140 KB) online for free. Keep scanned marksheets & certificates crystal clear for SSC, UPSC, BPSC & govt portals. 100% private.',
+    'Compress and resize PDF under 140 KB online free without losing text clarity. Instant 140kb PDF converter for SSC, UPSC, BPSC & govt portals.',
   keywords: [
     'compress pdf to 140kb',
     'compress pdf to 140kb online free',

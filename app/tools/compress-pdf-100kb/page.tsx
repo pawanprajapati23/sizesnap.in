@@ -19,9 +19,9 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Compress PDF to 100KB Online Free - 100 KB PDF Converter & Resizer | SizeSnap',
+  title: 'Compress PDF to 100KB Online Free - 100 KB PDF Resizer',
   description:
-    'Compress PDF to exact 100KB or under 100KB online for free without losing text clarity. Ideal for National Scholarship Portal (NSP), college admissions, court portals, and job applications. 100% private in browser.',
+    'Compress PDF under 100 KB online free with crisp, readable text. Instant 100kb PDF converter for NSP scholarship, admissions & govt portals.',
   keywords: [
     'compress pdf to 100kb',
     'pdf resize 100 kb',

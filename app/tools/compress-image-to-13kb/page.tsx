@@ -5,9 +5,9 @@ import { ExactKbPage } from '@/components/templates/ExactKbPage';
 import { ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: '13KB Photo Size - Resize Image to 13KB Online Free | SizeSnap',
+  title: '13 KB Photo Size Converter - Resize Image to 13KB Free',
   description:
-    'Compress photo and signature to exact 13KB online for free. Ideal 13KB photo size maker for SSC, UPSC, State PSC, Police & exam portals without blur. 100% private.',
+    'Compress photo & signature to exact 13 KB JPG online free without blur. Instant 13kb photo resizer for SSC, UPSC, Police & exam forms. 100% private.',
   keywords: [
     '13 kb photo size',
     '13kb photo size',

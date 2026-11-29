@@ -252,6 +252,22 @@ const nextConfig: NextConfig = {
         destination: '/tools/resize-image-3-5cm-4-5cm',
         permanent: true,
       },
+      // Fix historical 404 internal & breadcrumb category links
+      {
+        source: '/category/pdf',
+        destination: '/pdf-tools',
+        permanent: true,
+      },
+      {
+        source: '/category/compress',
+        destination: '/compress-image',
+        permanent: true,
+      },
+      {
+        source: '/tools/ssc-photo-signature-resizer',
+        destination: '/exams/ssc-photo-signature-resizer',
+        permanent: true,
+      },
     ];
   },
   async headers() {

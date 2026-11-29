@@ -10,6 +10,7 @@ interface KbTargetPillsProps {
 
 const IMAGE_PILLS = [
   { label: '10 KB', href: '/tools/compress-image-to-10kb', slug: 'compress-image-to-10kb', badge: 'Signature' },
+  { label: '11 KB', href: '/tools/compress-image-to-11kb', slug: 'compress-image-to-11kb' },
   { label: '12 KB', href: '/tools/compress-image-to-12kb', slug: 'compress-image-to-12kb', badge: 'Trending' },
   { label: '13 KB', href: '/tools/compress-image-to-13kb', slug: 'compress-image-to-13kb' },
   { label: '14 KB', href: '/tools/14kb-photo-size', slug: '14kb-photo-size', badge: 'High Intent' },
@@ -21,6 +22,7 @@ const IMAGE_PILLS = [
   { label: '50 KB', href: '/tools/compress-image-to-50kb', slug: 'compress-image-to-50kb', badge: 'Popular' },
   { label: '60 KB', href: '/tools/60kb-photo-size', slug: '60kb-photo-size' },
   { label: '100 KB', href: '/tools/compress-image-to-100kb', slug: 'compress-image-to-100kb', badge: 'Admit Card' },
+  { label: '110 KB', href: '/tools/110kb-photo-size', slug: '110kb-photo-size', badge: 'Banking' },
   { label: '150 KB', href: '/tools/compress-image-to-150kb', slug: 'compress-image-to-150kb' },
   { label: '200 KB', href: '/tools/compress-image-to-200kb', slug: 'compress-image-to-200kb', badge: 'State PSC' },
   { label: '500 KB', href: '/tools/compress-image-to-500kb', slug: 'compress-image-to-500kb' },

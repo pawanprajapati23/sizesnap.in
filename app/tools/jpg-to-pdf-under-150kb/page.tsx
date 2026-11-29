@@ -5,9 +5,9 @@ import { JpgToPdfUnderKbPage } from '@/components/templates/JpgToPdfUnderKbPage'
 import { ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'JPG to PDF Under 150 KB - Convert Image to PDF Below 150KB Free | SizeSnap',
+  title: 'JPG to PDF Under 150 KB - Image to PDF 150KB Online Free',
   description:
-    'Convert JPG, JPEG & PNG to PDF strictly under 150 KB online for free without blur. Ideal for state board admissions, marksheet uploads & government jobs.',
+    'Convert JPG, JPEG & PNG to PDF strictly under 150 KB online free without blur. Best for marksheets, certificates & govt job uploads. 100% private.',
   keywords: [
     'jpg to pdf under 150 kb',
     'jpg to pdf under 150kb',
@@ -66,7 +66,7 @@ export default function JpgToPdfUnder150KbPage() {
       description="Convert your JPG, JPEG, and PNG images into an official PDF document strictly under 150 KB. Ideal for educational certificates, marksheet verification, and online application portals."
       breadcrumbs={[
         { name: 'Home', url: '/' },
-        { name: 'PDF Tools', url: '/category/pdf' },
+        { name: 'PDF Tools', url: '/pdf-tools' },
         { name: 'JPG to PDF Under 150 KB', url: '/tools/jpg-to-pdf-under-150kb' },
       ]}
       relatedSlugs={RELATED_SLUGS}

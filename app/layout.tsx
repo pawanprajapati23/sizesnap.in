@@ -14,9 +14,6 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.sizesnap.in'),
   title: 'SizeSnap - Free Online Size Reducer, Image Compressor & PDF Tools',
   description: 'Free online size reducer and compressor for images & PDFs. Reduce image size in KB, resize photos, and compress PDFs instantly with 100% client-side privacy.',
-  alternates: {
-    canonical: 'https://www.sizesnap.in/',
-  },
   openGraph: {
     title: 'SizeSnap - Free Online Size Reducer, Image Compressor & PDF Tools',
     description: 'Free online size reducer and compressor for images & PDFs. Reduce image size in KB, resize photos, and compress PDFs instantly with 100% client-side privacy.',

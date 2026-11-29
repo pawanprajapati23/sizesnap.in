@@ -67,7 +67,7 @@ export default function CompressImageTo5KbPage() {
       description="Compress your photo, stamp, or signature to exact 5KB online without losing readability. Ideal for online exam portals, judicial recruitment, and government forms requiring small file sizes."
       breadcrumbs={[
         { name: 'Home', url: '/' },
-        { name: 'Compress Image', url: '/category/compress' },
+        { name: 'Compress Image', url: '/compress-image' },
         { name: 'Compress to 5KB', url: '/tools/compress-image-to-5kb' },
       ]}
       relatedSlugs={RELATED_SLUGS}

@@ -76,7 +76,7 @@ export default function JpgToPdfUnder500KbPage() {
       description="Convert single or multi-page JPG, JPEG, and PNG images into a clean PDF strictly under 500 KB. Optimized for Passport Seva Kendra, EPFO PF claims, Income Tax returns, and court filing submissions."
       breadcrumbs={[
         { name: 'Home', url: '/' },
-        { name: 'PDF Tools', url: '/category/pdf' },
+        { name: 'PDF Tools', url: '/pdf-tools' },
         { name: 'JPG to PDF Under 500 KB', url: '/tools/jpg-to-pdf-under-500kb' },
       ]}
       relatedSlugs={RELATED_SLUGS}

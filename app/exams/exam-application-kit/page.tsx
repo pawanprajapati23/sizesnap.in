@@ -15,6 +15,16 @@ export const metadata: Metadata = {
     'police exam photo and sign',
     'all in one exam photo resizer',
   ],
+  alternates: {
+    canonical: 'https://www.sizesnap.in/exams/exam-application-kit',
+  },
+  openGraph: {
+    title: 'All-in-One Govt Exam Application Kit - Photo & Signature | SizeSnap',
+    description: 'Resize Photo, Signature, Thumb Impression, and Declaration simultaneously for SSC, UPSC, IBPS, and Police exams.',
+    url: 'https://www.sizesnap.in/exams/exam-application-kit',
+    siteName: 'SizeSnap',
+    type: 'website',
+  },
 };
 
 export default function ExamApplicationKitPage() {

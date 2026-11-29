@@ -11,9 +11,9 @@ import { ChevronRight, HelpCircle, Lock, Zap, Shield } from 'lucide-react';
 import { FAQSchema, SoftwareAppSchema } from '@/components/SeoSchemas';
 
 export const metadata: Metadata = {
-  title: '3.5 x 4.5 cm Photo Size (4.5 x 3.5 cm) Online Free - 35x45mm Resizer | SizeSnap',
+  title: '3.5 x 4.5 cm Photo Size (4.5 x 3.5 cm) Online Free Resizer',
   description:
-    'Resize image & photo to official 3.5 x 4.5 cm (or 4.5 x 3.5 cm / 35mm x 45mm) online for free. Compress to 20KB-50KB for SSC, UPSC, Indian Passport, and government exam forms. 100% private.',
+    'Resize photo to exact 3.5 x 4.5 cm (4.5 cm x 3.5 cm / 35x45mm) online free with 20KB-50KB compression for SSC, UPSC & Passport forms. 100% private.',
   keywords: [
     '3.5 cm x 4.5 cm photo size',
     '4.5 cm x 3.5 cm photo size online free',

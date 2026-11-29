@@ -8,6 +8,9 @@ import { ArrowLeft, ServerOff, Zap, Lock } from 'lucide-react';
 export const metadata = {
   title: 'About Us - Who is the Owner of SizeSnap? | SizeSnap',
   description: 'Learn more about SizeSnap, its mission, and its owner Pawan Prajapati. We build free, fast, and secure client-side tools for sizing images and processing PDFs.',
+  alternates: {
+    canonical: 'https://www.sizesnap.in/about',
+  },
 };
 
 export default function AboutPage() {

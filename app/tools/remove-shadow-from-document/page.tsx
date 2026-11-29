@@ -26,9 +26,9 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Remove Shadow from Document Online Free - Clean PDF & Photo Shadow Remover | SizeSnap',
+  title: 'Remove Shadow from Document Online Free - Photo & PDF',
   description:
-    'Remove camera shadows, dark gradients, and phone glare from document photos and PDFs online free. Auto-crop edges, whiten paper background, and enhance text contrast for SSC, UPSC, and govt portal uploads.',
+    'Remove camera shadows and dark background from document photos & PDFs online free. Clean white paper background for SSC, UPSC & portal uploads.',
   keywords: [
     'remove shadow from document',
     'pdf shadow remover online',

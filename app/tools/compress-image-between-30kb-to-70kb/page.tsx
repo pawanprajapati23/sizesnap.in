@@ -66,7 +66,7 @@ export default function CompressImageBetween30KbTo70KbPage() {
       description="Compress your photo and signature strictly between 30KB and 70KB. Pre-configured with the 50KB target to guarantee 100% acceptance for Railway RRB NTPC, ALP, Technician, and Group D applications."
       breadcrumbs={[
         { name: 'Home', url: '/' },
-        { name: 'Compress Image', url: '/category/compress' },
+        { name: 'Compress Image', url: '/compress-image' },
         { name: 'Between 30KB to 70KB', url: '/tools/compress-image-between-30kb-to-70kb' },
       ]}
       relatedSlugs={RELATED_SLUGS}

@@ -7,6 +7,9 @@ import { ArrowLeft, Shield } from 'lucide-react';
 export const metadata = {
   title: 'Privacy Policy - Secure Browser Processing | SizeSnap',
   description: 'Learn how SizeSnap protects your privacy. We process all files locally in your browser and do not upload your images or PDFs to any server.',
+  alternates: {
+    canonical: 'https://www.sizesnap.in/privacy-policy',
+  },
 };
 
 export default function PrivacyPolicyPage() {

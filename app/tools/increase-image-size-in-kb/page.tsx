@@ -9,8 +9,18 @@ import Link from 'next/link';
 import { ArrowLeft, ShieldCheck, HelpCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Increase Image Size in KB (Exact Size) | SizeSnap',
-  description: 'Increase your photo or signature size to a specific KB (e.g. 50KB, 100KB, 200KB) online for free without losing quality. Perfect for govt portals.',
+  title: 'Increase Image Size in KB Online Free (Exact KB) | SizeSnap',
+  description: 'Increase photo or signature size to exact KB (20KB, 50KB, 100KB, 200KB) online free without blur. Ideal for SSC, UPSC & govt portals. 100% private.',
+  alternates: {
+    canonical: 'https://www.sizesnap.in/tools/increase-image-size-in-kb',
+  },
+  openGraph: {
+    title: 'Increase Image Size in KB Online Free (Exact KB) | SizeSnap',
+    description: 'Increase photo or signature size to a specific KB online for free without losing quality.',
+    url: 'https://www.sizesnap.in/tools/increase-image-size-in-kb',
+    siteName: 'SizeSnap',
+    type: 'website',
+  },
 };
 
 const FAQS = [

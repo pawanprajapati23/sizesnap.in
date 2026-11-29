@@ -5,9 +5,9 @@ import { ExactKbPage } from '@/components/templates/ExactKbPage';
 import { ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: '11KB Photo Size - Resize Image to 11KB Online Free | SizeSnap',
+  title: '11 KB Photo Size Converter - Resize Image to 11KB Free',
   description:
-    'Compress photo and signature to exact 11KB online for free. Ideal 11KB JPG resizer for strict 10KB-12KB portal requirements without blur. 100% private.',
+    'Compress photo & signature to exact 11 KB JPG online free without blur. Instant 11kb photo resizer for strict 10-12KB govt exam portals. 100% safe.',
   keywords: [
     '11 kb photo size',
     '11kb photo size',

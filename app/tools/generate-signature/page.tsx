@@ -9,8 +9,18 @@ import Link from 'next/link';
 import { ArrowLeft, ShieldCheck, HelpCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Generate Digital Signature Online | SizeSnap',
-  description: 'Draw and create your digital signature online for free. Download as transparent PNG or white background JPG for official documents and exam forms.',
+  title: 'Generate Digital Signature Online Free (PNG/JPG) | SizeSnap',
+  description: 'Draw and download your digital signature online free as transparent PNG or white background JPG for SSC, UPSC & official forms. 100% private in browser.',
+  alternates: {
+    canonical: 'https://www.sizesnap.in/tools/generate-signature',
+  },
+  openGraph: {
+    title: 'Generate Digital Signature Online Free (PNG/JPG) | SizeSnap',
+    description: 'Draw and create your digital signature online for free as transparent PNG or white JPG.',
+    url: 'https://www.sizesnap.in/tools/generate-signature',
+    siteName: 'SizeSnap',
+    type: 'website',
+  },
 };
 
 const FAQS = [

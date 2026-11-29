@@ -13,10 +13,12 @@ import {
   CheckCircle2,
   X,
   RotateCcw,
-  Calendar,
-  User,
-  ArrowUpRight,
-  ShieldCheck,
+  Pencil,
+  ChevronRight,
+  Clock,
+  Paperclip,
+  Star,
+  Loader2,
 } from 'lucide-react';
 
 const SENDER_EMAIL = 'pawan.prajapati@sizesnap.in';
@@ -31,6 +33,7 @@ interface ThreadSummary {
   received_at: string;
   folder: string;
   email_count: number;
+  has_attachment?: boolean;
 }
 
 interface ThreadEmailMessage {
@@ -45,47 +48,89 @@ interface ThreadEmailMessage {
   message_id: string | null;
 }
 
+function getInitials(emailOrName: string): string {
+  const name = emailOrName.split('<')[0].trim();
+  const parts = name.split(' ');
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return name.slice(0, 2).toUpperCase();
+}
+
+function getAvatarColor(str: string): string {
+  const colors = [
+    'bg-violet-500',
+    'bg-blue-500',
+    'bg-emerald-500',
+    'bg-orange-500',
+    'bg-rose-500',
+    'bg-indigo-500',
+    'bg-teal-500',
+    'bg-amber-500',
+  ];
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) hash = str.charCodeAt(i) + ((hash << 5) - hash);
+  return colors[Math.abs(hash) % colors.length];
+}
+
+function formatTime(dateStr: string): string {
+  if (!dateStr) return '';
+  const date = new Date(dateStr);
+  const now = new Date();
+  const diff = now.getTime() - date.getTime();
+  const days = Math.floor(diff / 86400000);
+  if (days === 0) return date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+  if (days === 1) return 'Yesterday';
+  if (days < 7) return date.toLocaleDateString('en-IN', { weekday: 'short' });
+  return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+}
+
+function formatFullDate(dateStr: string): string {
+  if (!dateStr) return '';
+  return new Date(dateStr).toLocaleString('en-IN', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', hour12: true,
+  });
+}
+
+type Folder = 'inbox' | 'sent' | 'trash';
+
+const FOLDERS: { id: Folder; label: string; icon: React.ReactNode }[] = [
+  { id: 'inbox', label: 'Inbox', icon: <Inbox className="w-4 h-4" /> },
+  { id: 'sent', label: 'Sent', icon: <Send className="w-4 h-4" /> },
+  { id: 'trash', label: 'Trash', icon: <Trash2 className="w-4 h-4" /> },
+];
+
 export default function MailPage() {
-  const [activeFolder, setActiveFolder] = useState<'inbox' | 'sent' | 'trash'>('inbox');
+  const [activeFolder, setActiveFolder] = useState<Folder>('inbox');
   const [threads, setThreads] = useState<ThreadSummary[]>([]);
   const [selectedThread, setSelectedThread] = useState<ThreadSummary | null>(null);
   const [threadMessages, setThreadMessages] = useState<ThreadEmailMessage[]>([]);
   const [loadingList, setLoadingList] = useState(true);
   const [loadingMessages, setLoadingMessages] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [alert, setAlert] = useState<{ type: 'success' | 'error' | 'info'; text: string } | null>(null);
+  const [alert, setAlert] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [actionLoadingId, setActionLoadingId] = useState<string | null>(null);
 
-  // Compose Modal State
+  // Compose state
   const [composeOpen, setComposeOpen] = useState(false);
   const [composeTo, setComposeTo] = useState('');
   const [composeSubject, setComposeSubject] = useState('');
   const [composeBody, setComposeBody] = useState('');
   const [inReplyTo, setInReplyTo] = useState<string | undefined>(undefined);
   const [sending, setSending] = useState(false);
+  const [composeMinimized, setComposeMinimized] = useState(false);
 
-  // Action states
-  const [actionLoadingId, setActionLoadingId] = useState<string | null>(null);
+  const unreadCount = threads.filter((t) => !t.read).length;
 
-  const loadThreads = async (folder: 'inbox' | 'sent' | 'trash') => {
+  const loadThreads = async (folder: Folder) => {
+    setLoadingList(true);
     try {
-      setLoadingList(true);
       const res = await fetch(`/api/admin/email/threads?folder=${folder}`);
       const json = await res.json();
-
-      if (!res.ok) {
-        throw new Error(json.error || 'Failed to load email threads');
-      }
-
+      if (!res.ok) throw new Error(json.error || 'Failed to load');
       const list: ThreadSummary[] = json.threads || [];
       setThreads(list);
-
-      // Select first thread if available and nothing selected
-      if (list.length > 0) {
-        handleSelectThread(list[0]);
-      } else {
-        setSelectedThread(null);
-        setThreadMessages([]);
-      }
+      if (list.length > 0) await loadThread(list[0]);
+      else { setSelectedThread(null); setThreadMessages([]); }
     } catch (err: any) {
       setAlert({ type: 'error', text: err.message || 'Error loading emails' });
     } finally {
@@ -93,652 +138,592 @@ export default function MailPage() {
     }
   };
 
-  const handleSelectThread = async (thread: ThreadSummary) => {
+  const loadThread = async (thread: ThreadSummary) => {
     setSelectedThread(thread);
     setLoadingMessages(true);
-
     try {
       const res = await fetch(`/api/admin/email/threads?threadId=${thread.id}`);
       const json = await res.json();
-      if (!res.ok) throw new Error(json.error || 'Failed to fetch thread content');
-
+      if (!res.ok) throw new Error(json.error);
       setThreadMessages(json.messages || []);
-
-      // If thread is unread, mark it as read
-      if (!thread.read && activeFolder === 'inbox') {
+      if (!thread.read) {
         fetch('/api/admin/email/threads', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'mark_read', threadId: thread.id }),
-        }).catch(console.error);
-
-        setThreads((prev) =>
-          prev.map((t) => (t.id === thread.id ? { ...t, read: true } : t))
-        );
+        }).catch(() => {});
+        setThreads((prev) => prev.map((t) => t.id === thread.id ? { ...t, read: true } : t));
       }
     } catch (err: any) {
-      console.error('Error fetching thread messages:', err);
+      console.error(err);
     } finally {
       setLoadingMessages(false);
     }
   };
 
-  useEffect(() => {
-    loadThreads(activeFolder);
-  }, [activeFolder]);
+  useEffect(() => { loadThreads(activeFolder); }, [activeFolder]);
 
-  // Filter threads by search query
   const filteredThreads = useMemo(() => {
     if (!searchQuery.trim()) return threads;
     const q = searchQuery.toLowerCase();
     return threads.filter(
-      (t) =>
-        t.subject?.toLowerCase().includes(q) ||
-        t.from?.toLowerCase().includes(q) ||
-        t.to?.some((addr) => addr.toLowerCase().includes(q))
+      (t) => t.subject?.toLowerCase().includes(q) || t.from?.toLowerCase().includes(q)
     );
   }, [threads, searchQuery]);
 
-  const handleSendEmail = async (e: React.FormEvent) => {
+  const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!composeTo.trim()) {
-      setAlert({ type: 'error', text: 'Please enter a recipient email address.' });
-      return;
-    }
-    if (!composeSubject.trim()) {
-      setAlert({ type: 'error', text: 'Please enter a subject.' });
-      return;
-    }
-    if (!composeBody.trim()) {
-      setAlert({ type: 'error', text: 'Please enter a message body.' });
-      return;
-    }
-
+    if (!composeTo.trim() || !composeSubject.trim() || !composeBody.trim()) return;
     setSending(true);
-    setAlert(null);
-
     try {
       const res = await fetch('/api/admin/email/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          to: composeTo.trim(),
-          subject: composeSubject.trim(),
-          text: composeBody.trim(),
-          inReplyTo: inReplyTo,
-        }),
+        body: JSON.stringify({ to: composeTo.trim(), subject: composeSubject.trim(), text: composeBody.trim(), inReplyTo }),
       });
-
       const json = await res.json();
-      if (!res.ok) {
-        throw new Error(json.error || 'Failed to send email');
-      }
-
-      setAlert({ type: 'success', text: `Email successfully sent to ${composeTo}!` });
+      if (!res.ok) throw new Error(json.error);
+      setAlert({ type: 'success', text: `Email sent to ${composeTo}!` });
       setComposeOpen(false);
-      setComposeTo('');
-      setComposeSubject('');
-      setComposeBody('');
-      setInReplyTo(undefined);
-
-      // Refresh sent list
-      if (activeFolder === 'sent') {
-        loadThreads('sent');
-      }
+      setComposeTo(''); setComposeSubject(''); setComposeBody(''); setInReplyTo(undefined);
+      if (activeFolder === 'sent') loadThreads('sent');
     } catch (err: any) {
-      setAlert({ type: 'error', text: err.message || 'Error sending email' });
+      setAlert({ type: 'error', text: err.message || 'Failed to send' });
     } finally {
       setSending(false);
     }
   };
 
-  const handleOpenReply = (thread: ThreadSummary, lastMessage?: ThreadEmailMessage) => {
-    const replySubject = (thread.subject || '').startsWith('Re:')
-      ? thread.subject || ''
-      : `Re: ${thread.subject || ''}`;
-
-    const replyRecipient = lastMessage?.from || thread.from || '';
-    setComposeTo(replyRecipient);
-    setComposeSubject(replySubject);
-    setInReplyTo(lastMessage?.message_id || thread.id);
-    setComposeBody(
-      `\n\n--- On ${new Date(lastMessage?.received_at || thread.received_at).toLocaleString()}, ${replyRecipient} wrote: ---\n> ${
-        lastMessage?.text || ''
-      }`
-    );
+  const openReply = (thread: ThreadSummary, lastMsg?: ThreadEmailMessage) => {
+    const sub = (thread.subject || '').startsWith('Re:') ? thread.subject || '' : `Re: ${thread.subject || ''}`;
+    setComposeTo(lastMsg?.from || thread.from || '');
+    setComposeSubject(sub);
+    setInReplyTo(lastMsg?.message_id || thread.id);
+    setComposeBody(`\n\n--- Original Message ---\nFrom: ${lastMsg?.from || thread.from}\nDate: ${formatFullDate(lastMsg?.received_at || thread.received_at)}\n\n${lastMsg?.text || ''}`);
     setComposeOpen(true);
+    setComposeMinimized(false);
   };
 
-  const handleMoveFolder = async (threadId: string, targetFolder: 'trash' | 'inbox') => {
+  const handleMoveToTrash = async (threadId: string) => {
     setActionLoadingId(threadId);
     try {
       const res = await fetch('/api/admin/email/threads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'move_folder',
-          threadId,
-          folder: targetFolder,
-        }),
+        body: JSON.stringify({ action: 'move_folder', threadId, folder: 'trash' }),
       });
       const json = await res.json();
-      if (!res.ok) throw new Error(json.error || 'Action failed');
-
+      if (!res.ok) throw new Error(json.error);
       setThreads((prev) => prev.filter((t) => t.id !== threadId));
-      if (selectedThread?.id === threadId) {
-        setSelectedThread(null);
-        setThreadMessages([]);
-      }
-      setAlert({
-        type: 'success',
-        text: targetFolder === 'trash' ? 'Conversation moved to trash.' : 'Conversation restored to inbox.',
-      });
+      if (selectedThread?.id === threadId) { setSelectedThread(null); setThreadMessages([]); }
+      setAlert({ type: 'success', text: 'Moved to trash.' });
     } catch (err: any) {
-      setAlert({ type: 'error', text: err.message || 'Action failed' });
-    } finally {
-      setActionLoadingId(null);
-    }
+      setAlert({ type: 'error', text: err.message });
+    } finally { setActionLoadingId(null); }
   };
 
-  const handleDeletePermanent = async (threadId: string) => {
+  const handleRestore = async (threadId: string) => {
     setActionLoadingId(threadId);
     try {
       const res = await fetch('/api/admin/email/threads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'delete',
-          threadId,
-        }),
+        body: JSON.stringify({ action: 'move_folder', threadId, folder: 'inbox' }),
       });
       const json = await res.json();
-      if (!res.ok) throw new Error(json.error || 'Delete failed');
-
+      if (!res.ok) throw new Error(json.error);
       setThreads((prev) => prev.filter((t) => t.id !== threadId));
-      if (selectedThread?.id === threadId) {
-        setSelectedThread(null);
-        setThreadMessages([]);
-      }
-      setAlert({ type: 'success', text: 'Email conversation permanently deleted.' });
+      if (selectedThread?.id === threadId) { setSelectedThread(null); setThreadMessages([]); }
+      setAlert({ type: 'success', text: 'Restored to inbox.' });
     } catch (err: any) {
-      setAlert({ type: 'error', text: err.message || 'Delete failed' });
-    } finally {
-      setActionLoadingId(null);
-    }
+      setAlert({ type: 'error', text: err.message });
+    } finally { setActionLoadingId(null); }
+  };
+
+  const handleDeleteForever = async (threadId: string) => {
+    setActionLoadingId(threadId);
+    try {
+      const res = await fetch('/api/admin/email/threads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'delete', threadId }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error);
+      setThreads((prev) => prev.filter((t) => t.id !== threadId));
+      if (selectedThread?.id === threadId) { setSelectedThread(null); setThreadMessages([]); }
+      setAlert({ type: 'success', text: 'Deleted permanently.' });
+    } catch (err: any) {
+      setAlert({ type: 'error', text: err.message });
+    } finally { setActionLoadingId(null); }
   };
 
   return (
-    <div className="space-y-6">
-      {/* Top Banner & Title */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 border-b border-slate-200">
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-              Webmail & Email Management
-            </h1>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              Live Resend Connected
-            </span>
-          </div>
-          <p className="text-xs text-slate-500 mt-1 flex items-center gap-1.5 flex-wrap">
-            <span>Primary sender & inbox:</span>
-            <code className="px-1.5 py-0.5 rounded bg-slate-100 font-mono text-slate-800 font-semibold">
-              {SENDER_EMAIL}
-            </code>
-          </p>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex items-center gap-2 flex-wrap">
-          <button
-            type="button"
-            onClick={() => loadThreads(activeFolder)}
-            disabled={loadingList}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
-            title="Refresh emails from Resend"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${loadingList ? 'animate-spin text-indigo-600' : ''}`} />
-            <span>{loadingList ? 'Refreshing...' : 'Refresh'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setComposeTo('');
-              setComposeSubject('');
-              setComposeBody('');
-              setInReplyTo(undefined);
-              setComposeOpen(true);
-            }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs hover:shadow-sm transition-all cursor-pointer"
-          >
-            <Send className="w-3.5 h-3.5" />
-            <span>Compose Email</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Alert Notification */}
+    <div className="flex flex-col h-full">
+      {/* Alert Toast */}
       {alert && (
-        <div
-          className={`flex items-center justify-between p-3.5 rounded-xl border text-xs ${
-            alert.type === 'success'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-              : alert.type === 'error'
-              ? 'bg-rose-50 border-rose-200 text-rose-800'
-              : 'bg-blue-50 border-blue-200 text-blue-800'
-          }`}
-        >
-          <div className="flex items-center gap-2">
-            {alert.type === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />}
-            {alert.type === 'error' && <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />}
-            {alert.type === 'info' && <AlertCircle className="w-4 h-4 text-blue-600 shrink-0" />}
-            <span className="font-medium leading-relaxed">{alert.text}</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setAlert(null)}
-            className="text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
-          >
+        <div className={`fixed top-4 right-4 z-[60] flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium animate-in slide-in-from-top-2 duration-200 ${
+          alert.type === 'success'
+            ? 'bg-white border-emerald-200 text-emerald-800'
+            : 'bg-white border-rose-200 text-rose-800'
+        }`}>
+          {alert.type === 'success'
+            ? <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+            : <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />}
+          <span>{alert.text}</span>
+          <button onClick={() => setAlert(null)} className="ml-2 text-slate-400 hover:text-slate-600 cursor-pointer">
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
 
-      {/* Main Mail Container */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden flex flex-col min-h-[620px]">
-        {/* Mail Toolbar (Folder Tabs + Search) */}
-        <div className="p-3 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          {/* Folders */}
-          <div className="inline-flex p-1 rounded-lg bg-slate-200/70 gap-1 self-start">
-            <button
-              type="button"
-              onClick={() => setActiveFolder('inbox')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
-                activeFolder === 'inbox'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Inbox className="w-3.5 h-3.5" />
-              <span>Inbox</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveFolder('sent')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
-                activeFolder === 'sent'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Send className="w-3.5 h-3.5" />
-              <span>Sent</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveFolder('trash')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
-                activeFolder === 'trash'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-              <span>Trash</span>
-            </button>
+      {/* Top Header */}
+      <div className="flex items-center justify-between mb-5">
+        <div className="flex items-center gap-3">
+          <div className="p-2.5 rounded-xl bg-indigo-600 shadow-sm">
+            <Mail className="w-5 h-5 text-white" />
           </div>
-
-          {/* Search Bar */}
-          <div className="relative flex-1 max-w-xs">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder={`Search in ${activeFolder}...`}
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
-              >
-                <X className="w-3 h-3" />
-              </button>
-            )}
+          <div>
+            <h1 className="text-lg font-bold text-slate-900 leading-tight">Email</h1>
+            <p className="text-xs text-slate-500 leading-none mt-0.5">{SENDER_EMAIL}</p>
           </div>
         </div>
 
-        {/* Master-Detail Grid */}
-        <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
-          {/* Left: Email Threads List (5 cols on lg) */}
-          <div className="lg:col-span-5 flex flex-col h-full overflow-y-auto max-h-[680px]">
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => loadThreads(activeFolder)}
+            disabled={loadingList}
+            className="p-2 rounded-lg text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            title="Refresh"
+          >
+            <RefreshCw className={`w-4 h-4 ${loadingList ? 'animate-spin text-indigo-500' : ''}`} />
+          </button>
+
+          <button
+            onClick={() => { setComposeTo(''); setComposeSubject(''); setComposeBody(''); setInReplyTo(undefined); setComposeOpen(true); setComposeMinimized(false); }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
+          >
+            <Pencil className="w-3.5 h-3.5" />
+            <span>Compose</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Main 3-column layout */}
+      <div className="flex gap-0 flex-1 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden" style={{ minHeight: '600px', height: 'calc(100vh - 180px)' }}>
+
+        {/* Column 1: Folder Sidebar */}
+        <div className="w-44 shrink-0 border-r border-slate-100 flex flex-col py-3 px-2 bg-slate-50/50">
+          <div className="space-y-0.5">
+            {FOLDERS.map((folder) => {
+              const isActive = activeFolder === folder.id;
+              return (
+                <button
+                  key={folder.id}
+                  onClick={() => setActiveFolder(folder.id)}
+                  className={`w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-indigo-50 text-indigo-700'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className={isActive ? 'text-indigo-600' : 'text-slate-400'}>{folder.icon}</span>
+                    <span>{folder.label}</span>
+                  </div>
+                  {folder.id === 'inbox' && unreadCount > 0 && (
+                    <span className="text-[11px] font-bold bg-indigo-600 text-white rounded-full w-5 h-5 flex items-center justify-center shrink-0">
+                      {unreadCount > 9 ? '9+' : unreadCount}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-auto px-3 pb-2 pt-6 border-t border-slate-100 mt-4">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center shrink-0">
+                <span className="text-white text-[10px] font-bold">PP</span>
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-slate-900 truncate">Pawan P.</p>
+                <p className="text-[10px] text-slate-400 truncate">Admin</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Column 2: Thread List */}
+        <div className="w-72 shrink-0 border-r border-slate-100 flex flex-col">
+          {/* Search */}
+          <div className="p-3 border-b border-slate-100">
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Search emails..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-8 pr-8 py-2 text-xs rounded-lg bg-slate-100 border-0 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/30 focus:bg-white transition-all"
+              />
+              {searchQuery && (
+                <button onClick={() => setSearchQuery('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Thread Count */}
+          <div className="px-4 py-2 flex items-center justify-between border-b border-slate-50">
+            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">{activeFolder}</span>
+            <span className="text-[11px] text-slate-400">{filteredThreads.length}</span>
+          </div>
+
+          {/* Thread List */}
+          <div className="flex-1 overflow-y-auto">
             {loadingList ? (
-              <div className="p-12 text-center text-xs text-slate-400 flex flex-col items-center justify-center gap-2">
-                <RefreshCw className="w-5 h-5 animate-spin text-slate-400" />
-                <span>Loading {activeFolder} emails...</span>
+              <div className="flex flex-col items-center justify-center h-48 gap-2">
+                <Loader2 className="w-5 h-5 animate-spin text-indigo-400" />
+                <span className="text-xs text-slate-400">Loading...</span>
               </div>
             ) : filteredThreads.length === 0 ? (
-              <div className="p-16 text-center text-xs text-slate-400 flex flex-col items-center justify-center gap-2">
-                <Inbox className="w-8 h-8 text-slate-300 stroke-[1.5]" />
-                <span>No conversations in {activeFolder}.</span>
-                {activeFolder === 'inbox' && (
-                  <p className="text-[11px] text-slate-400 max-w-xs text-center mt-1">
-                    Emails sent to <strong className="text-slate-600">{SENDER_EMAIL}</strong> will appear here automatically.
-                  </p>
-                )}
+              <div className="flex flex-col items-center justify-center h-48 gap-2 px-4 text-center">
+                <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center">
+                  <Inbox className="w-5 h-5 text-slate-300" />
+                </div>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  {activeFolder === 'inbox' ? 'Your inbox is empty' : `No emails in ${activeFolder}`}
+                </p>
               </div>
             ) : (
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-slate-50">
                 {filteredThreads.map((thread) => {
                   const isSelected = selectedThread?.id === thread.id;
-                  const isUnread = !thread.read;
+                  const isUnread = !thread.read && thread.folder !== 'sent';
+                  const senderDisplay = activeFolder === 'sent'
+                    ? (thread.to?.[0] || 'Recipient')
+                    : (thread.from?.split('<')[0].trim() || thread.from || 'Unknown');
+                  const avatarKey = thread.from || 'U';
+
                   return (
-                    <div
+                    <button
                       key={thread.id}
-                      onClick={() => handleSelectThread(thread)}
-                      className={`p-4 cursor-pointer transition-colors text-left relative ${
+                      onClick={() => loadThread(thread)}
+                      className={`w-full text-left px-4 py-3.5 transition-all group ${
                         isSelected
-                          ? 'bg-indigo-50/70 border-l-3 border-indigo-600'
-                          : 'hover:bg-slate-50/80'
+                          ? 'bg-indigo-50 border-l-2 border-indigo-500'
+                          : 'hover:bg-slate-50 border-l-2 border-transparent'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-2 mb-1">
-                        <div className="flex items-center gap-2 min-w-0">
-                          {isUnread && (
-                            <span className="w-2 h-2 rounded-full bg-indigo-600 shrink-0" title="Unread" />
-                          )}
-                          <span
-                            className={`text-xs truncate ${
-                              isUnread ? 'font-bold text-slate-900' : 'font-medium text-slate-700'
-                            }`}
-                          >
-                            {activeFolder === 'sent'
-                              ? `To: ${thread.to?.join(', ') || 'Recipient'}`
-                              : thread.from || 'Unknown'}
-                          </span>
+                      <div className="flex items-start gap-2.5">
+                        {/* Avatar */}
+                        <div className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-white text-xs font-bold ${getAvatarColor(avatarKey)}`}>
+                          {getInitials(senderDisplay)}
                         </div>
-                        <span className="text-[11px] text-slate-400 shrink-0 tabular-nums font-mono">
-                          {thread.received_at
-                            ? new Date(thread.received_at).toLocaleDateString('en-IN', {
-                                month: 'short',
-                                day: 'numeric',
-                              })
-                            : ''}
-                        </span>
-                      </div>
 
-                      <div
-                        className={`text-xs truncate mb-1 ${
-                          isUnread ? 'font-bold text-slate-900' : 'text-slate-800'
-                        }`}
-                      >
-                        {thread.subject || '(No Subject)'}
-                      </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between gap-1 mb-0.5">
+                            <span className={`text-xs truncate ${isUnread ? 'font-bold text-slate-900' : 'font-medium text-slate-700'}`}>
+                              {senderDisplay}
+                            </span>
+                            <span className="text-[11px] text-slate-400 shrink-0 tabular-nums">{formatTime(thread.received_at)}</span>
+                          </div>
 
-                      <div className="flex items-center gap-2 text-[11px] text-slate-400">
-                        <span>{thread.email_count || 1} {thread.email_count === 1 ? 'message' : 'messages'}</span>
+                          <p className={`text-xs truncate mb-1 ${isUnread ? 'font-semibold text-slate-900' : 'text-slate-700'}`}>
+                            {thread.subject || '(No Subject)'}
+                          </p>
+
+                          <div className="flex items-center gap-1.5">
+                            {isUnread && <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />}
+                            {thread.has_attachment && <Paperclip className="w-3 h-3 text-slate-300 shrink-0" />}
+                            {thread.email_count > 1 && (
+                              <span className="text-[10px] text-slate-400 font-mono">{thread.email_count}</span>
+                            )}
+                          </div>
+                        </div>
                       </div>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
             )}
           </div>
+        </div>
 
-          {/* Right: Email Detail Viewer (7 cols on lg) */}
-          <div className="lg:col-span-7 flex flex-col h-full bg-white overflow-y-auto max-h-[680px]">
-            {selectedThread ? (
-              <div className="flex-1 flex flex-col">
-                {/* Header Actions Toolbar */}
-                <div className="p-4 border-b border-slate-200 bg-slate-50/40 flex items-center justify-between gap-2 flex-wrap">
-                  <div className="flex items-center gap-2">
-                    {/* Reply button */}
+        {/* Column 3: Email Viewer */}
+        <div className="flex-1 flex flex-col min-w-0">
+          {selectedThread ? (
+            <>
+              {/* Email Header */}
+              <div className="px-6 py-4 border-b border-slate-100 shrink-0">
+                <div className="flex items-start justify-between gap-4 mb-3">
+                  <h2 className="text-base font-bold text-slate-900 leading-snug flex-1">
+                    {selectedThread.subject || '(No Subject)'}
+                  </h2>
+
+                  {/* Action buttons */}
+                  <div className="flex items-center gap-1.5 shrink-0">
                     <button
-                      type="button"
-                      onClick={() => handleOpenReply(selectedThread, threadMessages[threadMessages.length - 1])}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                      onClick={() => openReply(selectedThread, threadMessages[threadMessages.length - 1])}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
                     >
-                      <Reply className="w-3.5 h-3.5 text-indigo-600" />
+                      <Reply className="w-3.5 h-3.5" />
                       <span>Reply</span>
                     </button>
 
-                    {/* Trash / Delete actions */}
                     {activeFolder === 'trash' ? (
                       <>
                         <button
-                          type="button"
                           disabled={actionLoadingId === selectedThread.id}
-                          onClick={() => handleMoveFolder(selectedThread.id, 'inbox')}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                          onClick={() => handleRestore(selectedThread.id)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50 text-xs font-medium text-slate-600 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer"
                         >
-                          <RotateCcw className="w-3.5 h-3.5 text-emerald-600" />
+                          <RotateCcw className="w-3.5 h-3.5" />
                           <span>Restore</span>
                         </button>
                         <button
-                          type="button"
                           disabled={actionLoadingId === selectedThread.id}
-                          onClick={() => handleDeletePermanent(selectedThread.id)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 text-xs font-semibold transition-colors cursor-pointer"
+                          onClick={() => handleDeleteForever(selectedThread.id)}
+                          className="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition-colors cursor-pointer"
+                          title="Delete forever"
                         >
-                          <Trash2 className="w-3.5 h-3.5" />
-                          <span>Delete Forever</span>
+                          <Trash2 className="w-4 h-4" />
                         </button>
                       </>
                     ) : (
                       <button
-                        type="button"
                         disabled={actionLoadingId === selectedThread.id}
-                        onClick={() => handleMoveFolder(selectedThread.id, 'trash')}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-xs font-semibold text-slate-600 transition-colors cursor-pointer"
+                        onClick={() => handleMoveToTrash(selectedThread.id)}
+                        className="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition-colors cursor-pointer"
+                        title="Move to trash"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
-                        <span>Move to Trash</span>
+                        {actionLoadingId === selectedThread.id
+                          ? <Loader2 className="w-4 h-4 animate-spin" />
+                          : <Trash2 className="w-4 h-4" />}
                       </button>
                     )}
                   </div>
-
-                  <span className="text-[11px] text-slate-400 font-mono">
-                    Thread: {selectedThread.id.slice(0, 8)}...
-                  </span>
                 </div>
 
-                {/* Subject & Meta Card */}
-                <div className="p-6 border-b border-slate-100 space-y-4">
-                  <h2 className="text-lg font-bold text-slate-900 tracking-tight leading-snug">
-                    {selectedThread.subject || '(No Subject)'}
-                  </h2>
-
-                  <div className="space-y-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-xs">
-                    <div className="flex items-center gap-2 text-slate-600">
-                      <User className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      <strong className="text-slate-900">From:</strong>
-                      <span className="font-mono text-slate-800 break-all">{selectedThread.from}</span>
-                    </div>
-
-                    <div className="flex items-center gap-2 text-slate-600">
-                      <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      <strong className="text-slate-900">To:</strong>
-                      <span className="font-mono text-slate-800 break-all">
-                        {selectedThread.to?.join(', ')}
+                {/* Sender meta */}
+                <div className="flex items-center gap-2.5">
+                  <div className={`w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0 ${getAvatarColor(selectedThread.from || 'U')}`}>
+                    {getInitials(selectedThread.from || 'Unknown')}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-sm font-semibold text-slate-900">
+                        {selectedThread.from?.split('<')[0].trim() || selectedThread.from}
+                      </span>
+                      <span className="text-xs text-slate-400 font-mono">
+                        {selectedThread.from?.match(/<(.+)>/)?.[1] || ''}
                       </span>
                     </div>
-
-                    <div className="flex items-center gap-2 text-slate-600">
-                      <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      <strong className="text-slate-900">Date:</strong>
-                      <span className="tabular-nums font-mono text-slate-800">
-                        {selectedThread.received_at
-                          ? new Date(selectedThread.received_at).toLocaleString('en-IN', {
-                              dateStyle: 'full',
-                              timeStyle: 'medium',
-                            })
-                          : ''}
-                      </span>
+                    <div className="flex items-center gap-1.5 text-xs text-slate-400">
+                      <span>To: {selectedThread.to?.join(', ')}</span>
+                      <span>·</span>
+                      <Clock className="w-3 h-3" />
+                      <span>{formatFullDate(selectedThread.received_at)}</span>
                     </div>
                   </div>
                 </div>
+              </div>
 
-                {/* Thread Messages Rendering */}
-                <div className="p-6 flex-1 space-y-6">
-                  {loadingMessages ? (
-                    <div className="p-12 text-center text-xs text-slate-400 flex flex-col items-center justify-center gap-2">
-                      <RefreshCw className="w-5 h-5 animate-spin text-slate-400" />
-                      <span>Loading conversation messages...</span>
-                    </div>
-                  ) : threadMessages.length === 0 ? (
-                    <p className="text-xs text-slate-400 text-center py-8">
-                      No message body content found for this conversation.
-                    </p>
-                  ) : (
-                    threadMessages.map((msg, idx) => (
-                      <div
-                        key={msg.id || idx}
-                        className={`rounded-xl border p-4 ${
-                          msg.direction === 'outbound'
-                            ? 'bg-indigo-50/30 border-indigo-100 ml-4'
-                            : 'bg-white border-slate-200'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between text-xs text-slate-500 mb-3 border-b border-slate-100 pb-2">
-                          <span className="font-semibold text-slate-800">
-                            {msg.direction === 'outbound' ? 'Sent by Pawan Prajapati' : msg.from}
-                          </span>
-                          <span className="font-mono text-[11px] text-slate-400">
-                            {msg.received_at ? new Date(msg.received_at).toLocaleString('en-IN') : ''}
-                          </span>
+              {/* Messages */}
+              <div className="flex-1 overflow-y-auto px-6 py-6 space-y-4">
+                {loadingMessages ? (
+                  <div className="flex items-center justify-center h-32 gap-2">
+                    <Loader2 className="w-5 h-5 animate-spin text-indigo-400" />
+                    <span className="text-sm text-slate-400">Loading...</span>
+                  </div>
+                ) : threadMessages.length === 0 ? (
+                  <p className="text-sm text-slate-400 text-center py-8">No message content found.</p>
+                ) : (
+                  threadMessages.map((msg, idx) => (
+                    <div
+                      key={msg.id || idx}
+                      className={`rounded-2xl border p-5 ${
+                        msg.direction === 'outbound'
+                          ? 'bg-indigo-50/40 border-indigo-100'
+                          : 'bg-white border-slate-200'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-slate-100">
+                        <div className={`w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold shrink-0 ${
+                          msg.direction === 'outbound' ? 'bg-indigo-600' : getAvatarColor(msg.from)
+                        }`}>
+                          {msg.direction === 'outbound' ? 'PP' : getInitials(msg.from)}
                         </div>
-
-                        {msg.html ? (
-                          <div
-                            className="prose prose-sm max-w-none text-slate-800 leading-relaxed overflow-x-auto"
-                            dangerouslySetInnerHTML={{ __html: msg.html }}
-                          />
-                        ) : (
-                          <p className="text-sm text-slate-900 whitespace-pre-wrap leading-relaxed font-sans">
-                            {msg.text || '(No content in this email)'}
-                          </p>
+                        <div className="flex-1 min-w-0">
+                          <span className="text-xs font-semibold text-slate-900">
+                            {msg.direction === 'outbound' ? SENDER_NAME : msg.from.split('<')[0].trim()}
+                          </span>
+                          <div className="flex items-center gap-1 text-[11px] text-slate-400">
+                            <Clock className="w-3 h-3" />
+                            <span>{formatFullDate(msg.received_at)}</span>
+                          </div>
+                        </div>
+                        {msg.direction === 'outbound' && (
+                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-600 font-semibold">Sent</span>
                         )}
                       </div>
-                    ))
-                  )}
-                </div>
+
+                      {msg.html ? (
+                        <div
+                          className="prose prose-sm max-w-none text-slate-800 leading-relaxed [&_a]:text-indigo-600 [&_img]:max-w-full overflow-x-auto text-sm"
+                          dangerouslySetInnerHTML={{ __html: msg.html }}
+                        />
+                      ) : (
+                        <p className="text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
+                          {msg.text || '(No content)'}
+                        </p>
+                      )}
+                    </div>
+                  ))
+                )}
               </div>
-            ) : (
-              <div className="flex-1 flex flex-col items-center justify-center p-12 text-slate-400 text-xs text-center">
-                <Mail className="w-10 h-10 text-slate-200 mb-3 stroke-[1.2]" />
-                <span className="font-medium text-slate-500">Select an email to view its content</span>
-                <span className="text-[11px] text-slate-400 mt-1">
-                  Or click Compose Email to send a new message
-                </span>
+
+              {/* Quick Reply Bar */}
+              <div className="shrink-0 px-6 py-4 border-t border-slate-100 bg-slate-50/50">
+                <button
+                  onClick={() => openReply(selectedThread, threadMessages[threadMessages.length - 1])}
+                  className="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 hover:shadow-sm transition-all cursor-pointer text-left group"
+                >
+                  <div className="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center shrink-0">
+                    <span className="text-white text-[10px] font-bold">PP</span>
+                  </div>
+                  <span className="text-sm text-slate-400 group-hover:text-slate-500 flex-1">
+                    Click to reply to {selectedThread.from?.split('<')[0].trim() || 'this email'}...
+                  </span>
+                  <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-indigo-400 transition-colors" />
+                </button>
               </div>
-            )}
-          </div>
+            </>
+          ) : (
+            <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center p-12">
+              <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center">
+                <Mail className="w-8 h-8 text-slate-300" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-slate-700">No email selected</p>
+                <p className="text-xs text-slate-400 mt-1">Select an email from the list to read it</p>
+              </div>
+              <button
+                onClick={() => { setComposeTo(''); setComposeSubject(''); setComposeBody(''); setInReplyTo(undefined); setComposeOpen(true); setComposeMinimized(false); }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-medium transition-colors cursor-pointer"
+              >
+                <Pencil className="w-3.5 h-3.5" />
+                Compose a new email
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Compose Email Modal */}
+      {/* Compose Floating Window */}
       {composeOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in-50 zoom-in-95 duration-150">
-            {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-indigo-50 text-indigo-600">
-                  <Send className="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900">
-                    {inReplyTo ? 'Reply to Email' : 'New Message'}
-                  </h3>
-                  <p className="text-[11px] text-slate-500">
-                    Sending as <strong className="text-slate-700">{SENDER_NAME} &lt;{SENDER_EMAIL}&gt;</strong>
-                  </p>
-                </div>
-              </div>
+        <div
+          className="fixed bottom-6 right-6 z-50 w-[520px] rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col bg-white animate-in slide-in-from-bottom-4 duration-200"
+          style={{ maxHeight: composeMinimized ? '52px' : '480px' }}
+        >
+          {/* Compose Header */}
+          <div className="flex items-center justify-between px-4 py-3 bg-slate-900 cursor-pointer" onClick={() => setComposeMinimized(!composeMinimized)}>
+            <div className="flex items-center gap-2">
+              <Pencil className="w-3.5 h-3.5 text-slate-400" />
+              <span className="text-sm font-semibold text-white">
+                {inReplyTo ? 'Reply' : 'New Message'}
+              </span>
+              {composeMinimized && composeSubject && (
+                <span className="text-xs text-slate-400 truncate max-w-48 ml-1">— {composeSubject}</span>
+              )}
+            </div>
+            <div className="flex items-center gap-1">
               <button
                 type="button"
-                onClick={() => setComposeOpen(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                onClick={(e) => { e.stopPropagation(); setComposeMinimized(!composeMinimized); }}
+                className="p-1 rounded hover:bg-slate-700 text-slate-400 hover:text-white transition-colors cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <span className="text-sm font-bold leading-none">{composeMinimized ? '⬆' : '⬇'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); setComposeOpen(false); }}
+                className="p-1 rounded hover:bg-slate-700 text-slate-400 hover:text-white transition-colors cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
               </button>
             </div>
+          </div>
 
-            {/* Modal Form */}
-            <form onSubmit={handleSendEmail} className="flex-1 flex flex-col overflow-y-auto p-6 space-y-4">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">To (Recipient Email):</label>
+          {!composeMinimized && (
+            <form onSubmit={handleSend} className="flex-1 flex flex-col overflow-hidden">
+              {/* From (readonly) */}
+              <div className="px-4 py-2.5 border-b border-slate-100 flex items-center gap-3">
+                <span className="text-xs text-slate-400 w-10 shrink-0">From</span>
+                <span className="text-xs text-slate-700 font-medium">{SENDER_NAME} &lt;{SENDER_EMAIL}&gt;</span>
+              </div>
+
+              {/* To */}
+              <div className="px-4 py-2.5 border-b border-slate-100 flex items-center gap-3">
+                <label className="text-xs text-slate-400 w-10 shrink-0">To</label>
                 <input
                   type="email"
                   required
                   placeholder="recipient@example.com"
                   value={composeTo}
                   onChange={(e) => setComposeTo(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-mono"
+                  className="flex-1 text-sm text-slate-900 bg-transparent border-0 outline-none placeholder:text-slate-300 font-medium"
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Subject:</label>
+              {/* Subject */}
+              <div className="px-4 py-2.5 border-b border-slate-100 flex items-center gap-3">
+                <label className="text-xs text-slate-400 w-10 shrink-0">Sub</label>
                 <input
                   type="text"
                   required
-                  placeholder="Subject of your email..."
+                  placeholder="Subject..."
                   value={composeSubject}
                   onChange={(e) => setComposeSubject(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-medium"
+                  className="flex-1 text-sm text-slate-900 bg-transparent border-0 outline-none placeholder:text-slate-300 font-medium"
                 />
               </div>
 
-              <div className="flex-1 flex flex-col">
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Message:</label>
-                <textarea
-                  required
-                  rows={9}
-                  placeholder="Type your email message here..."
-                  value={composeBody}
-                  onChange={(e) => setComposeBody(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-sans leading-relaxed resize-y"
-                />
-              </div>
+              {/* Body */}
+              <textarea
+                required
+                value={composeBody}
+                onChange={(e) => setComposeBody(e.target.value)}
+                placeholder="Write your message here..."
+                className="flex-1 px-4 py-3 text-sm text-slate-800 bg-transparent border-0 outline-none resize-none placeholder:text-slate-300 leading-relaxed"
+                style={{ minHeight: '200px' }}
+              />
 
-              {/* Modal Footer */}
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+              {/* Footer */}
+              <div className="px-4 py-3 border-t border-slate-100 flex items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => setComposeOpen(false)}
-                  disabled={sending}
-                  className="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                  className="text-xs text-slate-400 hover:text-slate-600 cursor-pointer"
                 >
-                  Cancel
+                  Discard
                 </button>
-
                 <button
                   type="submit"
                   disabled={sending}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-sm font-semibold transition-colors cursor-pointer shadow-sm"
                 >
                   {sending ? (
-                    <>
-                      <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                      <span>Sending...</span>
-                    </>
+                    <><Loader2 className="w-3.5 h-3.5 animate-spin" /><span>Sending...</span></>
                   ) : (
-                    <>
-                      <Send className="w-3.5 h-3.5" />
-                      <span>Send Email</span>
-                    </>
+                    <><Send className="w-3.5 h-3.5" /><span>Send</span></>
                   )}
                 </button>
               </div>
             </form>
-          </div>
+          )}
         </div>
       )}
     </div>

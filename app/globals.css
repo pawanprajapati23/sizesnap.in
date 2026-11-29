@@ -4,3 +4,16 @@
    NOT via the OS/browser "prefers-color-scheme: dark" media query.
    This keeps the admin panel always in light mode regardless of system theme. */
 @variant dark (&:where(.dark, .dark *));
+
+/* Admin panel: always render in light mode regardless of OS/browser dark mode */
+#admin-root,
+#admin-root * {
+  color-scheme: light only;
+}
+
+@media (prefers-color-scheme: dark) {
+  #admin-root {
+    background-color: #F8FAFC !important;
+    color: #0f172a !important;
+  }
+}

@@ -100,9 +100,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <AdminGuard>
-      <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans antialiased" style={{ colorScheme: 'light' }}>
+      <div id="admin-root" className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans antialiased" style={{ colorScheme: 'light', backgroundColor: '#F8FAFC', color: '#0f172a' }}>
         {/* Top Bar Contract: Zone 1 (Brand + Breadcrumb), Zone 2 (Spacer/Context), Zone 3 (Primary Actions) */}
-        <header className="sticky top-0 z-40 h-14 w-full bg-white border-b border-slate-200">
+        <header className="sticky top-0 z-40 h-14 w-full bg-white border-b border-slate-200" style={{ backgroundColor: 'white', borderColor: '#e2e8f0' }}>
           <div className="flex h-full items-center justify-between gap-8 px-4 sm:px-6">
             {/* Left: Mobile Drawer Button + Single-Line Brand & Breadcrumb */}
             <div className="flex items-center gap-3 min-w-0">
@@ -183,6 +183,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             className={`fixed md:static inset-y-0 left-0 z-30 w-60 bg-white border-r border-slate-200 flex flex-col justify-between transition-transform duration-150 ease-out ${
               mobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
             }`}
+            style={{ backgroundColor: 'white', borderColor: '#e2e8f0', color: '#0f172a' }}
           >
             <nav className="p-4 space-y-6">
               {NAV_GROUPS.map((group) => (
@@ -225,7 +226,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </aside>
 
           {/* Main Content Area */}
-          <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8" id="admin-main">
+          <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8" id="admin-main" style={{ backgroundColor: '#F8FAFC', color: '#0f172a' }}>
             <div className="max-w-6xl mx-auto">{children}</div>
           </main>
         </div>

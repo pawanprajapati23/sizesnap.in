@@ -259,7 +259,7 @@ export default function MailPage() {
   };
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full" style={{ colorScheme: 'light', backgroundColor: '#F8FAFC', color: '#0f172a' }}>
       {/* Alert Toast */}
       {alert && (
         <div className={`fixed top-4 right-4 z-[60] flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium animate-in slide-in-from-top-2 duration-200 ${
@@ -310,10 +310,10 @@ export default function MailPage() {
       </div>
 
       {/* Main 3-column layout */}
-      <div className="flex gap-0 flex-1 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden" style={{ minHeight: '600px', height: 'calc(100vh - 180px)' }}>
+      <div className="flex gap-0 flex-1 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden" style={{ minHeight: '600px', height: 'calc(100vh - 180px)', backgroundColor: 'white', borderColor: '#e2e8f0', colorScheme: 'light' }}>
 
         {/* Column 1: Folder Sidebar */}
-        <div className="w-44 shrink-0 border-r border-slate-100 flex flex-col py-3 px-2 bg-slate-50/50">
+        <div className="w-44 shrink-0 border-r border-slate-100 flex flex-col py-3 px-2 bg-slate-50/50" style={{ backgroundColor: '#f8fafc', borderColor: '#f1f5f9' }}>
           <div className="space-y-0.5">
             {FOLDERS.map((folder) => {
               const isActive = activeFolder === folder.id;

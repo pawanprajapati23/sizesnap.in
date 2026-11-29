@@ -4434,6 +4434,34 @@ export const ALL_TOOLS: ToolItem[] = [
     popular: true,
   },
   {
+    id: 'speedometer',
+    name: 'GPS Speedometer Online',
+    slug: 'speedometer',
+    categoryId: 'developer',
+    categoryTitle: 'Developer Tools',
+    shortDescription: 'Live online GPS speedometer in km/h, mph & m/s for Indian trains (Vande Bharat, Rajdhani), running pace, cycling & highway cars with HUD mode.',
+    route: '/tools/speedometer',
+    keywords: [
+      'speedometer online',
+      'gps speedometer online',
+      'live train speed check',
+      'train speed test online',
+      'check train speed live',
+      'running speed tracker',
+      'vande bharat live speed check',
+      'speed meter online',
+      'digital speedometer kmh',
+    ],
+    aliases: ['online speedometer', 'train speed test', 'speed meter', 'gps speed test', 'live train speed'],
+    searchIntent: 'Check real-time travel speed for trains, running, cycling, and driving in browser using GPS',
+    relatedTools: ['dead-pixel-test', 'webcam-test', 'mic-test', 'speaker-test', 'keyboard-test', 'mouse-test'],
+    processingType: 'client',
+    status: 'production',
+    seoPriority: 'High',
+    analyticsIdentifier: 'speedometer',
+    popular: true,
+  },
+  {
     id: 'jpg-to-pdf-under-200kb',
     name: 'JPG to PDF Under 200 KB',
     slug: 'jpg-to-pdf-under-200kb',
@@ -6316,6 +6344,7 @@ export const SIDEBAR_QUICK_LINKS: SidebarLink[] = [
   { title: '200 DPI Converter', slug: '200-dpi-converter' },
   { title: 'Photo & Signature Joiner', slug: 'photo-and-signature-joiner' },
   { title: 'Remove Background', slug: 'remove-background' },
+  { title: 'Live GPS Speedometer', slug: 'speedometer' },
   { title: 'Compress PDF (All Sizes)', slug: 'compress-pdf' },
 ];
 
@@ -6440,6 +6469,7 @@ export const NAV_MENUS: NavMenu[] = [
   {
     label: 'Device Tests',
     items: [
+      { name: 'GPS Speedometer Online', slug: 'speedometer' },
       { name: 'Mouse Test', slug: 'mouse-test' },
       { name: 'Keyboard Test', slug: 'keyboard-test' },
       { name: 'Dead Pixel Test', slug: 'dead-pixel-test' },

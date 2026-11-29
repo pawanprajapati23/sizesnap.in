@@ -152,6 +152,7 @@ const DEDICATED_TOOL_SLUGS = [
   'signature-resizer-10kb-to-20kb',
   'postcard-size-photo-maker',
   'id-card-front-back-merger',
+  'speedometer',
 ];
 
 export async function generateStaticParams() {

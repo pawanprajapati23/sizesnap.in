@@ -36,6 +36,7 @@ const KB_TAGS = [
   { label: 'Name & Date Photo', href: '/tools/add-name-and-date-on-photo' },
   { label: 'White BG Photo', href: '/tools/white-background-passport-photo' },
   { label: 'Doc Scanner', href: '/tools/document-scanner' },
+  { label: 'GPS Speedometer', href: '/tools/speedometer' },
 ];
 
 export function Footer() {
@@ -110,6 +111,7 @@ export function Footer() {
               <li><Link prefetch={false} href="/tools/compress-pdf-100kb" className="hover:text-[#6366F1] transition-colors">Compress PDF to 100KB</Link></li>
               <li><Link prefetch={false} href="/tools/compress-pdf-12kb" className="hover:text-[#6366F1] transition-colors">Compress PDF to 12KB</Link></li>
               <li><Link prefetch={false} href="/tools/passport-photo-maker" className="hover:text-[#6366F1] transition-colors">Passport photo maker online</Link></li>
+              <li><Link prefetch={false} href="/tools/speedometer" className="hover:text-[#6366F1] transition-colors">Live GPS Speedometer (Train/Run)</Link></li>
               <li><Link prefetch={false} href="/exams" className="hover:text-[#6366F1] transition-colors">Photo size for SSC &amp; UPSC</Link></li>
               <li><Link prefetch={false} href="/guides" className="hover:text-[#6366F1] transition-colors">Hindi &amp; English Exam Guides</Link></li>
               <li><Link prefetch={false} href="/blog" className="hover:text-[#6366F1] transition-colors">SizeSnap Guides &amp; Blog</Link></li>

@@ -715,6 +715,12 @@ export function getSeoRedirect(pathname: string): string | null {
     'image-compression': 'compress-image',
     'png-image-to-jpg': 'png-to-jpg',
     'png-jpeg-jpg': 'png-to-jpg',
+    'gps-speedometer': 'speedometer',
+    'online-speedometer': 'speedometer',
+    'train-speed-test': 'speedometer',
+    'live-train-speed': 'speedometer',
+    'running-speed-tracker': 'speedometer',
+    'speed-meter': 'speedometer',
   };
 
   if (ALIAS_MAP[slug]) {

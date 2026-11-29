@@ -1,7 +1,7 @@
 'use client';
 
 import '@/app/globals.css';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import AdminGuard from '@/components/AdminGuard';
@@ -13,6 +13,7 @@ import {
   Wrench,
   HeartPulse,
   Inbox,
+  Mail,
   BookOpen,
   LogOut,
   ExternalLink,
@@ -32,8 +33,9 @@ const NAV_GROUPS = [
   {
     groupLabel: 'Content & Operations',
     items: [
+      { href: '/admin/mail', label: 'Email Webmail', icon: Mail },
       { href: '/admin/blog', label: 'Blog CMS', icon: BookOpen },
-      { href: '/admin/inbox', label: 'User Inbox', icon: Inbox },
+      { href: '/admin/inbox', label: 'User Feedback', icon: Inbox },
       { href: '/admin/health', label: 'Route Health', icon: HeartPulse },
     ],
   },
@@ -41,6 +43,7 @@ const NAV_GROUPS = [
 
 const PAGE_TITLES: Record<string, string> = {
   '/admin': 'Overview & Visitor Traffic',
+  '/admin/mail': 'Webmail & Email Management',
   '/admin/live-activity': 'Live Conversion Stream',
   '/admin/tools': 'Tools Catalog & Diagnostics',
   '/admin/performance': 'Tools Catalog & Diagnostics',
@@ -56,6 +59,27 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isLoginPage = pathname === '/admin/login';
+
+  // Prevent and clean up any ad network overlays, iframes, or scripts inside admin
+  useEffect(() => {
+    const cleanupAds = () => {
+      const adSelectors = [
+        'script[src*="quge5.com"]',
+        'script[src*="monetag"]',
+        '[id^="zone-"]',
+        '.ad-container',
+        'ins.adsbygoogle',
+        'div[style*="2147483647"]',
+      ];
+      adSelectors.forEach((sel) => {
+        document.querySelectorAll(sel).forEach((el) => el.remove());
+      });
+    };
+
+    cleanupAds();
+    const timer = setTimeout(cleanupAds, 500);
+    return () => clearTimeout(timer);
+  }, [pathname]);
 
   const currentTitle =
     (pathname && PAGE_TITLES[pathname]) ||

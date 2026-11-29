@@ -1,6 +1,23 @@
 'use client';
 
-// Zero-ad configuration: Ad scripts disabled site-wide for maximum Core Web Vitals speed and privacy.
+import { usePathname } from 'next/navigation';
+import Script from 'next/script';
+
 export default function AdScripts() {
-  return null;
+  const pathname = usePathname();
+
+  // Strictly block ads on all admin routes and API routes
+  if (!pathname || pathname.startsWith('/admin') || pathname.startsWith('/api')) {
+    return null;
+  }
+
+  return (
+    <Script
+      id="monetag-ad-tag"
+      src="https://quge5.com/88/tag.min.js"
+      data-zone="306772"
+      strategy="lazyOnload"
+      data-cfasync="false"
+    />
+  );
 }

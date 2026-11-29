@@ -317,3 +317,140 @@ export const deleteFeedback = async (id: string) => {
   }
 };
 
+
+
+// ---- ADMIN WEBMAIL / RESEND EMAIL SYSTEM ----
+
+export interface EmailMessage {
+  id: string;
+  direction: 'inbound' | 'outbound';
+  from: string;
+  to: string[];
+  subject: string;
+  text?: string;
+  html?: string;
+  timestamp: number;
+  threadId?: string;
+  messageId?: string;
+  folder: 'inbox' | 'sent' | 'trash';
+  read: boolean;
+  replyTo?: string;
+  inReplyTo?: string;
+}
+
+export const saveEmailMessage = async (
+  data: Omit<EmailMessage, 'id'>,
+  customId?: string
+): Promise<string> => {
+  try {
+    const folder = data.folder || (data.direction === 'inbound' ? 'inbox' : 'sent');
+    const folderRef = ref(db, `emails/${folder}`);
+    const messageRef = customId ? ref(db, `emails/${folder}/${customId}`) : push(folderRef);
+    const key = customId || messageRef.key || `${Date.now()}`;
+    await set(messageRef, {
+      ...data,
+      folder,
+      timestamp: data.timestamp || Date.now(),
+    });
+    return key;
+  } catch (err) {
+    console.error('Failed to save email message:', err);
+    throw err;
+  }
+};
+
+export const fetchEmailMessages = async (
+  folder: 'inbox' | 'sent' | 'trash' = 'inbox'
+): Promise<EmailMessage[]> => {
+  try {
+    const snapshot = await get(ref(db, `emails/${folder}`));
+    if (!snapshot.exists()) return [];
+
+    const data = snapshot.val();
+    const list: EmailMessage[] = Object.keys(data).map((key) => ({
+      id: key,
+      folder,
+      ...data[key],
+    }));
+
+    // Sort newest first
+    return list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+  } catch (err) {
+    console.error(`Failed to fetch ${folder} emails:`, err);
+    return [];
+  }
+};
+
+export const markEmailAsRead = async (
+  id: string,
+  folder: 'inbox' | 'sent' | 'trash' = 'inbox'
+) => {
+  try {
+    const emailRef = ref(db, `emails/${folder}/${id}/read`);
+    await set(emailRef, true);
+  } catch (err) {
+    console.error('Failed to mark email as read:', err);
+  }
+};
+
+export const moveEmailToTrash = async (
+  id: string,
+  fromFolder: 'inbox' | 'sent'
+) => {
+  try {
+    const sourceRef = ref(db, `emails/${fromFolder}/${id}`);
+    const snapshot = await get(sourceRef);
+    if (!snapshot.exists()) return;
+
+    const data = snapshot.val();
+    const targetRef = ref(db, `emails/trash/${id}`);
+    await set(targetRef, {
+      ...data,
+      originalFolder: fromFolder,
+      folder: 'trash',
+      deletedAt: Date.now(),
+    });
+
+    // Remove from original folder
+    await set(sourceRef, null);
+  } catch (err) {
+    console.error('Failed to move email to trash:', err);
+    throw err;
+  }
+};
+
+export const restoreEmailFromTrash = async (id: string) => {
+  try {
+    const trashRef = ref(db, `emails/trash/${id}`);
+    const snapshot = await get(trashRef);
+    if (!snapshot.exists()) return;
+
+    const data = snapshot.val();
+    const destination = (data.originalFolder as 'inbox' | 'sent') || (data.direction === 'inbound' ? 'inbox' : 'sent');
+    const targetRef = ref(db, `emails/${destination}/${id}`);
+
+    const { deletedAt, originalFolder, ...rest } = data;
+    await set(targetRef, {
+      ...rest,
+      folder: destination,
+    });
+
+    await set(trashRef, null);
+  } catch (err) {
+    console.error('Failed to restore email from trash:', err);
+    throw err;
+  }
+};
+
+export const deleteEmailPermanently = async (
+  id: string,
+  folder: 'inbox' | 'sent' | 'trash' = 'trash'
+) => {
+  try {
+    const emailRef = ref(db, `emails/${folder}/${id}`);
+    await set(emailRef, null);
+  } catch (err) {
+    console.error('Failed to delete email permanently:', err);
+    throw err;
+  }
+};

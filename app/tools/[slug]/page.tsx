@@ -153,6 +153,7 @@ const DEDICATED_TOOL_SLUGS = [
   'postcard-size-photo-maker',
   'id-card-front-back-merger',
   'speedometer',
+  'url-shortener',
 ];
 
 export async function generateStaticParams() {

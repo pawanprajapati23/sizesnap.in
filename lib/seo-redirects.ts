@@ -71,6 +71,7 @@ export const SYSTEM_ROUTES = new Set([
   'privacy-policy',
   'terms',
   'tools',
+  's',
   'exams',
   'guides',
   'blog',
@@ -721,6 +722,11 @@ export function getSeoRedirect(pathname: string): string | null {
     'live-train-speed': 'speedometer',
     'running-speed-tracker': 'speedometer',
     'speed-meter': 'speedometer',
+    'link-shortener': 'url-shortener',
+    'short-url': 'url-shortener',
+    'shorten-url': 'url-shortener',
+    'free-url-shortener': 'url-shortener',
+    'custom-url-shortener': 'url-shortener',
   };
 
   if (ALIAS_MAP[slug]) {

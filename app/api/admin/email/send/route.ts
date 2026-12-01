@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getResendClient, isResendConfigured, DEFAULT_FROM_ADDRESS, RESEND_FROM_EMAIL } from '@/lib/resend';
 import { saveEmailMessage } from '@/lib/firebase';
 
+const MAX_TOTAL_ATTACHMENT_BYTES = 4 * 1024 * 1024; // 4 MB safe limit for serverless body
+
 export async function POST(req: NextRequest) {
   try {
     if (!isResendConfigured()) {
@@ -14,8 +16,71 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json();
-    const { to, subject, html, text, inReplyTo } = body;
+    const contentType = req.headers.get('content-type') || '';
+    let to = '';
+    let subject = '';
+    let html = '';
+    let text = '';
+    let inReplyTo = '';
+    const resendAttachments: { filename: string; content: Buffer; contentType?: string }[] = [];
+
+    if (contentType.includes('multipart/form-data')) {
+      const formData = await req.formData();
+      to = String(formData.get('to') || '');
+      subject = String(formData.get('subject') || '');
+      html = String(formData.get('html') || '');
+      text = String(formData.get('text') || '');
+      inReplyTo = String(formData.get('inReplyTo') || '');
+
+      const files = formData.getAll('attachments');
+      let totalSize = 0;
+
+      for (const entry of files) {
+        if (entry instanceof File && entry.size > 0) {
+          totalSize += entry.size;
+          if (totalSize > MAX_TOTAL_ATTACHMENT_BYTES) {
+            return NextResponse.json(
+              { success: false, error: 'Total attachment size must be under 4 MB.' },
+              { status: 400 }
+            );
+          }
+          const buf = Buffer.from(await entry.arrayBuffer());
+          resendAttachments.push({
+            filename: entry.name || 'attachment',
+            content: buf,
+            contentType: entry.type || undefined,
+          });
+        }
+      }
+    } else {
+      const body = await req.json();
+      to = body.to || '';
+      subject = body.subject || '';
+      html = body.html || '';
+      text = body.text || '';
+      inReplyTo = body.inReplyTo || '';
+
+      if (Array.isArray(body.attachments)) {
+        let totalSize = 0;
+        for (const att of body.attachments) {
+          if (att?.filename && att?.content) {
+            const buf = Buffer.from(att.content, 'base64');
+            totalSize += buf.byteLength;
+            if (totalSize > MAX_TOTAL_ATTACHMENT_BYTES) {
+              return NextResponse.json(
+                { success: false, error: 'Total attachment size must be under 4 MB.' },
+                { status: 400 }
+              );
+            }
+            resendAttachments.push({
+              filename: att.filename,
+              content: buf,
+              contentType: att.contentType || undefined,
+            });
+          }
+        }
+      }
+    }
 
     if (!to || !to.trim()) {
       return NextResponse.json({ success: false, error: 'Recipient email (to) is required.' }, { status: 400 });
@@ -25,7 +90,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Subject is required.' }, { status: 400 });
     }
 
-    if (!html && !text) {
+    if (!html && !text && resendAttachments.length === 0) {
       return NextResponse.json({ success: false, error: 'Email content (message) cannot be empty.' }, { status: 400 });
     }
 
@@ -46,6 +111,10 @@ export async function POST(req: NextRequest) {
       html: html || `<p style="white-space: pre-wrap; font-family: sans-serif;">${text}</p>`,
       text: text || '',
     };
+
+    if (resendAttachments.length > 0) {
+      emailPayload.attachments = resendAttachments;
+    }
 
     if (Object.keys(headers).length > 0) {
       emailPayload.headers = headers;

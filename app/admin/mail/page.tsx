@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useRef } from 'react';
 import {
   Mail,
   Send,
@@ -144,6 +144,8 @@ export default function MailPage() {
   const [composeTo, setComposeTo] = useState('');
   const [composeSubject, setComposeSubject] = useState('');
   const [composeBody, setComposeBody] = useState('');
+  const [composeAttachments, setComposeAttachments] = useState<File[]>([]);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [inReplyTo, setInReplyTo] = useState<string | undefined>(undefined);
   const [sending, setSending] = useState(false);
   const [composeMinimized, setComposeMinimized] = useState(false);
@@ -200,21 +202,49 @@ export default function MailPage() {
     );
   }, [threads, searchQuery]);
 
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selected = Array.from(e.target.files || []);
+    if (selected.length === 0) return;
+
+    const merged = [...composeAttachments, ...selected];
+    const totalBytes = merged.reduce((sum, f) => sum + f.size, 0);
+    if (totalBytes > 4 * 1024 * 1024) {
+      setAlert({ type: 'error', text: 'Total attachment size must be under 4 MB.' });
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
+
+    setComposeAttachments(merged);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
+  const removeComposeAttachment = (index: number) => {
+    setComposeAttachments((prev) => prev.filter((_, idx) => idx !== index));
+  };
+
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!composeTo.trim() || !composeSubject.trim() || !composeBody.trim()) return;
     setSending(true);
     try {
+      const formData = new FormData();
+      formData.append('to', composeTo.trim());
+      formData.append('subject', composeSubject.trim());
+      formData.append('text', composeBody.trim());
+      if (inReplyTo) formData.append('inReplyTo', inReplyTo);
+      composeAttachments.forEach((file) => {
+        formData.append('attachments', file);
+      });
+
       const res = await fetch('/api/admin/email/send', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ to: composeTo.trim(), subject: composeSubject.trim(), text: composeBody.trim(), inReplyTo }),
+        body: formData,
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error);
       setAlert({ type: 'success', text: `Email sent to ${composeTo}!` });
       setComposeOpen(false);
-      setComposeTo(''); setComposeSubject(''); setComposeBody(''); setInReplyTo(undefined);
+      setComposeTo(''); setComposeSubject(''); setComposeBody(''); setComposeAttachments([]); setInReplyTo(undefined);
       if (activeFolder === 'sent') {
         loadThreads('sent');
         setTimeout(() => loadThreads('sent'), 1000);
@@ -748,8 +778,8 @@ export default function MailPage() {
       {/* Compose Floating Window */}
       {composeOpen && (
         <div
-          className="fixed bottom-6 right-6 z-50 w-[520px] rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col bg-white animate-in slide-in-from-bottom-4 duration-200"
-          style={{ maxHeight: composeMinimized ? '52px' : '480px' }}
+          className="fixed bottom-6 right-6 z-50 w-[540px] max-w-[calc(100vw-24px)] rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col bg-white animate-in slide-in-from-bottom-4 duration-200"
+          style={{ maxHeight: composeMinimized ? '52px' : '560px' }}
         >
           {/* Compose Header */}
           <div className="flex items-center justify-between px-4 py-3 bg-slate-900 cursor-pointer" onClick={() => setComposeMinimized(!composeMinimized)}>
@@ -821,18 +851,63 @@ export default function MailPage() {
                 onChange={(e) => setComposeBody(e.target.value)}
                 placeholder="Write your message here..."
                 className="flex-1 px-4 py-3 text-sm text-slate-800 bg-transparent border-0 outline-none resize-none placeholder:text-slate-300 leading-relaxed"
-                style={{ minHeight: '200px' }}
+                style={{ minHeight: '160px' }}
+              />
+
+              {/* Attached files preview chips */}
+              {composeAttachments.length > 0 && (
+                <div className="px-4 py-2 border-t border-slate-100 bg-slate-50/70 flex flex-wrap gap-2 max-h-28 overflow-y-auto">
+                  {composeAttachments.map((file, idx) => (
+                    <div
+                      key={`${file.name}-${idx}`}
+                      className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700 max-w-[230px]"
+                    >
+                      {getFileIcon(file.name)}
+                      <span className="truncate font-medium">{file.name}</span>
+                      <span className="text-[10px] text-slate-400 shrink-0">({formatFileSize(file.size)})</span>
+                      <button
+                        type="button"
+                        onClick={() => removeComposeAttachment(idx)}
+                        className="text-slate-400 hover:text-rose-600 cursor-pointer shrink-0"
+                        title="Remove attachment"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Hidden File Input */}
+              <input
+                ref={fileInputRef}
+                type="file"
+                multiple
+                accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.txt,.csv,.zip"
+                onChange={handleFileSelect}
+                className="hidden"
               />
 
               {/* Footer */}
               <div className="px-4 py-3 border-t border-slate-100 flex items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => setComposeOpen(false)}
-                  className="text-xs text-slate-400 hover:text-slate-600 cursor-pointer"
-                >
-                  Discard
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 text-xs font-medium text-slate-600 hover:text-indigo-700 transition-colors cursor-pointer"
+                    title="Attach PDF, image, or document (max 4 MB)"
+                  >
+                    <Paperclip className="w-3.5 h-3.5" />
+                    <span>Attach File / PDF</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setComposeOpen(false); setComposeAttachments([]); }}
+                    className="text-xs text-slate-400 hover:text-slate-600 cursor-pointer px-2"
+                  >
+                    Discard
+                  </button>
+                </div>
                 <button
                   type="submit"
                   disabled={sending}

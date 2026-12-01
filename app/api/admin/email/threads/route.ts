@@ -61,6 +61,15 @@ export async function GET(req: NextRequest) {
         if (emailRes.data) {
           const email = emailRes.data;
           const toList = Array.isArray(email.to) ? email.to : [email.to];
+          let sentAttachments: any[] = [];
+          try {
+            const attRes = await resend.get<any>(`/emails/${email.id}/attachments`);
+            if (Array.isArray(attRes.data?.data)) {
+              sentAttachments = attRes.data.data;
+            }
+          } catch {
+            // Optional sent attachment listing
+          }
           return NextResponse.json({
             success: true,
             thread: {
@@ -72,6 +81,7 @@ export async function GET(req: NextRequest) {
               received_at: email.created_at,
               folder: 'sent',
               email_count: 1,
+              has_attachment: sentAttachments.length > 0,
             },
             messages: [
               {
@@ -84,6 +94,7 @@ export async function GET(req: NextRequest) {
                 html: email.html || (email.text ? `<p style="white-space: pre-wrap;">${email.text}</p>` : ''),
                 received_at: email.created_at,
                 message_id: email.message_id,
+                attachments: sentAttachments,
               },
             ],
           });

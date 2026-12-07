@@ -68,6 +68,7 @@ const KNOWN_EXTRA_TOOLS = new Set([
 export const SYSTEM_ROUTES = new Set([
   'about',
   'contact',
+  'disclaimer',
   'privacy-policy',
   'terms',
   'tools',
@@ -89,16 +90,25 @@ export const SYSTEM_ROUTES = new Set([
   'social-media-tools',
   'ecommerce-tools',
   'student-calculators',
+  'age-calculator',
+  'attendance-calculator',
+  'cgpa-calculator',
   'cgpa-to-percentage',
   'sgpa-to-percentage',
+  'marks-percentage-calculator',
+  'percentage-calculator',
   'required-marks-calculator',
   'exam-percentage-calculator',
+  'study-hours-calculator',
   'admin',
   'api',
   '_next',
   'favicon.ico',
   'favicon.svg',
   'logo.svg',
+  'opengraph-image',
+  'twitter-image',
+  'manifest.webmanifest',
   'robots.txt',
   'sitemap.xml',
   'site.webmanifest',
@@ -245,6 +255,33 @@ export function getSeoRedirect(pathname: string): string | null {
     cleanPath.includes('teacher-exam')
   ) {
     return '/exams/ctet-kvs-photo-signature-resizer';
+  }
+
+  if (
+    cleanPath.includes('cuet-ug') ||
+    cleanPath.includes('cuet-pg') ||
+    cleanPath.includes('cuet-photo') ||
+    cleanPath.includes('cuet-signature')
+  ) {
+    return '/exams/cuet-ug-pg-photo-signature-resizer';
+  }
+
+  if (
+    cleanPath.includes('agniveer') ||
+    cleanPath.includes('agnipath') ||
+    cleanPath.includes('indian-army-photo') ||
+    cleanPath.includes('airforce-photo')
+  ) {
+    return '/exams/agniveer-army-navy-airforce-photo-signature-resizer';
+  }
+
+  if (
+    cleanPath.includes('parivahan') ||
+    cleanPath.includes('sarathi') ||
+    cleanPath.includes('driving-licence') ||
+    cleanPath.includes('driving-license')
+  ) {
+    return '/exams/sarathi-parivahan-driving-licence-photo-signature-resizer';
   }
 
   // 2. Document scanner, enhancer & shadow removal
@@ -417,6 +454,10 @@ export function getSeoRedirect(pathname: string): string | null {
   const photoKbMatch = cleanPath.match(/(?:^|\/)(?:jpg)?(\d+)(?:-)?kb(?:-photo|-photo-size|-size)?/);
   if (photoKbMatch) {
     const kb = photoKbMatch[1];
+    const canonicalCompressSlug = `compress-image-to-${kb}kb`;
+    if (TOOL_SLUG_SET.has(canonicalCompressSlug) || KNOWN_EXTRA_TOOLS.has(canonicalCompressSlug)) {
+      return `/tools/${canonicalCompressSlug}`;
+    }
     const candidateSlug = `${kb}kb-photo-size`;
     if (TOOL_SLUG_SET.has(candidateSlug) || KNOWN_EXTRA_TOOLS.has(candidateSlug)) {
       return `/tools/${candidateSlug}`;

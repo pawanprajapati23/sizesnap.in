@@ -200,6 +200,11 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
       siteName: 'SizeSnap',
       type: 'website',
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: seoTitle,
+      description: seoDesc,
+    },
   };
 }
 

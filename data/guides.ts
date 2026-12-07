@@ -44,8 +44,8 @@ export const GUIDES_LIST: GuideArticle[] = [
     primaryToolLabel: 'Open 20KB Photo Compressor',
     secondaryTools: [
       { label: 'Compress Between 20KB to 50KB', href: '/tools/compress-image-between-20kb-to-50kb' },
-      { label: '30KB Photo Resizer', href: '/tools/30kb-photo-size' },
-      { label: '50KB Photo Resizer', href: '/tools/50kb-photo-size' },
+      { label: '30KB Photo Resizer', href: '/tools/compress-image-to-30kb' },
+      { label: '50KB Photo Resizer', href: '/tools/compress-image-to-50kb' },
       { label: 'SSC Photo & Sign Resizer', href: '/exams/ssc-photo-signature-resizer' },
     ],
     specTable: {
@@ -325,6 +325,123 @@ export const GUIDES_LIST: GuideArticle[] = [
       {
         q: 'PAN card form ke liye Aadhaar PDF ka size kitna hona chahiye?',
         a: 'Aadhaar ya kisi bhi supporting proof PDF ka size 300KB se kam hona chahiye. Aap SizeSnap ke Compress PDF to 200KB tool se ise 5 second me bana sakte hain.',
+      },
+    ],
+  },
+  {
+    slug: 'upsc-triple-signature-ssc-live-photo-rules-2026',
+    title: 'UPSC Triple Signature (20-100KB) & SSC 2026 Live Photo / 6x2cm Signature Rules',
+    hindiTitle: 'UPSC Triple Signature Aur SSC Live Photo + 6×2 cm Signature Kaise Banaye (2026)',
+    badge: '2026 New Rules',
+    category: 'Exam Photo & Sign',
+    readTime: '5 min read',
+    metaTitle: 'UPSC Triple Signature & SSC 2026 Signature Size Guide | SizeSnap',
+    metaDescription:
+      'Step-by-step Hindi & English guide for UPSC 2026 Triple Signature rule (3 vertical signs, 20-100KB) and SSC 2026 Live Photo + 6x2 cm signature (10-20KB).',
+    summary:
+      'UPSC aur SSC ne 2026 ke naye notifications me photo aur signature ke rules badal diye hain—UPSC me ab white paper par 3 baar vertical signature (Triple Signature) aur SSC me Live Photo ke sath 6×2 cm (10–20 KB) signature mandatory hai.',
+    primaryToolHref: '/exams/upsc-photo-signature-resizer',
+    primaryToolLabel: 'Open UPSC & SSC Resizer',
+    secondaryTools: [
+      { label: 'SSC Photo & Signature Resizer', href: '/exams/ssc-photo-signature-resizer' },
+      { label: 'Signature Resizer (10KB–20KB)', href: '/tools/signature-resizer-10kb-to-20kb' },
+      { label: 'Remove Shadow from Signature', href: '/tools/remove-shadow-from-document' },
+      { label: 'Add Name & Date (DOP) on Photo', href: '/tools/add-name-and-date-on-photo' },
+    ],
+    specTable: {
+      caption: 'UPSC 2026 vs SSC 2026 Updated Photo & Signature Specifications',
+      headers: ['Exam Board', 'Photo Rule (2026)', 'Signature Rule (2026)', 'Allowed File Size'],
+      rows: [
+        ['UPSC (CSE / NDA / CDS)', '350×350 to 1000×1000 px + Name/Date', '3 Vertical Signatures on White Sheet', 'Photo: 20–300 KB | Sign: 20–100 KB'],
+        ['SSC (CGL / CHSL / GD / MTS)', 'Live Webcam / App Photo Capture', '6.0 × 2.0 cm Running Hand (No Caps)', 'Signature: Strictly 10 KB – 20 KB'],
+        ['RRB Railway (NTPC / Group D)', 'Live Photo Capture on Portal', 'Dark Ink Running Hand on White Paper', 'Signature: 30 KB – 49 KB (or <70 KB)'],
+      ],
+    },
+    sections: [
+      {
+        heading: '1. UPSC Triple Signature Kya Hai Aur Mobile Se Kaise Banaye?',
+        body: 'Naye UPSC application process me candidates ko ek safed unruled A4 sheet par black pen se upar se niche 3 baar apna signature karna hota hai, fir teeno signatures ko ek hi rectangular frame me crop karke 20 KB se 100 KB ke beech JPG upload karna hota hai.',
+        bullets: [
+          'Hamesha pure white unruled paper aur dark black ballpoint pen ka use karein.',
+          'Mobile se photo lene ke baad SizeSnap Shadow Remover se background ekdum safed karein.',
+          'Crop karke 350×350 px ya 500×500 px aur ~45 KB target set karke download karein.',
+        ],
+      },
+      {
+        heading: '2. SSC 2026 Live Photo & 10KB–20KB Signature Rejection Se Kaise Bachein?',
+        body: 'SSC portal par ab passport photo live capture hoti hai, lekin 70% forms signature galat hone (blur, shadow, ya 20KB se zyada) ke karan reject hote hain. SizeSnap 10KB–20KB signature resizer automatically shadow hata kar exact 15 KB–18 KB sharp JPEG banata hai.',
+      },
+    ],
+    howToSteps: [
+      'Plain white paper par black pen se apna clear signature (UPSC ke liye 3 baar vertical) karein.',
+      'Achi roshni me phone camera se sidha photo lein aur upar diye gaye Resizer button ko kholein.',
+      'Signature tab select karein—tool automatic pixel ratio aur exact KB lock kar dega.',
+      'Preview check karke download karein aur UPSC OTR ya SSC portal par upload karein.',
+    ],
+    faqs: [
+      {
+        q: 'UPSC Triple Signature ka file size kitna hona chahiye?',
+        a: 'UPSC Triple Signature JPG/JPEG format me 20 KB se 100 KB ke beech (350×350 se 1000×1000 pixels) hona chahiye.',
+      },
+      {
+        q: 'SSC signature CAPITAL letters me kar sakte hain kya?',
+        a: 'Nahi! SSC notification ke anusaar CAPITAL / BLOCK letters me kiya gaya signature ya miniature/blurred signature sidha reject kar diya jata hai.',
+      },
+    ],
+  },
+  {
+    slug: 'cuet-agniveer-driving-licence-photo-signature-size-guide',
+    title: 'CUET 2026, Agniveer & Sarathi Parivahan Driving Licence Photo Size Guide',
+    hindiTitle: 'CUET, Agniveer Aur Driving Licence (Parivahan) Photo & Signature Size Guide',
+    badge: '2026 Trending',
+    category: 'ID Card & Portal',
+    readTime: '4 min read',
+    metaTitle: 'CUET, Agniveer & Driving Licence Photo Size Guide | SizeSnap',
+    metaDescription:
+      'Complete 2026 Hindi & English guide for NTA CUET UG/PG photo (10-200KB), Agniveer slate DOP photo (10-50KB), and Sarathi Parivahan DL photo/signature (under 20KB).',
+    summary:
+      'Chahe aap NTA CUET UG/PG admission form bhar rahe hon, Agniveer Army/Navy/Air Force bharti me apply kar rahe hon, ya Sarathi Parivahan par Driving Licence banwa rahe hon—ek hi jagah sabhi official 2026 photo aur signature sizes janein.',
+    primaryToolHref: '/exams/cuet-ug-pg-photo-signature-resizer',
+    primaryToolLabel: 'Open CUET 2026 Resizer',
+    secondaryTools: [
+      { label: 'Agniveer Photo & Sign Resizer', href: '/exams/agniveer-army-navy-airforce-photo-signature-resizer' },
+      { label: 'Driving Licence (Sarathi) Resizer', href: '/exams/sarathi-parivahan-driving-licence-photo-signature-resizer' },
+      { label: 'Compress Image to 20KB', href: '/tools/compress-image-to-20kb' },
+      { label: 'Compress Image to 50KB', href: '/tools/compress-image-to-50kb' },
+    ],
+    specTable: {
+      caption: 'CUET 2026, Agniveer & Sarathi Parivahan Official Upload Specs',
+      headers: ['Portal / Exam', 'Photo Specs', 'Signature Specs', 'Special Rule'],
+      rows: [
+        ['NTA CUET UG / PG 2026', '10 KB – 200 KB (80% face, JPG)', '4 KB – 30 KB (JPG)', 'Plain white background, both ears visible'],
+        ['Agniveer (Army / IAF / Navy)', '10 KB – 50 KB (Army: 5–20 KB)', '10 KB – 30 KB (JPG)', 'Black chest slate with Name & DOP for IAF'],
+        ['Sarathi Parivahan (DL / LL)', '420 × 525 px (10 KB – 20 KB)', '256 × 64 px (10 KB – 20 KB)', 'Strictly under 20 KB hard limit'],
+      ],
+    },
+    sections: [
+      {
+        heading: '1. Sarathi Parivahan Driving Licence Photo & Signature 20KB Se Kam Kaise Karein?',
+        body: 'RTO Parivahan portal par sabse zyada error "File size should not exceed 20KB" ka aata hai. SizeSnap ke Sarathi DL Resizer me photo automatically 420×525 px (~16 KB) aur signature 256×64 px (~15 KB) ban jata hai.',
+      },
+      {
+        heading: '2. CUET & Agniveer Form Ke Liye Safe KB Target Kya Rakhein?',
+        body: 'CUET photo ke liye 50–80 KB aur signature ke liye 15–20 KB sabse safe rehta hai. Agniveervayu (Air Force) ke liye photo me black slate par white chalk se CAPITAL letters me Name & Date (DOP) hona zaroori hai.',
+      },
+    ],
+    howToSteps: [
+      'Apne portal (CUET, Agniveer, ya Sarathi Driving Licence) ka 1-click resizer open karein.',
+      'Apni photo ya signature upload karein—saara processing browser me locally hota hai.',
+      'Green Portal Compliant badge aur exact KB verify karein.',
+      'Download karke direct NTA, Agnipath, ya Parivahan portal par upload karein.',
+    ],
+    faqs: [
+      {
+        q: 'Driving Licence (Sarathi Parivahan) ke liye photo aur sign kitne KB ka chahiye?',
+        a: 'Sarathi Parivahan portal par Learner Licence (LL) aur Driving Licence (DL) dono ke liye photo (420×525 px) aur signature (256×64 px) strictly 10 KB se 20 KB ke beech JPG format me hone chahiye.',
+      },
+      {
+        q: 'CUET UG 2026 me signature size limit kya hai?',
+        a: 'NTA CUET UG/PG me signature JPG/JPEG format me 4 KB se 30 KB ke beech hona chahiye, plain white paper par running hand me.',
       },
     ],
   },

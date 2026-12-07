@@ -56,19 +56,21 @@ export function UrlShortenerTool() {
   const [lookupResult, setLookupResult] = useState<SavedLinkItem | null>(null);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) setHistory(parsed.slice(0, 10));
+    queueMicrotask(() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) setHistory(parsed.slice(0, 10));
+        }
+      } catch {
+        // Ignore invalid storage
       }
-    } catch {
-      // Ignore invalid storage
-    }
 
-    if (typeof window !== 'undefined' && window.location.search.includes('notfound=1')) {
-      setError('The short link you opened does not exist or has expired. Create a new one below!');
-    }
+      if (typeof window !== 'undefined' && window.location.search.includes('notfound=1')) {
+        setError('The short link you opened does not exist or has expired. Create a new one below!');
+      }
+    });
   }, []);
 
   const persistHistory = useCallback((items: SavedLinkItem[]) => {

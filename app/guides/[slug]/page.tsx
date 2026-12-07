@@ -48,7 +48,13 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
       title: guide.metaTitle,
       description: guide.metaDescription,
       url: `https://www.sizesnap.in/guides/${guide.slug}`,
+      siteName: 'SizeSnap',
       type: 'article',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: guide.metaTitle,
+      description: guide.metaDescription,
     },
   };
 }

@@ -3,11 +3,35 @@ import type { Metadata } from 'next';
 import { ExactKbPage } from '@/components/templates/ExactKbPage';
 
 export const metadata: Metadata = {
-  title: 'Compress Image to 50KB Online Free for Govt Exams | SizeSnap 2026',
+  title: 'Compress Image to 50KB Online Free (50KB Photo Size) | SizeSnap',
   description:
-    'Reduce passport photo size to exactly 50KB for government job applications, admission forms, and university portals. Fast, secure, and 100% offline.',
+    'Reduce passport photo size to exact 50KB online free (jpg50kb) for SSC, UPSC, Police, Agniveer & college admission forms. 100% private in-browser tool.',
+  keywords: [
+    'compress image to 50kb',
+    '50kb photo size',
+    'jpg50kb',
+    'resize image to 50kb',
+    'photo size 50kb',
+    'reduce photo size to 50kb',
+    'passport photo 50kb',
+    'photo ko 50kb kaise kare',
+  ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/compress-image-to-50kb',
+  },
+  openGraph: {
+    title: 'Compress Image to 50KB Online Free (50KB Photo Size) | SizeSnap',
+    description:
+      'Reduce passport photo size to exact 50KB online free for SSC, UPSC, Police & admission portals. 100% browser privacy.',
+    url: 'https://www.sizesnap.in/tools/compress-image-to-50kb',
+    siteName: 'SizeSnap',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Compress Image to 50KB Online Free | SizeSnap',
+    description:
+      'Instant 50KB passport photo compressor for Indian govt exams and university forms.',
   },
 };
 

@@ -4,11 +4,36 @@ import type { Metadata } from 'next';
 import { ExactKbPage } from '@/components/templates/ExactKbPage';
 
 export const metadata: Metadata = {
-  title: 'Compress Image to 20KB Online Free for SSC UPSC | SizeSnap 2026',
+  title: 'Compress Image to 20KB Online Free (20KB Photo Size) | SizeSnap',
   description:
-    'Compress photo to 20kb and reduce image size to 20kb online free. 100% private image compressor for SSC, UPSC, and government exams. Exact KB resizer without losing quality.',
+    'Compress photo or signature to exact 20KB online free without blur. Ideal 20KB photo size converter (jpg20kb) for SSC, UPSC, IBPS, Railway & govt exam forms.',
+  keywords: [
+    'compress image to 20kb',
+    '20kb photo size',
+    'jpg20kb',
+    'photo size 20 kb',
+    'resize image to 20kb',
+    'compress photo to 20kb',
+    'signature resize 20kb',
+    'photo ko 20kb me kaise convert kare',
+    'reduce image size to 20kb',
+  ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/compress-image-to-20kb',
+  },
+  openGraph: {
+    title: 'Compress Image to 20KB Online Free (20KB Photo Size) | SizeSnap',
+    description:
+      'Compress photo or signature to exact 20KB online free without blur. 100% browser-side privacy for SSC, UPSC & govt exams.',
+    url: 'https://www.sizesnap.in/tools/compress-image-to-20kb',
+    siteName: 'SizeSnap',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Compress Image to 20KB Online Free | SizeSnap',
+    description:
+      'Instant 20KB photo & signature compressor for SSC, UPSC, IBPS & Indian government exam forms.',
   },
 };
 

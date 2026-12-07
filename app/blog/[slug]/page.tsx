@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { getPublishedArticleBySlug } from '@/lib/blog';
-import { BLOG_CATEGORIES } from '@/data/blog';
+import { BLOG_CATEGORIES, BUILTIN_ARTICLES } from '@/data/blog';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import sanitizeHtml from 'sanitize-html';
@@ -15,6 +15,12 @@ import RelatedArticles from '@/components/blog/RelatedArticles';
 import { getOptimizedCloudinaryUrl } from '@/lib/cloudinary';
 
 export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  return BUILTIN_ARTICLES.filter((a) => a.status === 'PUBLISHED').map((article) => ({
+    slug: article.slug,
+  }));
+}
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -35,20 +41,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ogImages.push(getOptimizedCloudinaryUrl(article.coverImage, { width: 1200, height: 630, crop: 'fill' }));
   }
 
+  const resolvedTitle = article.seoTitle || `${article.title} | SizeSnap`;
+  const resolvedDesc = article.seoDescription || article.excerpt;
+  const resolvedImages =
+    ogImages.length > 0 ? ogImages : ['https://www.sizesnap.in/opengraph-image'];
+
   return {
-    title: article.seoTitle || `${article.title} - SizeSnap Blog`,
-    description: article.seoDescription || article.excerpt,
+    title: resolvedTitle,
+    description: resolvedDesc,
     alternates: {
       canonical: article.canonicalUrl || `https://www.sizesnap.in/blog/${article.slug}`,
     },
     openGraph: {
-      title: article.seoTitle || article.title,
-      description: article.seoDescription || article.excerpt,
+      title: resolvedTitle,
+      description: resolvedDesc,
+      url: article.canonicalUrl || `https://www.sizesnap.in/blog/${article.slug}`,
+      siteName: 'SizeSnap',
       type: 'article',
       publishedTime: article.publishedAt ? new Date(article.publishedAt).toISOString() : undefined,
       modifiedTime: article.updatedAt ? new Date(article.updatedAt).toISOString() : undefined,
       authors: [article.author.name],
-      images: ogImages.length > 0 ? ogImages : undefined,
+      images: resolvedImages,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: resolvedTitle,
+      description: resolvedDesc,
+      images: resolvedImages,
     },
     robots: article.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
@@ -77,33 +96,84 @@ export default async function ArticlePage({ params }: Props) {
 
   const isBase64 = (str?: string) => str?.startsWith('data:');
   const optimizedCover = article.coverImage && !isBase64(article.coverImage) ? getOptimizedCloudinaryUrl(article.coverImage, { width: 1200, height: 630, crop: 'fill' }) : null;
-  const jsonLdImage = (article.ogImage ? getOptimizedCloudinaryUrl(article.ogImage, { width: 1200, height: 630, crop: 'fill' }) : null) || optimizedCover || 'https://www.sizesnap.in/logo.png';
+  const jsonLdImage =
+    (article.ogImage ? getOptimizedCloudinaryUrl(article.ogImage, { width: 1200, height: 630, crop: 'fill' }) : null) ||
+    optimizedCover ||
+    'https://www.sizesnap.in/opengraph-image';
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: article.title,
-    description: article.excerpt,
-    image: jsonLdImage,
-    datePublished: article.publishedAt ? new Date(article.publishedAt).toISOString() : '',
-    dateModified: article.updatedAt ? new Date(article.updatedAt).toISOString() : '',
-    author: {
-      '@type': 'Person',
-      name: article.author.name,
-      url: article.author.socialLinks?.website || `https://www.sizesnap.in/blog`,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'SizeSnap',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://www.sizesnap.in/logo.png',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        headline: article.title,
+        description: article.excerpt,
+        image: jsonLdImage,
+        datePublished: article.publishedAt ? new Date(article.publishedAt).toISOString() : undefined,
+        dateModified: article.updatedAt
+          ? new Date(article.updatedAt).toISOString()
+          : article.publishedAt
+          ? new Date(article.publishedAt).toISOString()
+          : undefined,
+        author: {
+          '@type': 'Person',
+          name: article.author.name,
+          url: article.author.socialLinks?.website || 'https://www.sizesnap.in/blog',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'SizeSnap',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://www.sizesnap.in/logo.png',
+          },
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `https://www.sizesnap.in/blog/${article.slug}`,
+        },
       },
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `https://www.sizesnap.in/blog/${article.slug}`,
-    },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://www.sizesnap.in/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Blog',
+            item: 'https://www.sizesnap.in/blog',
+          },
+          ...(category
+            ? [
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: category.title,
+                  item: `https://www.sizesnap.in/blog/category/${category.slug}`,
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 4,
+                  name: article.title,
+                  item: `https://www.sizesnap.in/blog/${article.slug}`,
+                },
+              ]
+            : [
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: article.title,
+                  item: `https://www.sizesnap.in/blog/${article.slug}`,
+                },
+              ]),
+        ],
+      },
+    ],
   };
 
   return (

@@ -3,11 +3,34 @@ import type { Metadata } from 'next';
 import { ExactKbPage } from '@/components/templates/ExactKbPage';
 
 export const metadata: Metadata = {
-  title: 'Compress Image to 100KB Online Free for IBPS NEET | SizeSnap 2026',
+  title: 'Compress Image to 100KB Online Free (100KB Photo Size) | SizeSnap',
   description:
-    'Reduce scanned document and photo size to exactly 100KB for government job applications, admission forms, and university portals. Fast, secure, and 100% offline.',
+    'Reduce photo or scanned document size to exact 100KB online free (jpg100kb) for IBPS, NEET, UPSC, CUET & scholarship portals. 100% private in browser.',
+  keywords: [
+    'compress image to 100kb',
+    '100kb photo size',
+    'jpg100kb',
+    'resize image to 100kb',
+    'photo size 100kb',
+    'reduce image size to 100kb',
+    'document photo 100kb',
+  ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/compress-image-to-100kb',
+  },
+  openGraph: {
+    title: 'Compress Image to 100KB Online Free (100KB Photo Size) | SizeSnap',
+    description:
+      'Reduce photo or scanned document size to exact 100KB online free for IBPS, NEET, UPSC & CUET portals. Zero server uploads.',
+    url: 'https://www.sizesnap.in/tools/compress-image-to-100kb',
+    siteName: 'SizeSnap',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Compress Image to 100KB Online Free | SizeSnap',
+    description:
+      'Instant 100KB photo & document compressor with 100% client-side privacy.',
   },
 };
 

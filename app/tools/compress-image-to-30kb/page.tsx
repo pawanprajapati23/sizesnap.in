@@ -3,13 +3,14 @@ import type { Metadata } from 'next';
 import { ExactKbPage } from '@/components/templates/ExactKbPage';
 
 export const metadata: Metadata = {
-  title: 'Compress Image to 30KB Online Free (Under 30 KB JPG) | SizeSnap',
+  title: 'Compress Image to 30KB Online Free (30KB Photo Size) | SizeSnap',
   description:
-    'Compress photo or signature to exact 30KB online for free. Perfect 30KB JPG resizer for PAN Card (NSDL/UTIITSL), SSC, and IBPS bank applications.',
+    'Compress photo or signature to exact 30KB online free. Perfect 30KB JPG resizer (jpg30kb) for PAN Card (NSDL/UTIITSL), CUET, SSC & IBPS applications.',
   keywords: [
     'compress image to 30kb',
     'image compressor to 30kb',
     '30kb photo size',
+    'jpg30kb',
     'photo size 30kb',
     'pan card signature 30kb',
     'reduce image size to 30kb',
@@ -18,6 +19,20 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/compress-image-to-30kb',
+  },
+  openGraph: {
+    title: 'Compress Image to 30KB Online Free (30KB Photo Size) | SizeSnap',
+    description:
+      'Compress photo or signature to exact 30KB online free for PAN Card, CUET, SSC & IBPS forms. 100% browser-side privacy.',
+    url: 'https://www.sizesnap.in/tools/compress-image-to-30kb',
+    siteName: 'SizeSnap',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Compress Image to 30KB Online Free | SizeSnap',
+    description:
+      'Instant 30KB photo & signature compressor for PAN Card, CUET & bank exam portals.',
   },
 };
 

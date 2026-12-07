@@ -6,8 +6,8 @@ import { Sidebar } from '@/components/Sidebar';
 import { ImageToPdfConverter } from '@/components/tool-ui/ImageToPdfConverter';
 import { ALL_TOOLS } from '@/data/tools';
 import { ToolButton } from '@/components/ToolButton';
-import { ChevronRight, Lock, Zap, Shield, HelpCircle, FileText, CheckCircle2 } from 'lucide-react';
-import { RelatedTools } from '@/components/RelatedTools';
+import { ChevronRight, Lock, Zap, Shield, HelpCircle } from 'lucide-react';
+import { WhatsAppShareButton } from '@/components/WhatsAppShareButton';
 
 interface FaqItem {
   q: string;
@@ -193,33 +193,17 @@ export function JpgToPdfUnderKbPage({
                 <ImageToPdfConverter initialTargetMaxKb={targetKb} />
               </div>
 
-              {/* Quick KB Switcher */}
-              <div className="bg-white p-4 sm:p-5 rounded-[4px] border border-gray-200 shadow-xs">
-                <h3 className="text-xs sm:text-sm font-bold text-gray-900 mb-2">
-                  Convert JPG to PDF by Exact KB Limits:
-                </h3>
-                <div className="flex flex-wrap gap-2 text-xs">
-                  {[
-                    { label: 'JPG to PDF Under 100 KB', href: '/tools/jpg-to-pdf-under-100kb', kb: 100 },
-                    { label: 'JPG to PDF Under 150 KB', href: '/tools/jpg-to-pdf-under-150kb', kb: 150 },
-                    { label: 'JPG to PDF Under 200 KB', href: '/tools/jpg-to-pdf-under-200kb', kb: 200 },
-                    { label: 'JPG to PDF Under 500 KB', href: '/tools/jpg-to-pdf-under-500kb', kb: 500 },
-                    { label: 'Compress PDF', href: '/tools/compress-pdf', kb: 0 },
-                    { label: 'Document Scanner', href: '/tools/document-scanner', kb: 0 },
-                  ].map((btn) => (
-                    <Link
-                      key={btn.label}
-                      href={btn.href}
-                      className={`px-3 py-1.5 rounded-[4px] transition-colors border font-medium ${
-                        btn.kb === targetKb
-                          ? 'bg-[#414FA8] text-white border-[#414FA8] shadow-xs'
-                          : 'bg-gray-50 text-gray-700 border-gray-200 hover:bg-[#EEF1FB] hover:border-[#414FA8] hover:text-[#414FA8]'
-                      }`}
-                    >
-                      {btn.label}
-                    </Link>
-                  ))}
+              {/* Share & Exam Cross-Links */}
+              <div className="bg-white p-4 rounded-[4px] border border-gray-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
+                <div className="text-xs text-gray-600">
+                  <span className="font-semibold text-gray-800">Helpful for exam or scholarship forms?</span>{' '}
+                  Share this under-{targetKb}KB PDF tool with friends.
                 </div>
+                <WhatsAppShareButton
+                  title={title}
+                  message={`Convert JPG marksheets & documents to PDF strictly under ${targetKb}KB free (no upload):`}
+                  showCopyLink
+                />
               </div>
 
 

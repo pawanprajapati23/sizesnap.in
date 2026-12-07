@@ -45,28 +45,26 @@ export function ToolDirectory({
   // Prioritize core high-intent money tools followed by top trending tools
   const popularTools = useMemo(() => {
     const pinnedSlugs = [
-      'compress-pdf-140kb',
+      'compress-image-to-20kb',
+      'compress-image-to-50kb',
       'signature-resizer-10kb-to-20kb',
-      'id-card-front-back-merger',
-      'postcard-size-photo-maker',
-      'compress-pdf',
+      'compress-pdf-140kb',
+      'pan-card-photo-resizer',
+      'compress-image-to-100kb',
       'jpg-to-pdf-under-150kb',
+      'passport-photo-maker',
+      'compress-pdf',
+      'id-card-front-back-merger',
+      'add-name-and-date-on-photo',
+      'resize-image-3-5cm-4-5cm',
+      'postcard-size-photo-maker',
       'merge-pdf',
       '14kb-photo-size',
-      'passport-photo-maker',
       'image-to-pdf',
       'compress-pdf-200kb',
       'compress-pdf-100kb',
-      'pan-card-photo-resizer',
-      '20kb-photo-size',
-      '50kb-photo-size',
       'compress-image-to-12kb',
       'compress-image-to-13kb',
-      '100kb-photo-size',
-      'compress-image-to-20kb',
-      'compress-image-to-50kb',
-      'resize-image-3-5cm-4-5cm',
-      'add-name-and-date-on-photo',
       'white-background-passport-photo',
     ];
 
@@ -232,10 +230,22 @@ export function ToolDirectory({
                 NEET &amp; JEE
               </Link>
               <Link
-                href="/tools/photo-and-signature-joiner"
+                href="/exams/cuet-ug-pg-photo-signature-resizer"
                 className="px-2.5 py-1 rounded bg-[#EEF1FB] hover:bg-[#E2E7F8] text-[#414FA8] font-medium border border-[#9AA3C8]/40 transition-colors"
               >
-                Photo &amp; Signature Joiner
+                CUET UG/PG
+              </Link>
+              <Link
+                href="/exams/agniveer-army-navy-airforce-photo-signature-resizer"
+                className="px-2.5 py-1 rounded bg-[#EEF1FB] hover:bg-[#E2E7F8] text-[#414FA8] font-medium border border-[#9AA3C8]/40 transition-colors"
+              >
+                Agniveer 2026
+              </Link>
+              <Link
+                href="/exams/sarathi-parivahan-driving-licence-photo-signature-resizer"
+                className="px-2.5 py-1 rounded bg-[#EEF1FB] hover:bg-[#E2E7F8] text-[#414FA8] font-medium border border-[#9AA3C8]/40 transition-colors"
+              >
+                Driving Licence (DL)
               </Link>
               <Link
                 href="/exams"
@@ -288,19 +298,19 @@ export function ToolDirectory({
                 13 KB Photo
               </Link>
               <Link
-                href="/tools/20kb-photo-size"
+                href="/tools/compress-image-to-20kb"
                 className="px-2.5 py-1 rounded bg-indigo-50/70 hover:bg-indigo-100/80 text-[#414FA8] font-bold border border-[#414FA8]/30 transition-colors"
               >
                 20 KB Photo
               </Link>
               <Link
-                href="/tools/50kb-photo-size"
+                href="/tools/compress-image-to-50kb"
                 className="px-2.5 py-1 rounded bg-indigo-50/70 hover:bg-indigo-100/80 text-[#414FA8] font-bold border border-[#414FA8]/30 transition-colors"
               >
                 50 KB Photo
               </Link>
               <Link
-                href="/tools/100kb-photo-size"
+                href="/tools/compress-image-to-100kb"
                 className="px-2.5 py-1 rounded bg-gray-50 hover:bg-emerald-50 text-gray-700 hover:text-emerald-800 font-medium border border-gray-200 hover:border-emerald-300 transition-colors"
               >
                 100 KB Photo

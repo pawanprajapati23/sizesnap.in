@@ -9,6 +9,7 @@ import { ToolButton } from '@/components/ToolButton';
 import { ChevronRight, Lock, Zap, Shield, HelpCircle } from 'lucide-react';
 import { RelatedTools } from '@/components/RelatedTools';
 import { KbTargetPills } from '@/components/KbTargetPills';
+import { WhatsAppShareButton } from '@/components/WhatsAppShareButton';
 
 interface FaqItem {
   q: string;
@@ -138,16 +139,23 @@ export function ExactKbPage({
                   {description}
                 </p>
 
-                <div className="flex flex-wrap gap-3 mt-4">
-                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-1 rounded">
-                    <Lock className="h-3 w-3" /> 100% Secure
+                <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-gray-100">
+                  <div className="flex flex-wrap gap-2">
+                    <div className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-1 rounded">
+                      <Lock className="h-3 w-3" /> 100% Secure
+                    </div>
+                    <div className="flex items-center gap-1.5 text-[11px] font-medium text-blue-700 bg-blue-50 px-2 py-1 rounded">
+                      <Zap className="h-3 w-3" /> Local Processing
+                    </div>
+                    <div className="flex items-center gap-1.5 text-[11px] font-medium text-purple-700 bg-purple-50 px-2 py-1 rounded">
+                      <Shield className="h-3 w-3" /> No Watermark
+                    </div>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-blue-700 bg-blue-50 px-2 py-1 rounded">
-                    <Zap className="h-3 w-3" /> Local Processing
-                  </div>
-                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-purple-700 bg-purple-50 px-2 py-1 rounded">
-                    <Shield className="h-3 w-3" /> No Watermark
-                  </div>
+                  <WhatsAppShareButton
+                    title={title}
+                    message={`Free ${targetKb}KB photo compressor (no blur, 100% private) for exam forms:`}
+                    showCopyLink
+                  />
                 </div>
               </div>
 
@@ -169,6 +177,27 @@ export function ExactKbPage({
                     : `compress-image-to-${targetKb}kb`
                 }
               />
+
+              {/* Exam & Guides Cross-Link Bar */}
+              <div className="bg-[#EEF1FB]/60 p-3.5 sm:p-4 rounded-[4px] border border-[#9AA3C8]/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="text-gray-700 font-medium">
+                  Filling SSC, UPSC, CUET, Railway, Agniveer, or Driving Licence forms?
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    href="/exams"
+                    className="px-2.5 py-1 rounded bg-[#414FA8] hover:bg-[#343f88] text-white font-semibold transition-colors"
+                  >
+                    1-Click Exam Presets →
+                  </Link>
+                  <Link
+                    href="/guides"
+                    className="px-2.5 py-1 rounded bg-white hover:bg-gray-50 text-[#414FA8] border border-[#9AA3C8]/50 font-semibold transition-colors"
+                  >
+                    Hindi &amp; English Guides
+                  </Link>
+                </div>
+              </div>
 
 
               {/* Dynamic Article Section */}

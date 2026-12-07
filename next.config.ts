@@ -268,6 +268,68 @@ const nextConfig: NextConfig = {
         destination: '/exams/ssc-photo-signature-resizer',
         permanent: true,
       },
+      {
+        source: '/tools/ssc-photo-and-signature-resizer',
+        destination: '/exams/ssc-photo-signature-resizer',
+        permanent: true,
+      },
+      {
+        source: '/tools/passport-size-photo-3.5x4.5cm',
+        destination: '/tools/resize-image-3-5cm-4-5cm',
+        permanent: true,
+      },
+      // Consolidate cannibalizing duplicate *kb-photo-size pages into canonical compress-image-to-*kb winners
+      {
+        source: '/tools/20kb-photo-size',
+        destination: '/tools/compress-image-to-20kb',
+        permanent: true,
+      },
+      {
+        source: '/tools/30kb-photo-size',
+        destination: '/tools/compress-image-to-30kb',
+        permanent: true,
+      },
+      {
+        source: '/tools/50kb-photo-size',
+        destination: '/tools/compress-image-to-50kb',
+        permanent: true,
+      },
+      {
+        source: '/tools/100kb-photo-size',
+        destination: '/tools/compress-image-to-100kb',
+        permanent: true,
+      },
+      // Consolidate duplicate /tools/<calc> routes into dedicated root student calculator pages
+      {
+        source: '/tools/age-calculator',
+        destination: '/age-calculator',
+        permanent: true,
+      },
+      {
+        source: '/tools/attendance-calculator',
+        destination: '/attendance-calculator',
+        permanent: true,
+      },
+      {
+        source: '/tools/cgpa-calculator',
+        destination: '/cgpa-calculator',
+        permanent: true,
+      },
+      {
+        source: '/tools/marks-percentage-calculator',
+        destination: '/marks-percentage-calculator',
+        permanent: true,
+      },
+      {
+        source: '/tools/percentage-calculator',
+        destination: '/percentage-calculator',
+        permanent: true,
+      },
+      {
+        source: '/tools/study-hours-calculator',
+        destination: '/study-hours-calculator',
+        permanent: true,
+      },
     ];
   },
   async headers() {
@@ -280,8 +342,30 @@ const nextConfig: NextConfig = {
             value: 'application/javascript; charset=utf-8',
           },
           {
+            key: 'Cache-Control',
+            value: 'no-cache, no-store, must-revalidate',
+          },
+          {
             key: 'Service-Worker-Allowed',
             value: '/',
+          },
+        ],
+      },
+      {
+        source: '/admin/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow, noarchive',
+          },
+        ],
+      },
+      {
+        source: '/api/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
           },
         ],
       },
@@ -291,6 +375,10 @@ const nextConfig: NextConfig = {
           {
             key: 'X-Frame-Options',
             value: 'SAMEORIGIN',
+          },
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff',
           },
           {
             key: 'Referrer-Policy',

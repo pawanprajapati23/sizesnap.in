@@ -19,6 +19,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { HindiExamGuide } from '@/components/HindiExamGuides';
+import { WhatsAppShareButton } from '@/components/WhatsAppShareButton';
 
 const EXAM_BLOG_GUIDES: Record<string, { title: string; href: string }> = {
   ssc: {
@@ -77,6 +78,18 @@ const EXAM_BLOG_GUIDES: Record<string, { title: string; href: string }> = {
     title: 'PAN Card Photo (213×213 px, 300 DPI) & Signature Guide',
     href: '/guides/pan-card-photo-signature-size-nsdl-utiitsl-guide',
   },
+  cuet: {
+    title: 'CUET 2026, Agniveer & Parivahan Photo & Signature Guide',
+    href: '/guides/cuet-agniveer-driving-licence-photo-signature-size-guide',
+  },
+  agniveer: {
+    title: 'Agniveer Slate DOP Photo & Signature Size Guide (2026)',
+    href: '/guides/cuet-agniveer-driving-licence-photo-signature-size-guide',
+  },
+  'sarathi-dl': {
+    title: 'Sarathi Parivahan Driving Licence 20KB Photo & Sign Guide',
+    href: '/guides/cuet-agniveer-driving-licence-photo-signature-size-guide',
+  },
 };
 
 interface ExamPageProps {
@@ -111,7 +124,13 @@ export async function generateMetadata({ params }: ExamPageProps): Promise<Metad
       title: exam.metaTitle,
       description: exam.metaDescription,
       url: `https://www.sizesnap.in/exams/${exam.slug}`,
+      siteName: 'SizeSnap',
       type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: exam.metaTitle,
+      description: exam.metaDescription,
     },
   };
 }
@@ -257,6 +276,15 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                 {exam.summary}
               </p>
+
+              <div className="pt-2">
+                <WhatsAppShareButton
+                  url={`https://www.sizesnap.in/exams/${exam.slug}`}
+                  title={exam.name}
+                  message={`${exam.shortTitle} form bhar rahe ho? Yahan se 1 click me exact KB photo & signature ban jayega (100% free & private):`}
+                  showCopyLink
+                />
+              </div>
             </div>
 
             {/* Interactive Resizing Engine */}

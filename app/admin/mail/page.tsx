@@ -192,7 +192,11 @@ export default function MailPage() {
     }
   };
 
-  useEffect(() => { loadThreads(activeFolder); }, [activeFolder]);
+  useEffect(() => {
+    queueMicrotask(() => {
+      void loadThreads(activeFolder);
+    });
+  }, [activeFolder]);
 
   const filteredThreads = useMemo(() => {
     if (!searchQuery.trim()) return threads;

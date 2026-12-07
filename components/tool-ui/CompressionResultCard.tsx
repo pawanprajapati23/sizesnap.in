@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Download, CheckCircle2, Eye, ShieldCheck, Share2, Printer, Award } from 'lucide-react';
 import { formatBytes, calculateSavings } from '@/lib/format-utils';
 import { trackDownload } from '@/lib/firebase';
+import { WhatsAppShareButton } from '@/components/WhatsAppShareButton';
 
 export interface CompressedResult {
   blob: Blob;
@@ -288,19 +289,24 @@ export function CompressionResultCard({
         </button>
       </div>
 
-      {/* Pro Cyber-Cafe & Multi-Doc Quick Handoff */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100 text-[11px] text-gray-500">
+      {/* Pro Cyber-Cafe & Multi-Doc Quick Handoff + Viral WhatsApp Share */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-gray-100 text-[11px] text-gray-500">
         <div className="flex items-center gap-1.5">
           <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
           <span>100% Client-Side Private (Zero Server Upload)</span>
         </div>
-        <Link
-          href="/tools/cyber-cafe-passport-photo-maker"
-          className="inline-flex items-center gap-1 font-semibold text-[#414FA8] hover:underline"
-        >
-          <Printer className="h-3 w-3" />
-          <span>Arrange on 4×6 / A4 Print Sheet →</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/tools/cyber-cafe-passport-photo-maker"
+            className="inline-flex items-center gap-1 font-semibold text-[#414FA8] hover:underline"
+          >
+            <Printer className="h-3 w-3" />
+            <span>Arrange on 4×6 / A4 Print Sheet →</span>
+          </Link>
+          <WhatsAppShareButton
+            message={`Just resized my photo to ${formatBytes(result.size)} in 2 seconds for free on SizeSnap:`}
+          />
+        </div>
       </div>
     </div>
   );

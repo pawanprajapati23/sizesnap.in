@@ -17,23 +17,85 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Indian Govt Exam Photo & Signature Resizer Hub (SSC, UPSC, Police, Bank) | SizeSnap',
+  title: 'Govt Exam Photo & Signature Resizer (SSC, UPSC, CUET) | SizeSnap',
   description:
-    'Free 1-click photo and signature resizer for all Indian government exams. Exact 20KB-50KB limits, 3.5x4.5cm dimensions, and Name & Date (DOP) stamping for SSC CGL, UPSC OTR, Delhi Police, UP Police, and IBPS.',
+    'Free 1-click photo & signature resizer for SSC, UPSC, CUET, Agniveer, Police, Railway, Bank & Driving Licence portals. Exact KB & DOP stamp in browser.',
   alternates: {
     canonical: 'https://www.sizesnap.in/exams',
   },
   openGraph: {
-    title: 'Indian Govt Exam Photo & Signature Resizer Hub | SizeSnap',
+    title: 'Govt Exam Photo & Signature Resizer Hub (2026) | SizeSnap',
     description:
-      'Official dimension presets for SSC, UPSC, Delhi Police, UP Police, and Banking exams. 100% free, private in browser.',
+      'Official dimension presets for SSC, UPSC, CUET, Agniveer, Police, Bank & Parivahan portals. 100% free & private in browser.',
     url: 'https://www.sizesnap.in/exams',
+    siteName: 'SizeSnap',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Govt Exam Photo & Signature Resizer Hub | SizeSnap',
+    description:
+      '1-click official photo & signature presets for SSC, UPSC, CUET, Agniveer, Railway & PAN portals.',
   },
 };
 
 export default function ExamsHubPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: 'Indian Govt Exam Photo & Signature Resizer Hub',
+        url: 'https://www.sizesnap.in/exams',
+        description:
+          'Official 2026 dimension and KB presets for SSC, UPSC, CUET, Agniveer, Railway RRB, Police, IBPS, PAN, and Sarathi Parivahan portals.',
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: EXAM_PRESETS.map((exam, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: exam.name,
+            url: `https://www.sizesnap.in/exams/${exam.slug}`,
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.sizesnap.in/' },
+          { '@type': 'ListItem', position: 2, name: 'Govt Exams', item: 'https://www.sizesnap.in/exams' },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Can I resize my signature on mobile phone?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes! SizeSnap runs 100% locally in your mobile browser. Take a photo of your signature with your phone camera, upload it here, and our tool auto-crops and compresses it to the exact 10KB-20KB limit.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How does SizeSnap add Name & Date of Photo (DOP)?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Our tool draws a crisp white bar across the bottom of your photograph and writes your full name and date in bold black uppercase text, meeting official UPSC OTR, NEET, and State Commission norms.',
+            },
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F5F7]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Navbar />
 
       <main className="flex-1 w-full max-w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">

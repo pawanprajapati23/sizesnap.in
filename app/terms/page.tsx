@@ -25,7 +25,7 @@ export default function TermsPage() {
             <FileText className="h-6 w-6 text-[#414FA8]" />
             <h1 className="text-2xl font-bold text-gray-900">Terms of Service</h1>
           </div>
-          <p className="text-xs text-gray-500 mb-6">Last updated: {new Date().toLocaleDateString()}</p>
+          <p className="text-xs text-gray-500 mb-6">Last updated: April 2026</p>
 
           <section className="space-y-6 text-xs sm:text-sm text-gray-700 leading-relaxed">
             <div>
@@ -36,9 +36,13 @@ export default function TermsPage() {
             </div>
 
             <div>
-              <h2 className="text-base font-bold text-gray-900 mb-2">2. Use of Service (Free Tool Disclaimer)</h2>
+              <h2 className="text-base font-bold text-gray-900 mb-2">2. Independent Utility Platform (Non-Government Disclaimer)</h2>
               <p>
-                SizeSnap provides free online tools to resize, compress, and convert images and PDF files directly in your web browser. This service is provided <strong>&quot;as is&quot; and &quot;as available&quot;</strong> without any warranties of any kind. We do not charge users for the utilization of these tools.
+                SizeSnap provides free online tools to resize, compress, and convert images and PDF files directly in your web browser. This service is provided <strong>&quot;as is&quot; and &quot;as available&quot;</strong> without any warranties of any kind. SizeSnap is an independent utility platform and is not affiliated with SSC, UPSC, NTA, IBPS, Indian Railways, Sarathi Parivahan, or any government authority. See our full{' '}
+                <Link href="/disclaimer" className="text-[#414FA8] font-semibold hover:underline">
+                  Disclaimer
+                </Link>{' '}
+                for details.
               </p>
             </div>
 

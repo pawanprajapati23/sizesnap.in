@@ -16,18 +16,25 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Exam Photo, Signature & Exact KB Compression Guides (Hindi & English) | SizeSnap',
+  title: 'Exam Photo, Sign & KB Compression Guides (Hindi) | SizeSnap',
   description:
-    'Step-by-step Hindi, Hinglish, and English tutorials on how to resize photos to 20KB-50KB, add Name & Date (DOP) for SSC/UPSC/NEET, resize signatures to 10KB-20KB, and compress PDFs under 100KB-200KB.',
+    'Step-by-step Hindi, Hinglish & English tutorials: resize photo to 20KB-50KB, add Name & Date (DOP), UPSC triple signature, and compress PDF under 140KB.',
   alternates: {
     canonical: 'https://www.sizesnap.in/guides',
   },
   openGraph: {
-    title: 'Exam Photo, Signature & Exact KB Compression Guides | SizeSnap',
+    title: 'Exam Photo, Signature & Exact KB Guides (Hindi & English) | SizeSnap',
     description:
-      'Complete English & Hinglish guides for SSC, UPSC, IBPS, Railway, NEET, PAN Card, and exact KB photo/PDF compression.',
+      'Complete English & Hinglish guides for SSC, UPSC, CUET, Agniveer, Railway, PAN Card, and exact KB photo/PDF compression.',
     url: 'https://www.sizesnap.in/guides',
+    siteName: 'SizeSnap',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Exam Photo, Sign & KB Compression Guides | SizeSnap',
+    description:
+      'Easy Hindi & English step-by-step tutorials for 20KB photos, 10-20KB signatures & 140KB PDFs.',
   },
 };
 
@@ -230,7 +237,7 @@ export default function GuidesHubPage() {
               href="/exams"
               className="inline-flex items-center gap-1 text-xs font-bold text-[#414FA8] hover:underline"
             >
-              <span>View All 13+ Exam Boards</span>
+              <span>View All 16+ Exam Boards</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -239,6 +246,9 @@ export default function GuidesHubPage() {
             {[
               { label: 'SSC CGL / CHSL / GD', href: '/exams/ssc-photo-signature-resizer' },
               { label: 'UPSC CSE / NDA / OTR', href: '/exams/upsc-photo-signature-resizer' },
+              { label: 'CUET UG & PG 2026', href: '/exams/cuet-ug-pg-photo-signature-resizer' },
+              { label: 'Agniveer Army / Vayu', href: '/exams/agniveer-army-navy-airforce-photo-signature-resizer' },
+              { label: 'Driving Licence (Sarathi)', href: '/exams/sarathi-parivahan-driving-licence-photo-signature-resizer' },
               { label: 'IBPS & SBI Bank 4-in-1', href: '/exams/ibps-bank-photo-signature-resizer' },
               { label: 'Railway RRB (30-70KB)', href: '/exams/rrb-railway-photo-signature-resizer' },
               { label: 'NEET UG & JEE Main', href: '/exams/neet-jee-photo-signature-resizer' },

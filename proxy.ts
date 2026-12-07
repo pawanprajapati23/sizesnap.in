@@ -36,6 +36,6 @@ export const config = {
      * - _next/image (image optimization files)
      * - favicon.ico, sitemap.xml, robots.txt, etc.
      */
-    '/((?!api|_next/static|_next/image|favicon\\.ico|sitemap\\.xml|robots\\.txt|icon\\.svg).*)',
+    '/((?!api|_next/static|_next/image|favicon\\.ico|sitemap\\.xml|robots\\.txt|ads\\.txt|sw\\.js|manifest\\.webmanifest|opengraph-image|twitter-image|icon\\.svg).*)',
   ],
 };

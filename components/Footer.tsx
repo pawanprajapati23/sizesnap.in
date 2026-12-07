@@ -139,18 +139,22 @@ export function Footer() {
         </div>
       </div>
 
-      {/* 5. Copyright Bar (Pi7 style) */}
+      {/* 5. Copyright & Compliance Bar */}
       <div className="bg-[#06090F] border-t border-gray-800 pb-8 sm:pb-0">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 space-y-2.5">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
             <p>&copy; 2026 SizeSnap.in. All rights reserved.</p>
             <div className="flex items-center flex-wrap gap-4 font-medium tracking-wide">
-              <Link prefetch={false} href="/about" className="hover:text-gray-300 transition-colors">About Us</Link>
-              <Link prefetch={false} href="/contact" className="hover:text-gray-300 transition-colors">Contact</Link>
-              <Link prefetch={false} href="/privacy-policy" className="hover:text-gray-300 transition-colors">Privacy Policy</Link>
-              <Link prefetch={false} href="/terms" className="hover:text-gray-300 transition-colors">Terms</Link>
+              <Link prefetch={false} href="/about" className="hover:text-white transition-colors">About Us</Link>
+              <Link prefetch={false} href="/contact" className="hover:text-white transition-colors">Contact</Link>
+              <Link prefetch={false} href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
+              <Link prefetch={false} href="/terms" className="hover:text-white transition-colors">Terms</Link>
+              <Link prefetch={false} href="/disclaimer" className="hover:text-white transition-colors">Disclaimer</Link>
             </div>
           </div>
+          <p className="text-[11px] text-gray-500 text-center sm:text-left leading-relaxed">
+            Independent Utility Notice: SizeSnap.in is privately operated and is not affiliated with SSC, UPSC, NTA, IBPS, Indian Railways, Sarathi Parivahan, or any government body.
+          </p>
         </div>
       </div>
     </footer>

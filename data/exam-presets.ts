@@ -1097,9 +1097,231 @@ export const EXAM_PRESETS: ExamPreset[] = [
       },
     ],
   },
+  {
+    id: 'cuet',
+    slug: 'cuet-ug-pg-photo-signature-resizer',
+    name: 'CUET UG & PG Photo & Signature Resizer (2026)',
+    shortTitle: 'CUET UG / PG (NTA)',
+    authority: 'National Testing Agency (NTA CUET)',
+    badge: '15L+ Students',
+    metaTitle: 'CUET 2026 Photo & Signature Resizer (10-200KB) | SizeSnap',
+    metaDescription:
+      'Resize photo (10KB-200KB, 80% face) and signature (4KB-30KB) for NTA CUET UG & PG 2026 application form online free. 100% browser-side privacy.',
+    summary:
+      'NTA CUET UG & PG 2026 application portals require a recent passport photograph between 10 KB and 200 KB (80% face coverage, ears clearly visible on white background) and a black/blue ink signature strictly between 4 KB and 30 KB.',
+    popularFor: ['CUET UG 2026', 'CUET PG 2026', 'Delhi University CSAS', 'BHU / JNU / Central University Admission'],
+    documents: [
+      {
+        id: 'photo',
+        title: 'CUET Passport Photo (10-200 KB)',
+        minKb: 10,
+        maxKb: 200,
+        recommendedKb: 60,
+        widthPx: 350,
+        heightPx: 450,
+        widthCm: 3.5,
+        heightCm: 4.5,
+        aspectRatioLabel: '3.5 cm x 4.5 cm (80% face)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Plain white background, 80% face without mask',
+        instructions: [
+          'Color or black-and-white recent photograph with 80% face coverage and both ears clearly visible.',
+          'Strictly JPG/JPEG format between 10 KB and 200 KB.',
+          'Do not wear sunglasses, caps, or filters; use even daylight lighting.',
+        ],
+      },
+      {
+        id: 'signature',
+        title: 'CUET Signature (4-30 KB)',
+        minKb: 4,
+        maxKb: 30,
+        recommendedKb: 18,
+        widthPx: 280,
+        heightPx: 120,
+        widthCm: 3.5,
+        heightCm: 1.5,
+        aspectRatioLabel: '3.5 cm x 1.5 cm (4–30 KB)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Plain white unruled paper with dark ink',
+        instructions: [
+          'Sign in running hand on clean white paper using a black or dark blue pen.',
+          'Keep final JPEG strictly between 4 KB and 30 KB with crisp ink contrast.',
+        ],
+      },
+    ],
+    generalGuidelines: [
+      'Always re-export as true JPEG using SizeSnap rather than renaming PNG/HEIC extensions.',
+      'Category/PwBD certificates for CUET must be uploaded in PDF format between 50 KB and 300 KB—use our Compress PDF 200KB tool.',
+    ],
+    faqs: [
+      {
+        q: 'What is the exact photo and signature size for CUET UG 2026?',
+        a: 'NTA CUET UG 2026 requires a JPG/JPEG photograph between 10 KB and 200 KB (with 80% face visible against a white background) and a signature between 4 KB and 30 KB.',
+      },
+      {
+        q: 'Can I upload a mobile-clicked photo for CUET application form?',
+        a: 'Yes. Stand against a plain white wall in good light, click a clear photo with your rear camera, and resize it here in 1 click to 60 KB (safely inside the 10–200 KB window).',
+      },
+    ],
+  },
+  {
+    id: 'agniveer',
+    slug: 'agniveer-army-navy-airforce-photo-signature-resizer',
+    name: 'Agniveer Photo & Signature Resizer (Army, Navy, Air Force)',
+    shortTitle: 'Agniveer (Army / Navy / Vayu)',
+    authority: 'Indian Army / Navy / IAF Agnipath Portal',
+    badge: 'Slate DOP Ready',
+    metaTitle: 'Agniveer Photo & Signature Resizer (10-50KB) | SizeSnap',
+    metaDescription:
+      'Resize photo (10KB-50KB, Name & Date DOP) and signature (10KB-30KB) for Indian Army, Navy & Air Force Agniveervayu 2026 forms online free.',
+    summary:
+      'Agnipath Agniveer recruitment across Indian Army Rally (5–20 KB), Indian Navy SSR/MR, and Air Force Agniveervayu (10–50 KB with Name & Date slate) enforces strict JPEG size caps. Resize your photo, signature, and left thumb impression cleanly in seconds.',
+    popularFor: ['Army Agniveer Rally', 'Air Force Agniveervayu', 'Indian Navy SSR / MR', 'NDA / CDS Defence Forms'],
+    documents: [
+      {
+        id: 'photo',
+        title: 'Agniveer Photo (10-50 KB)',
+        minKb: 10,
+        maxKb: 50,
+        recommendedKb: 25,
+        widthPx: 350,
+        heightPx: 450,
+        widthCm: 3.5,
+        heightCm: 4.5,
+        aspectRatioLabel: '3.5 cm x 4.5 cm (10–50 KB)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: true,
+        backgroundRequirement: 'Light plain background (slate DOP for IAF/Navy)',
+        instructions: [
+          'For Air Force Agniveervayu & Navy, hold a black slate with Name & Date of Photo (DOP) in CAPITAL white chalk letters, or add DOP strip as per notification.',
+          'For Indian Army Rally forms requiring 5–20 KB, adjust target KB to 16 KB after upload.',
+          'Ensure crisp facial clarity without headgear or dark glasses.',
+        ],
+      },
+      {
+        id: 'signature',
+        title: 'Agniveer Signature (10-30 KB)',
+        minKb: 10,
+        maxKb: 30,
+        recommendedKb: 18,
+        widthPx: 280,
+        heightPx: 120,
+        widthCm: 4.0,
+        heightCm: 2.0,
+        aspectRatioLabel: '4.0 cm x 2.0 cm (10–30 KB)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'White paper with clear black ink',
+        instructions: [
+          'Sign cleanly in running handwriting on blank white paper.',
+          'File size between 10 KB and 30 KB passes Army, Navy, and Air Force Agnipath portals.',
+        ],
+      },
+      {
+        id: 'thumb',
+        title: 'Left Thumb Impression (10-50 KB)',
+        minKb: 10,
+        maxKb: 50,
+        recommendedKb: 25,
+        widthPx: 240,
+        heightPx: 240,
+        aspectRatioLabel: 'Square 240 x 240 px',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Blue/black stamp pad on white paper',
+        instructions: [
+          'Press left thumb gently on an ink pad and stamp on unruled white paper without smudging.',
+          'Export strictly between 10 KB and 50 KB in JPEG format.',
+        ],
+      },
+    ],
+    generalGuidelines: [
+      'Air Force Agniveervayu specifically checks for clear Name & Date on the black chest slate held in the photograph.',
+      'Indian Army JoinIndianArmy portal strictly caps photos at 5–20 KB; verify your exact rally notice before uploading.',
+    ],
+    faqs: [
+      {
+        q: 'What is the photo size for Air Force Agniveervayu 2026?',
+        a: 'Air Force Agniveervayu requires a recent passport-size color photograph (holding a black slate with Name and Date of Photo in white chalk) sized between 10 KB and 50 KB in JPG format.',
+      },
+      {
+        q: 'What is the Indian Army Agniveer photo and signature size?',
+        a: 'JoinIndianArmy rally registration typically requires a passport photo between 5 KB and 20 KB and a signature between 5 KB and 10 KB (or up to 20 KB depending on the ARO notice).',
+      },
+    ],
+  },
+  {
+    id: 'sarathi-dl',
+    slug: 'sarathi-parivahan-driving-licence-photo-signature-resizer',
+    name: 'Sarathi Parivahan Driving Licence Photo & Signature Resizer',
+    shortTitle: 'Driving Licence (Sarathi Parivahan)',
+    authority: 'Ministry of Road Transport (Parivahan Sewa)',
+    badge: 'Evergreen Portal',
+    metaTitle: 'Sarathi Parivahan DL Photo & Signature Resizer (20KB) | SizeSnap',
+    metaDescription:
+      'Resize photo (420x525 px, 10KB-20KB) and signature (256x64 px, 10KB-20KB) for Sarathi Parivahan Driving Licence & Learner Licence online free.',
+    summary:
+      'Parivahan Sewa (Sarathi) Driving Licence & Learner Licence portals reject any photograph or signature exceeding 20 KB. Automatically resize your DL photo to 420x525 px (under 20 KB) and signature to 256x64 px (under 20 KB) in 1 click.',
+    popularFor: ['Learner Licence (LL)', 'Driving Licence (DL) Apply', 'DL Renewal & Address Change', 'RTO Sarathi Parivahan Portal'],
+    documents: [
+      {
+        id: 'photo',
+        title: 'DL Passport Photo (10-20 KB)',
+        minKb: 10,
+        maxKb: 20,
+        recommendedKb: 16,
+        widthPx: 420,
+        heightPx: 525,
+        widthCm: 3.5,
+        heightCm: 4.5,
+        aspectRatioLabel: '420 x 525 px (Under 20 KB)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Plain white or light background',
+        instructions: [
+          'Exact Sarathi Parivahan dimensions (35mm x 45mm / 420 x 525 px) strictly under 20 KB.',
+          'Clear frontal face with open eyes, neutral expression, and no dark glasses.',
+        ],
+      },
+      {
+        id: 'signature',
+        title: 'DL Signature (10-20 KB)',
+        minKb: 10,
+        maxKb: 20,
+        recommendedKb: 15,
+        widthPx: 256,
+        heightPx: 64,
+        aspectRatioLabel: '256 x 64 px (Under 20 KB)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Pure white paper with black ink',
+        instructions: [
+          'Wide horizontal rectangle (256 x 64 px) required by RTO Sarathi portal.',
+          'Sign in black ink on plain white paper and keep file size between 10 KB and 20 KB.',
+        ],
+      },
+    ],
+    generalGuidelines: [
+      'Sarathi Parivahan strictly enforces a 20 KB hard ceiling for both Photo and Signature uploads across all Indian states.',
+      'For Aadhaar/Address Proof PDF uploads on Parivahan (limit 500 KB), use SizeSnap Compress PDF to 200KB.',
+    ],
+    faqs: [
+      {
+        q: 'Why does Sarathi Parivahan reject my Driving Licence photo?',
+        a: 'Sarathi Parivahan strictly limits photos and signatures to under 20 KB (JPEG/JPG only) and checks aspect ratio (~35x45mm for photo and 256x64 px for signature). Even a 21 KB file gets rejected.',
+      },
+      {
+        q: 'What is the exact signature pixel size for Parivahan DL?',
+        a: 'Parivahan Sarathi accepts signatures sized 256 x 64 pixels (width x height) in JPG/JPEG format between 10 KB and 20 KB.',
+      },
+    ],
+  },
 ];
 
 export function getExamBySlug(slug: string): ExamPreset | undefined {
   return EXAM_PRESETS.find((exam) => exam.slug === slug);
 }
+
 

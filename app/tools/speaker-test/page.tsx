@@ -55,12 +55,12 @@ export const metadata: Metadata = {
 };
 
 const RELATED_SLUGS = [
+  'speaker-water-ejector',
+  'sound-level-meter',
   'mic-test',
   'webcam-test',
-  'document-scanner',
-  'crop-image',
-  'image-to-pdf',
-  'compress-image',
+  'screen-ring-light',
+  'online-ruler',
 ];
 
 const FAQS = [

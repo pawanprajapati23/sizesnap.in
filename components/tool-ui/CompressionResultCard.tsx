@@ -289,6 +289,45 @@ export function CompressionResultCard({
         </button>
       </div>
 
+      {/* Next Step Multi-Tool Workflow (Boosts User Completion & Session Depth) */}
+      <div className="bg-[#F9FAFB] p-3 rounded-[4px] border border-gray-200 space-y-2">
+        <span className="block text-[11px] font-bold uppercase tracking-wider text-gray-500">
+          Next Step for Your Online Form
+        </span>
+        <div className="flex flex-wrap gap-1.5 text-[11px]">
+          <Link
+            href="/tools/signature-resizer-10kb-to-20kb"
+            className="px-2.5 py-1 rounded bg-white hover:bg-[#EEF1FB] border border-gray-200 hover:border-[#414FA8] text-gray-700 hover:text-[#414FA8] font-semibold transition-colors"
+          >
+            Resize Signature (10–20KB) →
+          </Link>
+          <Link
+            href="/tools/add-name-and-date-on-photo"
+            className="px-2.5 py-1 rounded bg-white hover:bg-[#EEF1FB] border border-gray-200 hover:border-[#414FA8] text-gray-700 hover:text-[#414FA8] font-semibold transition-colors"
+          >
+            Add Name &amp; Date (DOP) →
+          </Link>
+          <Link
+            href="/tools/compress-pdf-140kb"
+            className="px-2.5 py-1 rounded bg-white hover:bg-[#EEF1FB] border border-gray-200 hover:border-[#414FA8] text-gray-700 hover:text-[#414FA8] font-semibold transition-colors"
+          >
+            Shrink Marksheet PDF (140KB) →
+          </Link>
+          <Link
+            href="/exams/indian-passport-seva-visa-photo-resizer"
+            className="px-2.5 py-1 rounded bg-white hover:bg-[#EEF1FB] border border-gray-200 hover:border-[#414FA8] text-gray-700 hover:text-[#414FA8] font-semibold transition-colors"
+          >
+            Passport / Visa 2×2&quot; →
+          </Link>
+          <Link
+            href="/exams"
+            className="px-2.5 py-1 rounded bg-[#EEF1FB] border border-[#9AA3C8]/50 text-[#414FA8] font-bold hover:bg-[#414FA8] hover:text-white transition-colors"
+          >
+            All 19+ Exam Presets →
+          </Link>
+        </div>
+      </div>
+
       {/* Pro Cyber-Cafe & Multi-Doc Quick Handoff + Viral WhatsApp Share */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-gray-100 text-[11px] text-gray-500">
         <div className="flex items-center gap-1.5">

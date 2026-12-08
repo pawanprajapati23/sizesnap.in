@@ -90,6 +90,14 @@ const EXAM_BLOG_GUIDES: Record<string, { title: string; href: string }> = {
     title: 'Sarathi Parivahan Driving Licence 20KB Photo & Sign Guide',
     href: '/guides/cuet-agniveer-driving-licence-photo-signature-size-guide',
   },
+  'passport-visa': {
+    title: 'Indian Passport Seva, US DS-160, UK & Schengen Visa Photo Guide (2026)',
+    href: '/blog/indian-passport-seva-us-uk-schengen-visa-photo-size-guide-2026',
+  },
+  'epfo-nsp': {
+    title: 'EPFO Cheque (100–500KB) & NSP Scholarship Upload Guide (2026)',
+    href: '/blog/epfo-pf-cheque-passbook-photo-size-nsp-scholarship-pdf-guide-2026',
+  },
 };
 
 interface ExamPageProps {

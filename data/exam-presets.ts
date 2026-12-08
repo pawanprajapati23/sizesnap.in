@@ -1318,6 +1318,163 @@ export const EXAM_PRESETS: ExamPreset[] = [
       },
     ],
   },
+  {
+    id: 'passport-visa',
+    slug: 'indian-passport-seva-visa-photo-resizer',
+    name: 'Indian Passport Seva, US, UK & Schengen Visa Photo Resizer',
+    shortTitle: 'Passport Seva & US/UK/Schengen Visa',
+    authority: 'Passport Seva (MEA) & International Visa Portals',
+    badge: 'High Demand • Global',
+    metaTitle: 'Indian Passport Seva & US/UK/Schengen Visa Photo Resizer | SizeSnap',
+    metaDescription:
+      'Resize digital photos to exact 2x2 inch (600x600 px, 20-240KB) for Indian Passport Seva, US Visa DS-160, and 35x45mm for UK/Schengen Visa free in browser.',
+    summary:
+      'Passport Seva (MEA), US Visa (DS-160 / DV Lottery), and UK/Schengen Visa portals enforce strict biometric ratios and white backgrounds. Resize your digital photograph to exact 2x2 inch (600x600 px, under 240 KB) or 35x45mm (413x531 px) in 1 click without uploading your passport photo to any server.',
+    popularFor: [
+      'Indian Passport Seva Online (2x2 inch)',
+      'US Visa DS-160 & B1/B2 (600x600 px, <=240KB)',
+      'UK Visa Digital Photo (35x45 mm)',
+      'Schengen Visa Photo (35x45 mm)',
+      'OCI Card & Indian e-Visa (51x51 mm)',
+    ],
+    documents: [
+      {
+        id: 'photo',
+        title: '2x2 Inch Passport / US Visa (600x600 px)',
+        minKb: 20,
+        maxKb: 240,
+        recommendedKb: 160,
+        widthPx: 600,
+        heightPx: 600,
+        widthCm: 5.1,
+        heightCm: 5.1,
+        aspectRatioLabel: '2 x 2 inch (51 x 51 mm • 600 x 600 px)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Plain pure white background (no shadows)',
+        instructions: [
+          'Official 1:1 square ratio (600 x 600 px) accepted by Indian Passport Seva, OCI Card, Indian e-Visa, and US DS-160 portals.',
+          'Keep file size strictly under 240 KB in sRGB JPEG format.',
+          'Face should cover 50%–69% of frame height with neutral expression and both eyes open.',
+        ],
+      },
+      {
+        id: 'schengen-uk',
+        title: 'UK / Schengen Visa (35x45 mm)',
+        minKb: 20,
+        maxKb: 200,
+        recommendedKb: 120,
+        widthPx: 413,
+        heightPx: 531,
+        widthCm: 3.5,
+        heightCm: 4.5,
+        aspectRatioLabel: '35 x 45 mm (413 x 531 px at 300 DPI)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Plain light grey or pure white background',
+        instructions: [
+          'Standard ICAO 35x45 mm portrait photo required by UK Visas (GOV.UK) and Schengen Visa (VFS Global / BLS).',
+          'Remove eyeglasses and avoid glare or shadows behind ears.',
+        ],
+      },
+    ],
+    generalGuidelines: [
+      'US Visa (DS-160) strictly requires a square photo between 600x600 px and 1200x1200 px, strictly under 240 KB, JPEG format only.',
+      'Indian Passport Seva / OCI / e-Visa portals require 51x51 mm (2x2 inch) pure white background with zero shadows or glasses.',
+      'If your background is coloured or off-white, first use SizeSnap White Background Passport Photo tool before resizing.',
+    ],
+    faqs: [
+      {
+        q: 'What is the exact digital photo size for US Visa DS-160 and Indian Passport?',
+        a: 'Both US Visa (DS-160) and Indian Passport / OCI / e-Visa accept a 2x2 inch (51x51 mm) square JPEG at 600x600 pixels strictly under 240 KB on a plain white background.',
+      },
+      {
+        q: 'What size is required for UK and Schengen Visa digital photos?',
+        a: 'UK and Schengen Visa applications require a 35mm x 45mm (413x531 px at 300 DPI) colour photograph under 200 KB with a neutral expression and light grey or white background.',
+      },
+      {
+        q: 'Is it safe to resize my passport or visa photo online on SizeSnap?',
+        a: 'Yes! SizeSnap processes your photo 100% locally inside your browser using HTML5 Canvas. Your passport photograph is never uploaded to any external server.',
+      },
+    ],
+  },
+  {
+    id: 'epfo-nsp',
+    slug: 'epfo-pf-scholarship-document-resizer',
+    name: 'EPFO (PF) Cheque / Passbook & NSP Scholarship Photo Resizer',
+    shortTitle: 'EPFO / PF & Scholarship (NSP / UP)',
+    authority: 'EPFO Member e-Sewa & National Scholarship Portal (NSP)',
+    badge: 'Finance & Scholarship',
+    metaTitle: 'EPFO Cheque / Passbook & NSP Scholarship Resizer (100-500KB) | SizeSnap',
+    metaDescription:
+      'Resize EPFO PF Form 31/19 cancelled cheque or passbook JPG to 100KB-500KB with readable IFSC, plus NSP & UP Scholarship photo (20-100KB) free online.',
+    summary:
+      'EPFO Member Portal rejects PF withdrawal (Form 31 / Form 19) cancelled cheque or bank passbook images outside 100 KB – 500 KB, while NSP & UP Scholarship portals require crisp photos under 100 KB and documents under 200 KB. Resize with sharp readable account & IFSC text in 1 click.',
+    popularFor: [
+      'EPFO PF Form 31 / 19 Cancelled Cheque (100–500 KB)',
+      'EPFO Bank Passbook Scan Upload (JPG/JPEG)',
+      'National Scholarship Portal (NSP) Photo & Docs',
+      'UP / Bihar / MP Scholarship Photo (20–50 KB)',
+      'Ayushman Bharat & e-Shram Card Photo',
+    ],
+    documents: [
+      {
+        id: 'photo',
+        title: 'EPFO Cheque / Passbook (100-500 KB)',
+        minKb: 100,
+        maxKb: 500,
+        recommendedKb: 280,
+        widthPx: 1200,
+        heightPx: 800,
+        aspectRatioLabel: 'High-Clarity Landscape (100 KB – 500 KB JPG)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Clear flat lighting — IFSC, Account No. & Name must be readable',
+        instructions: [
+          'EPFO Member e-Sewa requires JPG/JPEG strictly between 100 KB and 500 KB (neither below 100 KB nor above 500 KB).',
+          'Ensure printed account holder name, Bank Account Number, and IFSC code are razor-sharp so the claim is not rejected by the Field Office.',
+        ],
+      },
+      {
+        id: 'signature',
+        title: 'NSP / State Scholarship Photo (20-100 KB)',
+        minKb: 20,
+        maxKb: 100,
+        recommendedKb: 45,
+        widthPx: 350,
+        heightPx: 450,
+        widthCm: 3.5,
+        heightCm: 4.5,
+        aspectRatioLabel: '3.5 x 4.5 cm (20 KB – 100 KB JPG)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Plain white or light background',
+        instructions: [
+          'Accepted by National Scholarship Portal (NSP), UP Scholarship (20–50 KB), and State Post-Matric portals.',
+          'For Income/Caste/Domicile certificate PDFs (max 200 KB), use SizeSnap JPG to PDF Under 200KB.',
+        ],
+      },
+    ],
+    generalGuidelines: [
+      'Never upload a blurry cheque image on EPFO: over 40% of PF Claim Form 31 rejections happen because Account Number or IFSC is unreadable.',
+      'EPFO rejects files smaller than 100 KB as well as files larger than 500 KB — our preset locks output cleanly in the 250–350 KB sweet spot.',
+      'Your sensitive bank cheque and passbook stay 100% private inside your browser (zero server upload).',
+    ],
+    faqs: [
+      {
+        q: 'What is the exact image size required for EPFO PF withdrawal cheque or passbook?',
+        a: 'EPFO Member e-Sewa requires a JPG/JPEG image of your cancelled cheque or bank passbook strictly between 100 KB minimum and 500 KB maximum, with your Name, Account Number, and IFSC code clearly legible.',
+      },
+      {
+        q: 'Why did my EPFO claim get rejected saying "Image not clear / Invalid cheque"?',
+        a: 'EPFO officers reject claims if the cheque has shadows, low resolution, missing printed account holder name, or falls outside the 100KB–500KB JPG rule. Use Remove Shadow first if scanned on mobile, then resize to ~280 KB here.',
+      },
+      {
+        q: 'What photo and PDF sizes are required for National Scholarship Portal (NSP)?',
+        a: 'NSP and state scholarship portals generally accept passport photos between 20 KB and 100 KB (JPG) and income/caste/bonafide certificate PDFs strictly under 200 KB.',
+      },
+    ],
+  },
 ];
 
 export function getExamBySlug(slug: string): ExamPreset | undefined {

@@ -36,8 +36,31 @@ const KB_TAGS = [
   { label: 'Name & Date Photo', href: '/tools/add-name-and-date-on-photo' },
   { label: 'White BG Photo', href: '/tools/white-background-passport-photo' },
   { label: 'Doc Scanner', href: '/tools/document-scanner' },
+  { label: 'Unlock PDF', href: '/tools/unlock-pdf' },
+  { label: 'Protect PDF', href: '/tools/protect-pdf' },
+  { label: 'Sign PDF', href: '/tools/sign-pdf' },
   { label: 'GPS Speedometer', href: '/tools/speedometer' },
   { label: 'URL Shortener', href: '/tools/url-shortener' },
+  { label: 'Speaker Water Ejector', href: '/tools/speaker-water-ejector' },
+  { label: 'Online Ruler (cm/in)', href: '/tools/online-ruler' },
+  { label: 'QR & Barcode Scanner', href: '/tools/qr-barcode-scanner' },
+  { label: 'Decibel (dB) Meter', href: '/tools/sound-level-meter' },
+  { label: 'Screen Ring Light', href: '/tools/screen-ring-light' },
+  { label: 'Bubble Level', href: '/tools/bubble-level' },
+  { label: 'Digital Compass', href: '/tools/digital-compass' },
+  { label: 'Refresh Rate (Hz)', href: '/tools/refresh-rate-test' },
+  { label: 'Multi-Touch Test', href: '/tools/multi-touch-test' },
+  { label: 'Internet Speed Test', href: '/tools/internet-speed-test' },
+  { label: 'Battery Estimator', href: '/tools/battery-health-estimator' },
+  { label: 'GPS Altitude Meter', href: '/tools/altitude-meter' },
+  { label: 'Step Counter', href: '/tools/pedometer-step-counter' },
+  { label: 'UPI QR Generator', href: '/tools/upi-qr-generator' },
+  { label: 'Wi-Fi QR Generator', href: '/tools/wifi-qr-generator' },
+  { label: 'Metronome & BPM', href: '/tools/metronome' },
+  { label: 'Guitar Tuner', href: '/tools/instrument-tuner' },
+  { label: 'Morse Code Flash', href: '/tools/morse-code-transmitter' },
+  { label: 'Online Mirror', href: '/tools/mirror-mode' },
+  { label: 'Magnifying Glass', href: '/tools/magnifying-glass' },
 ];
 
 export function Footer() {
@@ -110,7 +133,9 @@ export function Footer() {
               <li><Link prefetch={false} href="/tools/remove-shadow-from-document" className="hover:text-[#6366F1] transition-colors">Remove Shadow from PDF &amp; Photo</Link></li>
               <li><Link prefetch={false} href="/tools/compress-pdf-140kb" className="hover:text-[#6366F1] transition-colors">Compress PDF to 140KB</Link></li>
               <li><Link prefetch={false} href="/tools/compress-pdf-100kb" className="hover:text-[#6366F1] transition-colors">Compress PDF to 100KB</Link></li>
-              <li><Link prefetch={false} href="/tools/compress-pdf-12kb" className="hover:text-[#6366F1] transition-colors">Compress PDF to 12KB</Link></li>
+              <li><Link prefetch={false} href="/tools/unlock-pdf" className="hover:text-[#6366F1] transition-colors">Unlock PDF (Remove Password)</Link></li>
+              <li><Link prefetch={false} href="/tools/protect-pdf" className="hover:text-[#6366F1] transition-colors">Protect PDF with Password</Link></li>
+              <li><Link prefetch={false} href="/tools/sign-pdf" className="hover:text-[#6366F1] transition-colors">Sign PDF Online Free</Link></li>
               <li><Link prefetch={false} href="/tools/passport-photo-maker" className="hover:text-[#6366F1] transition-colors">Passport photo maker online</Link></li>
               <li><Link prefetch={false} href="/tools/speedometer" className="hover:text-[#6366F1] transition-colors">Live GPS Speedometer (Train/Run)</Link></li>
               <li><Link prefetch={false} href="/tools/url-shortener" className="hover:text-[#6366F1] transition-colors">Free URL Shortener + QR</Link></li>

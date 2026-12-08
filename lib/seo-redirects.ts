@@ -62,6 +62,29 @@ const KNOWN_EXTRA_TOOLS = new Set([
   '50kb-photo-size',
   '30kb-photo-size',
   '100kb-photo-size',
+  'unlock-pdf',
+  'protect-pdf',
+  'sign-pdf',
+  'speaker-water-ejector',
+  'online-ruler',
+  'qr-barcode-scanner',
+  'sound-level-meter',
+  'screen-ring-light',
+  'bubble-level',
+  'digital-compass',
+  'refresh-rate-test',
+  'multi-touch-test',
+  'internet-speed-test',
+  'battery-health-estimator',
+  'altitude-meter',
+  'pedometer-step-counter',
+  'upi-qr-generator',
+  'wifi-qr-generator',
+  'metronome',
+  'instrument-tuner',
+  'morse-code-transmitter',
+  'mirror-mode',
+  'magnifying-glass',
 ]);
 
 // Reserved system routes that should never be treated as tool redirects
@@ -548,10 +571,22 @@ export function getSeoRedirect(pathname: string): string | null {
     return '/tools/add-page-numbers-pdf';
   }
   if (
-    cleanPath.includes('password-protect-pdf') ||
-    cleanPath.includes('protect-pdf')
+    cleanPath !== '/tools/protect-pdf' &&
+    (cleanPath.includes('password-protect-pdf') || cleanPath.includes('protect-pdf') || cleanPath.includes('lock-pdf'))
   ) {
-    return '/pdf-tools';
+    return '/tools/protect-pdf';
+  }
+  if (
+    cleanPath !== '/tools/unlock-pdf' &&
+    (cleanPath.includes('unlock-pdf') || cleanPath.includes('remove-pdf-password') || cleanPath.includes('aadhaar-pdf-password'))
+  ) {
+    return '/tools/unlock-pdf';
+  }
+  if (
+    cleanPath !== '/tools/sign-pdf' &&
+    (cleanPath === '/sign-pdf' || cleanPath.includes('esign-pdf') || cleanPath.includes('add-signature-to-pdf'))
+  ) {
+    return '/tools/sign-pdf';
   }
   if (cleanPath.includes('password-generator')) {
     return '/developer-tools';
@@ -768,6 +803,80 @@ export function getSeoRedirect(pathname: string): string | null {
     'shorten-url': 'url-shortener',
     'free-url-shortener': 'url-shortener',
     'custom-url-shortener': 'url-shortener',
+    // 5 Hardware & Daily Utility Tools high-volume aliases
+    'fix-my-speaker': 'speaker-water-ejector',
+    'water-eject': 'speaker-water-ejector',
+    'eject-water': 'speaker-water-ejector',
+    'speaker-cleaner': 'speaker-water-ejector',
+    'water-ejector': 'speaker-water-ejector',
+    'digital-ruler': 'online-ruler',
+    'screen-ruler': 'online-ruler',
+    'cm-ruler': 'online-ruler',
+    'inch-ruler': 'online-ruler',
+    'actual-size-ruler': 'online-ruler',
+    'qr-scanner': 'qr-barcode-scanner',
+    'barcode-scanner': 'qr-barcode-scanner',
+    'scan-qr-online': 'qr-barcode-scanner',
+    'qr-code-scanner': 'qr-barcode-scanner',
+    'decibel-meter': 'sound-level-meter',
+    'db-meter': 'sound-level-meter',
+    'noise-meter': 'sound-level-meter',
+    'sound-meter': 'sound-level-meter',
+    'ring-light': 'screen-ring-light',
+    'screen-flashlight': 'screen-ring-light',
+    'selfie-light': 'screen-ring-light',
+    'virtual-ring-light': 'screen-ring-light',
+    'white-screen-flashlight': 'screen-ring-light',
+    // 15 Hardware, Sensor, QR, Audio & Camera Utility Tool Aliases
+    'spirit-level': 'bubble-level',
+    'surface-leveler': 'bubble-level',
+    'inclinometer': 'bubble-level',
+    'compass': 'digital-compass',
+    'online-compass': 'digital-compass',
+    'vastu-compass': 'digital-compass',
+    'direction-finder': 'digital-compass',
+    'hz-test': 'refresh-rate-test',
+    'fps-test': 'refresh-rate-test',
+    'ufo-test': 'refresh-rate-test',
+    'screen-hz-test': 'refresh-rate-test',
+    'touch-test': 'multi-touch-test',
+    'touchscreen-test': 'multi-touch-test',
+    'ghost-touch-test': 'multi-touch-test',
+    'speed-test': 'internet-speed-test',
+    'wifi-speed-test': 'internet-speed-test',
+    'ping-test': 'internet-speed-test',
+    'net-speed-test': 'internet-speed-test',
+    'battery-test': 'battery-health-estimator',
+    'battery-health': 'battery-health-estimator',
+    'charging-speed-test': 'battery-health-estimator',
+    'altimeter': 'altitude-meter',
+    'elevation-meter': 'altitude-meter',
+    'my-altitude': 'altitude-meter',
+    'pedometer': 'pedometer-step-counter',
+    'step-counter': 'pedometer-step-counter',
+    'steps-tracker': 'pedometer-step-counter',
+    'upi-qr': 'upi-qr-generator',
+    'upi-qr-maker': 'upi-qr-generator',
+    'upi-qr-code': 'upi-qr-generator',
+    'wifi-qr': 'wifi-qr-generator',
+    'wifi-qr-maker': 'wifi-qr-generator',
+    'wifi-qr-code': 'wifi-qr-generator',
+    'online-metronome': 'metronome',
+    'bpm-counter': 'metronome',
+    'tap-bpm': 'metronome',
+    'tap-tempo': 'metronome',
+    'guitar-tuner': 'instrument-tuner',
+    'chromatic-tuner': 'instrument-tuner',
+    'ukulele-tuner': 'instrument-tuner',
+    'morse-code': 'morse-code-transmitter',
+    'morse-translator': 'morse-code-transmitter',
+    'morse-flashlight': 'morse-code-transmitter',
+    'online-mirror': 'mirror-mode',
+    'webcam-mirror': 'mirror-mode',
+    'pocket-mirror': 'mirror-mode',
+    'magnifier': 'magnifying-glass',
+    'camera-magnifier': 'magnifying-glass',
+    'online-magnifier': 'magnifying-glass',
   };
 
   if (ALIAS_MAP[slug]) {

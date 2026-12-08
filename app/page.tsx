@@ -23,14 +23,14 @@ export const metadata: Metadata = {
 const FEATURED_EXAM_SLUGS = [
   'ssc-photo-signature-resizer',
   'upsc-photo-signature-resizer',
+  'indian-passport-seva-visa-photo-resizer',
+  'epfo-pf-scholarship-document-resizer',
   'cuet-ug-pg-photo-signature-resizer',
   'agniveer-army-navy-airforce-photo-signature-resizer',
-  'rrb-railway-photo-signature-resizer',
   'sarathi-parivahan-driving-licence-photo-signature-resizer',
+  'rrb-railway-photo-signature-resizer',
   'neet-jee-photo-signature-resizer',
-  'ibps-bank-photo-signature-resizer',
   'pan-card-nsdl-uti-photo-signature-resizer',
-  'up-police-photo-resizer',
 ];
 
 export default function HomePage() {
@@ -39,7 +39,10 @@ export default function HomePage() {
   ).filter((e): e is (typeof EXAM_PRESETS)[number] => Boolean(e));
 
   const featuredGuides = GUIDES_LIST.slice(0, 4);
-  const featuredArticles = BUILTIN_ARTICLES.filter((a) => a.status === 'PUBLISHED').slice(0, 4);
+  const featuredArticles = [...BUILTIN_ARTICLES]
+    .filter((a) => a.status === 'PUBLISHED')
+    .sort((a, b) => (b.publishedAt || b.createdAt) - (a.publishedAt || a.createdAt))
+    .slice(0, 6);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F5F7]">

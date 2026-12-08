@@ -123,7 +123,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/password-protect-pdf',
-        destination: '/pdf-tools',
+        destination: '/tools/protect-pdf',
         permanent: true,
       },
       {

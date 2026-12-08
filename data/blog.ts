@@ -2784,4 +2784,199 @@ Yes, religious headgear (such as a turban or hijab) is permitted, provided it do
 <h2>Privacy Guarantee: Your Sensitive Documents Never Leave Your Device</h2>
 <p>Marksheets, caste certificates, and identity cards contain sensitive personal data: your Aadhaar number, birth date, mother's name, and permanent address. Unlike traditional PDF conversion websites that upload your files to remote third-party cloud servers, <strong>SizeSnap processes all image and PDF operations 100% client-side inside your browser engine</strong>. Your documents are never stored, logged, or viewed by anyone.</p>`,
   },
+  {
+    id: 'indian-passport-seva-us-uk-schengen-visa-photo-size-guide-2026',
+    title: 'Indian Passport Seva, US Visa (DS-160), UK & Schengen Visa Photo Size Guide (2026)',
+    slug: 'indian-passport-seva-us-uk-schengen-visa-photo-size-guide-2026',
+    excerpt:
+      'Complete 2026 digital photo specifications for Indian Passport Seva (2x2 inch, 600x600 px), US Visa DS-160 (under 240KB), OCI Card, UK Visa, and Schengen Visa (35x45mm) — plus instant browser resizer.',
+    category: 'exam-guides',
+    tags: [
+      'Indian Passport Photo Size',
+      'US Visa DS-160 Photo',
+      'Schengen Visa Photo 35x45mm',
+      '2x2 Inch Photo Maker',
+      'Passport Seva Online',
+    ],
+    status: 'PUBLISHED',
+    featured: true,
+    priority: 10,
+    author: {
+      name: 'SizeSnap Documentation Team',
+      role: 'Digital Passport & Portal Compliance Specialist',
+    },
+    readingTime: 7,
+    publishedAt: 1776000000000,
+    createdAt: 1776000000000,
+    updatedAt: 1776000000000,
+    seoTitle: 'Passport Seva, US DS-160, UK & Schengen Visa Photo Size (2026) | SizeSnap',
+    seoDescription:
+      'Official 2026 digital photo rules for Indian Passport (2x2 inch, 600x600px), US Visa DS-160 (<=240KB), UK & Schengen Visa (35x45mm). Resize free without uploading.',
+    relatedTools: [
+      'passport-photo-maker',
+      'white-background-passport-photo',
+      'compress-image-to-200kb',
+      'resize-image-3-5cm-4-5cm',
+    ],
+    relatedArticles: [
+      'pan-card-photo-signature-size-nsdl-utiitsl-guidelines',
+      'how-to-reduce-image-size-in-kb-without-losing-quality',
+    ],
+    content: `<p>Uploading a slightly wrong aspect ratio or shadowed background on <strong>Passport Seva</strong>, <strong>US Visa (CEAC DS-160)</strong>, <strong>Indian e-Visa / OCI</strong>, or <strong>VFS Global (UK / Schengen)</strong> causes instant automated biometric rejection. Below is the verified 2026 digital specification chart and how to prepare a compliant photo from home in 30 seconds — without uploading your face photo to unknown servers.</p>
+
+<div style="background-color: #EEF2FF; border-left: 4px solid #414FA8; padding: 16px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: bold; color: #1E1B4B;">⚡ Instant 1-Click Preset Available:</p>
+  <p style="margin: 6px 0 0 0; color: #312E81;">Use our <a href="/exams/indian-passport-seva-visa-photo-resizer" style="color: #414FA8; font-weight: bold; text-decoration: underline;">Indian Passport Seva &amp; US / UK / Schengen Visa Photo Resizer</a> to lock 600&times;600 px (2&times;2 inch, &le;240KB) or 35&times;45 mm (413&times;531 px) privately inside your browser.</p>
+</div>
+
+<h2>2026 Digital Photo Size Chart: Passport Seva vs. International Visas</h2>
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px;">
+  <thead>
+    <tr style="background-color: #F3F4F6; text-align: left;">
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Portal / Visa Type</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Physical / Pixel Size</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">File Size Limit</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Background Rule</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Indian Passport / OCI / e-Visa</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">2 &times; 2 inch (51 &times; 51 mm) &bull; 600 &times; 600 px</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">20 KB &ndash; 300 KB (JPG)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Pure Plain White</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>US Visa (DS-160 / B1-B2 / F1)</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">2 &times; 2 inch &bull; 600 &times; 600 to 1200 &times; 1200 px</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Max 240 KB (JPEG)</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Pure White / Off-White</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>UK Visa (GOV.UK)</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">35 &times; 45 mm &bull; min 600 &times; 750 px</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">50 KB &ndash; 10 MB (JPG)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Plain Light Grey / Cream</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Schengen Visa (VFS / BLS)</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">35 &times; 45 mm &bull; 413 &times; 531 px (300 DPI)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Under 200 KB (JPG)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Plain White / Light Grey</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Top 5 Reasons US Visa DS-160 &amp; Passport Seva Reject Digital Photos</h2>
+<ol>
+  <li><strong>Wearing Eyeglasses:</strong> Both US State Department and ICAO passport guidelines strictly prohibit glasses (even clear prescription glasses) due to lens glare over the irises.</li>
+  <li><strong>Shadows Behind Head or Ears:</strong> Standing directly against a wall with a phone flash casts a hard shadow. Stand 2 feet away from a plain white wall facing a natural daylight window.</li>
+  <li><strong>Wrong Aspect Ratio (Not Square for 2&times;2 inch):</strong> Uploading a standard Indian 3.5&times;4.5 cm photo onto US DS-160 or Indian e-Visa fails the 1:1 square ratio validator immediately.</li>
+  <li><strong>Excessive Compression (&lt;30 KB) or Oversize (&gt;240 KB):</strong> US DS-160 strictly rejects files over 240 KB, while over-compressed photos trigger "Poor Image Quality / Compression Artifacts". Aim for <strong>140 KB &ndash; 200 KB</strong>.</li>
+  <li><strong>Heavy Beauty Filters or AI Retouching:</strong> Never apply smartphone skin-smoothing filters — biometric software flags altered facial geometry.</li>
+</ol>
+
+<h2>How to Make a Compliant 2&times;2 Inch or 35&times;45mm Photo Free at Home</h2>
+<ol>
+  <li>Take a clear front-facing photo in even daylight without glasses, headphones, or hats.</li>
+  <li>If the wall behind you looks yellowish or shadowed, clean it first with <a href="/tools/white-background-passport-photo">SizeSnap White Background Passport Photo Maker</a>.</li>
+  <li>Open <a href="/exams/indian-passport-seva-visa-photo-resizer">SizeSnap Passport &amp; Visa Photo Resizer</a>, choose either <strong>2&times;2 Inch (600&times;600 px)</strong> or <strong>UK/Schengen (35&times;45 mm)</strong>, and download your crisp JPEG immediately.</li>
+  <li>Need physical prints for VFS Global or PSK appointment? Arrange 8 copies onto a 4&times;6 inch studio print sheet using <a href="/tools/cyber-cafe-passport-photo-maker">SizeSnap 4&times;6 Print Sheet Maker</a>.</li>
+</ol>
+
+<h2>Why Privacy Matters for Passport &amp; Visa Photos</h2>
+<p>Biometric passport photographs are sensitive identity assets. Unlike cloud-based photo sites that upload and store your face on remote servers, <strong>SizeSnap processes every crop, white-background fix, and KB compression 100% locally in your browser</strong>.</p>`,
+  },
+  {
+    id: 'epfo-pf-cheque-passbook-photo-size-nsp-scholarship-pdf-guide-2026',
+    title: 'EPFO PF Cancelled Cheque / Passbook Size (100KB–500KB) & NSP Scholarship Upload Guide (2026)',
+    slug: 'epfo-pf-cheque-passbook-photo-size-nsp-scholarship-pdf-guide-2026',
+    excerpt:
+      'Fix EPFO Form 31 & Form 19 cancelled cheque / bank passbook upload errors (100KB to 500KB JPG) without blurring IFSC or Account Number — plus NSP & State Scholarship document size rules.',
+    category: 'how-to',
+    tags: [
+      'EPFO Cheque Size 100KB to 500KB',
+      'PF Passbook Upload Error',
+      'Form 31 Cheque Upload',
+      'NSP Scholarship Photo Size',
+      'Compress PDF 200KB',
+    ],
+    status: 'PUBLISHED',
+    featured: true,
+    priority: 10,
+    author: {
+      name: 'SizeSnap Documentation Team',
+      role: 'Portal & PDF Compliance Specialist',
+    },
+    readingTime: 6,
+    publishedAt: 1776050000000,
+    createdAt: 1776050000000,
+    updatedAt: 1776050000000,
+    seoTitle: 'EPFO Cheque / Passbook Size (100-500KB) & NSP Scholarship Guide | SizeSnap',
+    seoDescription:
+      'Resize EPFO PF Form 31/19 cancelled cheque or passbook JPG strictly between 100KB and 500KB with sharp IFSC text, plus NSP Scholarship 200KB PDF guide.',
+    relatedTools: [
+      'remove-shadow-from-document',
+      'compress-image-to-300kb',
+      'jpg-to-pdf-under-200kb',
+      'compress-pdf-200kb',
+    ],
+    relatedArticles: [
+      'how-to-compress-pdf-to-100kb-140kb-for-govt-portals',
+      'up-scholarship-document-photo-size-guidelines-2026-27',
+    ],
+    content: `<p>Applying for PF advance (<strong>Form 31</strong>) or final settlement (<strong>Form 19 / 10C</strong>) on the <strong>EPFO Unified Member Portal</strong> often fails at the bank proof upload screen with <em>&ldquo;File size must be between 100 KB and 500 KB (JPG/JPEG only)&rdquo;</em> — or worse, gets rejected 10 days later by the Regional PF Office because the IFSC code or printed name became blurry after compression.</p>
+
+<div style="background-color: #EEF2FF; border-left: 4px solid #414FA8; padding: 16px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: bold; color: #1E1B4B;">⚡ Quick 1-Click Fix (Zero Upload Privacy):</p>
+  <p style="margin: 6px 0 0 0; color: #312E81;">Resize your bank cheque or passbook safely inside your browser using <a href="/exams/epfo-pf-scholarship-document-resizer" style="color: #414FA8; font-weight: bold; text-decoration: underline;">SizeSnap EPFO Cheque &amp; NSP Scholarship Resizer (100–500 KB)</a>. Your bank account number and IFSC never leave your phone or laptop.</p>
+</div>
+
+<h2>Official EPFO Member Portal Cheque / Passbook Requirements (2026)</h2>
+<ul>
+  <li><strong>Accepted Format:</strong> Strictly <code>.JPG</code> or <code>.JPEG</code> (PDF and PNG are rejected on the EPFO claim cheque upload field).</li>
+  <li><strong>Mandatory File Size Range:</strong> Minimum <strong>100 KB</strong> and Maximum <strong>500 KB</strong>. (Files under 100 KB are rejected too — aim for <strong>250 KB &ndash; 350 KB</strong> for crisp legibility.)</li>
+  <li><strong>Required Visible Details:</strong> Account Holder&apos;s printed Name (matching UAN KYC), Bank Account Number, IFSC Code, and clear Bank Seal/Stamp if uploading a passbook first page.</li>
+  <li><strong>Cancelled Cheque Tip:</strong> Draw two diagonal parallel lines across the cheque and write <strong>&ldquo;CANCELLED&rdquo;</strong> cleanly without covering the Account Number, MICR, or IFSC code.</li>
+</ul>
+
+<h2>How to Resize Your EPFO Cheque to 280 KB Without Blurring Text</h2>
+<ol>
+  <li>Place your cheque or passbook flat on a dark table in bright daylight and take a straight top-down photo.</li>
+  <li>If there is a dark phone shadow over the IFSC code, brighten it first using <a href="/tools/remove-shadow-from-document">SizeSnap Document Shadow Remover</a>.</li>
+  <li>Open <a href="/exams/epfo-pf-scholarship-document-resizer">EPFO Cheque &amp; Passbook Resizer</a>, upload the JPG, and download a crisp ~280 KB landscape JPEG.</li>
+  <li>Zoom in 200% on your downloaded file before uploading to EPFO to verify every digit of your Account Number and IFSC is crystal clear.</li>
+</ol>
+
+<h2>National Scholarship Portal (NSP) &amp; State Scholarship Upload Limits (2026–27)</h2>
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px;">
+  <thead>
+    <tr style="background-color: #F3F4F6; text-align: left;">
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Scholarship Document</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Allowed Format &amp; Size</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Best SizeSnap Tool</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Student Passport Photo (NSP / UP / Bihar)</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">JPG &bull; 20 KB &ndash; 100 KB (UP: max 20 KB)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><a href="/tools/compress-image-to-20kb">Compress Photo to 20KB</a></td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Income / Caste / Domicile Certificate</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">PDF &bull; Strictly under 200 KB</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><a href="/tools/jpg-to-pdf-under-200kb">JPG to PDF Under 200KB</a></td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Bonafide / Previous Year Marksheet</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">PDF &bull; Under 140 KB &ndash; 200 KB</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><a href="/tools/compress-pdf-200kb">Compress PDF to 200KB</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Why You Should Never Upload Bank Cheques to Server-Based Compressors</h2>
+<p>Your cancelled cheque contains your full bank account number, IFSC, MICR code, and registered name. Uploading it to unknown cloud compression websites creates unnecessary financial privacy risk. <strong>SizeSnap processes your bank cheque and scholarship PDFs 100% locally inside your browser</strong> — zero bytes are ever sent to any server.</p>`,
+  },
 ];

@@ -1,8 +1,28 @@
 import type {NextConfig} from 'next';
 
+const appUrlHost = (() => {
+  try {
+    return process.env.APP_URL ? new URL(process.env.APP_URL).hostname : null;
+  } catch {
+    return null;
+  }
+})();
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   turbopack: {},
+  allowedDevOrigins: [
+    '**.run.app',
+    '**.usercontent.goog',
+    '**.googleusercontent.com',
+    '**.google.com',
+    '**.web.app',
+    '**.firebaseapp.com',
+    '**.cloudworkstations.dev',
+    '**.sizesnap.in',
+    'sizesnap.in',
+    ...(appUrlHost ? [appUrlHost] : []),
+  ],
   typescript: {
     ignoreBuildErrors: false,
   },
@@ -372,10 +392,14 @@ const nextConfig: NextConfig = {
       {
         source: '/:path*',
         headers: [
-          {
-            key: 'X-Frame-Options',
-            value: 'SAMEORIGIN',
-          },
+          ...(process.env.NODE_ENV === 'production'
+            ? [
+                {
+                  key: 'X-Frame-Options',
+                  value: 'SAMEORIGIN',
+                },
+              ]
+            : []),
           {
             key: 'X-Content-Type-Options',
             value: 'nosniff',

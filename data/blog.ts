@@ -2979,4 +2979,617 @@ Yes, religious headgear (such as a turban or hijab) is permitted, provided it do
 <h2>Why You Should Never Upload Bank Cheques to Server-Based Compressors</h2>
 <p>Your cancelled cheque contains your full bank account number, IFSC, MICR code, and registered name. Uploading it to unknown cloud compression websites creates unnecessary financial privacy risk. <strong>SizeSnap processes your bank cheque and scholarship PDFs 100% locally inside your browser</strong> — zero bytes are ever sent to any server.</p>`,
   },
+  {
+    id: 'how-to-eject-water-from-phone-speaker-165hz-guide',
+    title: 'How to Eject Water & Dust from Phone Speaker Safely Using 165 Hz Sound Waves (iPhone & Android)',
+    slug: 'how-to-eject-water-from-phone-speaker-165hz-guide',
+    excerpt:
+      'Phone speaker sounding muffled after rain or a water splash? Learn the exact 165 Hz acoustic water ejection method used on Apple Watch, safe drying steps, and why uncooked rice actually damages speakers.',
+    category: 'how-to',
+    tags: ['Speaker Water Ejector', '165 Hz Sound', 'Fix Muffled Speaker', 'Phone Repair Tips', 'Android iPhone'],
+    status: 'PUBLISHED',
+    featured: true,
+    priority: 10,
+    author: {
+      name: 'SizeSnap Tech Editorial Team',
+      role: 'Mobile Hardware & Utility Specialist',
+    },
+    readingTime: 6,
+    publishedAt: 1776140000000,
+    createdAt: 1776140000000,
+    updatedAt: 1776140000000,
+    seoTitle: 'How to Eject Water from Phone Speaker (165 Hz Sound Fix) | SizeSnap',
+    seoDescription:
+      'Step-by-step guide to remove trapped water and dust from iPhone or Android speakers using calibrated 165 Hz acoustic pulses—without rice or heat.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/how-to-eject-water-from-phone-speaker-165hz-guide',
+    relatedTools: ['speaker-water-ejector', 'speaker-test', 'sound-level-meter', 'mic-test'],
+    relatedArticles: ['how-to-check-true-wifi-5g-speed-ping-jitter-screen-refresh-rate'],
+    content: `<p>Even modern IP67 and IP68 water-resistant smartphones sound quiet, crackly, or muffled right after getting caught in monsoon rain or splashing into a sink. That happens because tiny water droplets get trapped inside the microscopic acoustic mesh covering your bottom speaker grille—blocking air movement even when the internal electronics are completely unharmed.</p>
+
+<div style="background-color: #EEF2FF; border-left: 4px solid #414FA8; padding: 16px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: bold; color: #1E1B4B;">💧 Instant 30-Second Fix (No App Required):</p>
+  <p style="margin: 6px 0 0 0; color: #312E81;">Open <a href="/tools/speaker-water-ejector" style="color: #414FA8; font-weight: bold; text-decoration: underline;">SizeSnap Speaker Water &amp; Dust Ejector (165 Hz)</a> right in Chrome or Safari, turn media volume to 90–100%, tilt your speaker downward, and run 2 cycles.</p>
+</div>
+
+<h2>Why 165 Hz Sound Waves Physically Push Water Out</h2>
+<p>A smartphone speaker generates sound by moving a tiny diaphragm rapidly back and forth. High-pitched sounds move the cone very short distances, while deep bass frequencies around <strong>120 Hz to 165 Hz</strong> force maximum physical air excursion. Pulsing a 165 Hz sine wave breaks the surface tension holding water droplets against the speaker grille—physically shooting tiny beads of water outward. This is the exact acoustic principle Apple engineered into the Apple Watch Water Lock feature.</p>
+
+<h2>Step-by-Step Recovery Checklist (Do This Immediately)</h2>
+<ol>
+  <li><strong>Disconnect Bluetooth &amp; Chargers:</strong> Never plug in a USB-C or Lightning cable while moisture is present. Disconnect earbuds so sound plays through the phone’s own loudspeaker.</li>
+  <li><strong>Tilt the Speaker Grille Downward:</strong> Hold your phone at a 45° downward angle over a dry microfiber cloth so gravity assists the acoustic air pulses.</li>
+  <li><strong>Run 2 Cycles of Water Eject Pulse (165 Hz):</strong> Launch the <a href="/tools/speaker-water-ejector">165 Hz Water Ejector</a> for 30 seconds, blot any droplets that appear on the grille, and repeat once more.</li>
+  <li><strong>Verify Stereo Clarity:</strong> Once dry, check both top earpiece and bottom loudspeaker channels using our <a href="/tools/speaker-test">Left/Right Speaker &amp; Bass Test</a>.</li>
+</ol>
+
+<h2>3 Popular Myths That Actually Ruin Wet Phone Speakers</h2>
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px;">
+  <thead>
+    <tr style="background-color: #F3F4F6; text-align: left;">
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Myth / Mistake</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Why It Causes Damage</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Safe Alternative</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Putting Phone in Uncooked Rice</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Fine rice starch mixes with water inside the speaker mesh and dries into hard paste.</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Air-dry near a fan after running 165 Hz pulses.</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Using a Hairdryer / Heat Gun</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Excessive heat melts internal rubber waterproof gaskets and weakens battery glue.</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Room-temperature airflow only.</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Poking with Safety Pins</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Can puncture the delicate waterproof acoustic membrane behind the holes.</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Use our 100–250 Hz Dust Sweep + soft dry brush.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Clearing Pocket Dust Without Opening Your Phone</h2>
+<p>If your phone hasn’t touched water but sounds quieter than it did last year, fine pocket lint has likely clogged the mesh. Run the <strong>Dust &amp; Lint Sweep (100–250 Hz)</strong> mode inside our tool to vibrate dry particles loose, and check loudness recovery using our <a href="/tools/sound-level-meter">Online Sound Level (dB) Meter</a>.</p>`,
+  },
+  {
+    id: 'how-to-create-custom-amount-upi-qr-code-for-shop-freelancers',
+    title: 'How to Create a Custom Fixed-Amount UPI QR Code Poster for Shop & Freelance Invoices (Zero Fees)',
+    slug: 'how-to-create-custom-amount-upi-qr-code-for-shop-freelancers',
+    excerpt:
+      'Generate NPCI-standard UPI payment QR codes with a locked INR amount, business name, and invoice note for PhonePe, Google Pay, Paytm & BHIM—100% free with zero gateway fees.',
+    category: 'tool-guides',
+    tags: ['UPI QR Code', 'Custom Amount UPI', 'PhonePe GPay Paytm', 'Small Business India', 'Freelance Invoice'],
+    status: 'PUBLISHED',
+    featured: true,
+    priority: 10,
+    author: {
+      name: 'SizeSnap Business Utility Team',
+      role: 'Digital Payments & QR Specialist',
+    },
+    readingTime: 5,
+    publishedAt: 1776220000000,
+    createdAt: 1776220000000,
+    updatedAt: 1776220000000,
+    seoTitle: 'How to Create Custom Fixed-Amount UPI QR Code Poster Free | SizeSnap',
+    seoDescription:
+      'Step-by-step guide to generate a printable UPI payment QR code with fixed custom Rupee amount for shops, tuition teachers & freelancers—zero commission.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/how-to-create-custom-amount-upi-qr-code-for-shop-freelancers',
+    relatedTools: ['upi-qr-generator', 'qr-barcode-scanner', 'wifi-qr-generator', 'sign-pdf'],
+    relatedArticles: ['how-to-unlock-aadhaar-pan-bank-statement-pdf-password-safely'],
+    content: `<p>Every shopkeeper, coaching teacher, PG owner, and Indian freelancer knows the awkward delay when a customer asks, <em>&ldquo;Wait, how much should I type—₹450 or ₹540?&rdquo;</em> By locking a fixed Rupee amount directly inside an NPCI-standard UPI QR code, customers simply scan, verify your business name, enter their UPI PIN, and pay the exact amount in 3 seconds—with <strong>zero payment gateway commission</strong>.</p>
+
+<div style="background-color: #EEF2FF; border-left: 4px solid #414FA8; padding: 16px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: bold; color: #1E1B4B;">⚡ Generate Your Printable UPI Standee Free:</p>
+  <p style="margin: 6px 0 0 0; color: #312E81;">Create a high-resolution PNG shop poster using <a href="/tools/upi-qr-generator" style="color: #414FA8; font-weight: bold; text-decoration: underline;">SizeSnap Free UPI QR Code Generator</a>. Runs 100% in your browser—your UPI ID is never stored on any server.</p>
+</div>
+
+<h2>How NPCI Universal UPI QR Codes Work Across Every App</h2>
+<p>All Indian UPI apps—Google Pay, PhonePe, Paytm, BHIM, Amazon Pay, CRED, and bank apps—read the exact same NPCI deep-link format: <code>upi://pay?pa=YOUR_UPI_ID&amp;pn=SHOP_NAME&amp;am=500.00&amp;cu=INR&amp;tn=INVOICE_NOTE</code>. Because this QR code points straight to your bank-linked Virtual Payment Address (VPA), money settles directly into your bank account instantaneously.</p>
+
+<h2>4 Steps to Make &amp; Verify Your Custom UPI QR Poster</h2>
+<ol>
+  <li>Open <a href="/tools/upi-qr-generator">SizeSnap UPI QR Generator</a> and type your exact UPI ID (such as <code>yourshop@okicici</code>, <code>9876543210@ybl</code>, or <code>store@paytm</code>).</li>
+  <li>Enter your Business or Payee Name and optionally set a fixed amount (for example ₹500 tuition fee) or leave amount blank for open counter payments.</li>
+  <li>Pick a clean poster banner color and click <strong>Download Printable PNG</strong>.</li>
+  <li><strong>Mandatory Safety Check:</strong> Always test-scan the downloaded QR code using our <a href="/tools/qr-barcode-scanner">Online QR &amp; Barcode Scanner</a> (which displays the decoded Payee Name &amp; UPI ID) and make a ₹1 test transfer before printing standees.</li>
+</ol>
+
+<h2>Important UPI Gallery Scan Limit (₹2,000 Rule)</h2>
+<p>Under NPCI security guidelines, scanning a UPI QR screenshot uploaded from a phone gallery is capped at <strong>₹2,000</strong> on most apps to prevent fraud. However, when a customer scans a <strong>printed QR poster or QR displayed on another screen via live camera</strong>, standard ₹1,00,000 daily UPI limits apply cleanly.</p>
+
+<h2>Bonus Tip for Cafes, Clinics &amp; Offices</h2>
+<p>While printing your payment counter standee, also print a matching guest Wi-Fi card using our <a href="/tools/wifi-qr-generator">Free Wi-Fi QR Code Generator</a> so visitors can connect to your router in one camera scan without asking for your Wi-Fi password.</p>`,
+  },
+  {
+    id: 'how-to-unlock-aadhaar-pan-bank-statement-pdf-password-safely',
+    title: 'How to Unlock Aadhaar, PAN & Bank Statement PDF Passwords Safely (2026 Formula + Privacy Guide)',
+    slug: 'how-to-unlock-aadhaar-pan-bank-statement-pdf-password-safely',
+    excerpt:
+      'Learn the official password formulas for UIDAI e-Aadhaar, NSDL e-PAN, and Indian Bank Statement PDFs—and remove PDF passwords permanently inside your browser without uploading sensitive files.',
+    category: 'privacy-security',
+    tags: ['Unlock PDF', 'Aadhaar PDF Password', 'e-PAN Password', 'Bank Statement PDF', 'Client-Side Privacy'],
+    status: 'PUBLISHED',
+    featured: true,
+    priority: 10,
+    author: {
+      name: 'SizeSnap Privacy & PDF Team',
+      role: 'Document Security Specialist',
+    },
+    readingTime: 6,
+    publishedAt: 1776300000000,
+    createdAt: 1776300000000,
+    updatedAt: 1776300000000,
+    seoTitle: 'Unlock Aadhaar, e-PAN & Bank Statement PDF Password Safely | SizeSnap',
+    seoDescription:
+      'Complete 2026 guide to Aadhaar, e-PAN & bank statement PDF password formats plus how to permanently unlock PDFs 100% locally in your browser.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/how-to-unlock-aadhaar-pan-bank-statement-pdf-password-safely',
+    relatedTools: ['unlock-pdf', 'protect-pdf', 'sign-pdf', 'compress-pdf-200kb'],
+    relatedArticles: ['epfo-pf-cheque-passbook-photo-size-nsp-scholarship-pdf-guide-2026'],
+    content: `<p>Almost every Indian government portal, job application, scholarship site, and loan KYC form rejects password-protected PDFs with an error like <em>&ldquo;Encrypted PDF cannot be processed.&rdquo;</em> Unfortunately, official e-Aadhaar cards, e-PAN downloads, credit card bills, and SBI/HDFC/ICICI bank statements all arrive password-locked by default.</p>
+
+<div style="background-color: #EEF2FF; border-left: 4px solid #414FA8; padding: 16px; margin: 20px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: bold; color: #1E1B4B;">🔒 Never Upload Aadhaar or Bank PDFs to Cloud Websites!</p>
+  <p style="margin: 6px 0 0 0; color: #312E81;">Use <a href="/tools/unlock-pdf" style="color: #414FA8; font-weight: bold; text-decoration: underline;">SizeSnap 100% Client-Side Unlock PDF Tool</a>. Decryption happens strictly inside your browser memory—your Aadhaar number and bank statements never touch any server.</p>
+</div>
+
+<h2>Official Indian Document PDF Password Formulas (2026 Reference)</h2>
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px;">
+  <thead>
+    <tr style="background-color: #F3F4F6; text-align: left;">
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Document Type</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Official Password Format</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>UIDAI e-Aadhaar PDF</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">First 4 letters of Name in <strong>CAPITAL</strong> + Year of Birth (YYYY)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><code>RAVI1998</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>NSDL / UTI e-PAN PDF</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Full Date of Birth in <code>DDMMYYYY</code> format (8 digits)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><code>15081996</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>HDFC / Axis / ICICI Statement</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">First 4 letters of Name (lowercase) + DDMM of Birth (or Customer ID)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><code>ravi1508</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>SBI e-Statement PDF</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Last 5 digits of Mobile + DDMMYY of DOB (varies by account)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><code>54321150896</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>How to Permanently Remove a PDF Password in 15 Seconds</h2>
+<ol>
+  <li>Open <a href="/tools/unlock-pdf">SizeSnap Unlock PDF</a> on your mobile or laptop browser.</li>
+  <li>Select your locked Aadhaar, e-PAN, or bank statement PDF file.</li>
+  <li>Type the document password (e.g., <code>RAVI1998</code>) and click <strong>Unlock PDF</strong>.</li>
+  <li>Download the clean, unlocked copy ready for portal upload—and if the portal also enforces a 200 KB size limit, shrink it immediately with <a href="/tools/compress-pdf-200kb">Compress PDF to 200 KB</a>.</li>
+</ol>
+
+<h2>Need to Lock or e-Sign a Sensitive PDF Before Sharing?</h2>
+<p>Before emailing rent agreements, salary slips, or KYC files over WhatsApp or Gmail, you can also add a clean handwritten signature using <a href="/tools/sign-pdf">Sign PDF Online</a> or lock the file with a strong password via <a href="/tools/protect-pdf">Protect PDF Online</a>—again with zero server uploads.</p>`,
+  },
+  {
+    id: 'how-to-check-true-wifi-5g-speed-ping-jitter-screen-refresh-rate',
+    title: 'How to Check Real Wi-Fi / 5G Speed, Gaming Ping, Jitter & 120Hz Screen Refresh Rate Online',
+    slug: 'how-to-check-true-wifi-5g-speed-ping-jitter-screen-refresh-rate',
+    excerpt:
+      'Experiencing lag in BGMI, Valorant, or Zoom calls despite fast fiber plans? Learn how Ping, Jitter, and 120Hz/144Hz screen refresh rates actually affect smoothness and how to test them free.',
+    category: 'tool-guides',
+    tags: ['Internet Speed Test', 'Ping and Jitter', '120Hz Refresh Rate Test', 'Multi-Touch Test', 'Gaming Diagnostics'],
+    status: 'PUBLISHED',
+    featured: false,
+    priority: 9,
+    author: {
+      name: 'SizeSnap Tech Editorial Team',
+      role: 'Hardware & Network Diagnostics Editor',
+    },
+    readingTime: 5,
+    publishedAt: 1776380000000,
+    createdAt: 1776380000000,
+    updatedAt: 1776380000000,
+    seoTitle: 'Check Real Wi-Fi/5G Speed, Ping, Jitter & 120Hz Refresh Rate | SizeSnap',
+    seoDescription:
+      'Diagnose gaming lag, video call freezes, and 60Hz vs 120Hz display settings using free browser tests for Internet Speed, Ping/Jitter, Refresh Rate & Multi-Touch.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/how-to-check-true-wifi-5g-speed-ping-jitter-screen-refresh-rate',
+    relatedTools: ['internet-speed-test', 'refresh-rate-test', 'multi-touch-test', 'dead-pixel-test'],
+    relatedArticles: ['how-to-eject-water-from-phone-speaker-165hz-guide'],
+    content: `<p>Have you ever paid for a 100 Mbps JioFiber or Airtel Xstream plan—or bought a brand-new 120Hz/144Hz gaming monitor—only to notice choppy animations and sudden lag spikes during video calls or online games? Most people only look at Download Mbps, missing three critical metrics: <strong>Ping, Jitter, and actual Screen Refresh Rate (Hz)</strong>.</p>
+
+<h2>1. Check Real Download, Upload, Ping &amp; Jitter</h2>
+<p>Open our <a href="/tools/internet-speed-test">Online Internet Speed &amp; Ping/Jitter Test</a> and run a 10-second check. Pay special attention to:</p>
+<ul>
+  <li><strong>Ping (Latency):</strong> Under 30 ms feels instant for gaming and Zoom calls; above 100 ms introduces noticeable delay.</li>
+  <li><strong>Jitter:</strong> Measures stability of your ping. If Ping jumps between 20 ms and 90 ms (high jitter), voice calls sound robotic even on a 200 Mbps connection. Switching from 2.4 GHz Wi-Fi to 5 GHz Wi-Fi usually cuts jitter dramatically.</li>
+  <li><strong>Upload Speed:</strong> Crucial for Google Meet screen sharing, cloud backups, and streaming—aim for at least 15–20 Mbps.</li>
+</ul>
+
+<h2>2. Verify Your Monitor or Phone Is Truly Running at 120Hz / 144Hz</h2>
+<p>Many Windows gaming laptops and 144Hz external monitors ship defaulted to <strong>60Hz</strong> out of the box! Visit our <a href="/tools/refresh-rate-test">Screen Refresh Rate (Hz) &amp; FPS Tester</a> and watch the live Hz readout and 3-lane UFO motion clarity strip. If it reads 60Hz on a high-refresh display, open <strong>Windows Settings &gt; System &gt; Display &gt; Advanced Display</strong> (or Android <strong>Display &gt; Motion Smoothness</strong>) and enable 120Hz/144Hz.</p>
+
+<h2>3. Buying a Used Phone or Gaming Tablet? Run These 2 Hardware Checks</h2>
+<ol>
+  <li><strong>10-Finger &amp; Dead-Zone Check:</strong> Open our <a href="/tools/multi-touch-test">Multi-Touch Screen Tester</a> to confirm the digitizer registers 5–10 simultaneous fingers cleanly with zero ghost touches or dead strips.</li>
+  <li><strong>Stuck Pixel Check:</strong> Run our <a href="/tools/dead-pixel-test">Dead Pixel Test</a> across full-screen Red, Green, Blue, White, and Black backgrounds to inspect OLED burn-in or dead sub-pixels before paying.</li>
+</ol>`,
+  },
+  {
+    id: 'sip-emi-fd-ppf-smart-financial-calculators-india-2026-guide',
+    title: 'SIP vs FD vs PPF vs Home Loan Prepayment: Complete 2026 Indian Personal Finance Calculator Guide',
+    slug: 'sip-emi-fd-ppf-smart-financial-calculators-india-2026-guide',
+    excerpt:
+      'Compare Mutual Fund Step-Up SIP returns, Bank FD quarterly compounding, 7.1% tax-free PPF maturity, Home Loan EMI prepayment savings, and FY 2026–27 New vs Old Tax Regime in-hand salary.',
+    category: 'resources',
+    tags: ['SIP Calculator', 'CTC to In-Hand Salary', 'Home Loan Prepayment', 'FD Calculator', 'PPF Calculator India'],
+    status: 'PUBLISHED',
+    featured: true,
+    priority: 10,
+    author: {
+      name: 'SizeSnap Personal Finance Research',
+      role: 'Financial Tools & Planning Editor',
+    },
+    readingTime: 7,
+    publishedAt: 1776460000000,
+    createdAt: 1776460000000,
+    updatedAt: 1776460000000,
+    seoTitle: 'SIP vs FD vs PPF, Home Loan Prepayment & FY 2026-27 Salary Guide | SizeSnap',
+    seoDescription:
+      'Plan your money smarter in 2026: compare Step-Up SIP, Bank FD, 7.1% tax-free PPF, Home Loan EMI prepayment savings & CTC to in-hand salary.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/sip-emi-fd-ppf-smart-financial-calculators-india-2026-guide',
+    relatedTools: [
+      'sip-calculator',
+      'salary-in-hand-calculator',
+      'home-loan-emi-calculator',
+      'fd-calculator',
+      'ppf-calculator',
+      'lumpsum-calculator',
+    ],
+    relatedArticles: ['how-to-create-custom-amount-upi-qr-code-for-shop-freelancers'],
+    content: `<p>Smart financial planning in 2026 isn&apos;t about guessing numbers in your head—small differences in compounding frequency, step-up percentages, tax regimes, or just <strong>one extra home loan EMI per year</strong> can swing your long-term wealth by ₹10 Lakh to ₹50 Lakh+. Below is a practical, side-by-side breakdown of India&apos;s most widely used wealth and loan tools—all free and 100% private in your browser.</p>
+
+<h2>1. Why Step-Up SIP Beats a Flat Monthly SIP</h2>
+<p>A standard ₹10,000/month mutual fund SIP for 15 years at 12% estimated annual return grows to roughly <strong>₹50.4 Lakh</strong> (on ₹18 Lakh invested). However, if you simply increase your SIP by <strong>10% every year</strong> as your salary grows, the exact same 15-year journey can cross <strong>₹86 Lakh+</strong>! Model both regular and annual Step-Up scenarios using our <a href="/tools/sip-calculator">SIP &amp; Step-Up SIP Calculator</a>.</p>
+
+<h2>2. Fixed Deposit (FD) vs Public Provident Fund (PPF) in 2026</h2>
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px;">
+  <thead>
+    <tr style="background-color: #F3F4F6; text-align: left;">
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Feature</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Bank Fixed Deposit (FD)</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Public Provident Fund (PPF)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Typical Interest Rate</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">6.5% – 7.5% (+0.5% Senior Citizens)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">7.1% p.a. (Government backed)</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Lock-in Tenure</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Flexible (7 days to 10 years)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">15 Years (+5-year extension blocks)</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Tax Treatment</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Interest taxed at your income slab</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>EEE Tax-Free</strong> (Principal, Interest &amp; Maturity)</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Free Calculator</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><a href="/tools/fd-calculator">FD Maturity Calculator</a></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><a href="/tools/ppf-calculator">15-Year PPF Calculator</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. The Home Loan Prepayment Secret (Save Lakhs in Interest)</h2>
+<p>On a ₹50 Lakh home loan at 8.75% interest for 20 years, your total interest outgo crosses <strong>₹56 Lakh</strong>—more than the original loan! Paying just <strong>one extra EMI amount per year</strong> as annual prepayment reduces your loan tenure by nearly 3.5 to 4 years and saves over ₹11–13 Lakh in bank interest. Test your own loan numbers and view the year-by-year amortization table in our <a href="/tools/home-loan-emi-calculator">Home Loan EMI &amp; Prepayment Calculator</a>.</p>
+
+<h2>4. Calculate Your True Monthly In-Hand Salary (FY 2026–27)</h2>
+<p>Job offer CTC figures include Employer PF, Gratuity, and variable bonuses that don&apos;t hit your monthly bank account. Under the updated New Tax Regime slabs (with ₹75,000 Standard Deduction and Section 87A rebate making salaried income up to ₹12.75 Lakh effectively zero income tax), comparing New vs Old Regime takes 10 seconds with our <a href="/tools/salary-in-hand-calculator">CTC to In-Hand Salary Calculator</a>. Also check one-time investment growth or historical CAGR with our <a href="/tools/lumpsum-calculator">Lumpsum &amp; CAGR Calculator</a>.</p>`,
+  },
+  {
+    id: 'income-tax-slab-fy-2026-27-old-vs-new-regime-guide',
+    title: 'Income Tax Slabs FY 2026–27 (AY 2027–28): ₹12.75 Lakh Tax-Free Rule & Old vs New Regime',
+    slug: 'income-tax-slab-fy-2026-27-old-vs-new-regime-guide',
+    excerpt:
+      'Complete FY 2026–27 Indian Income Tax slab breakdown. Learn how ₹12.75 Lakh salaried income pays ₹0 tax, how Marginal Relief works above ₹12L, and exact Old vs New breakeven deductions.',
+    category: 'resources',
+    tags: ['Income Tax 2026', 'New Tax Regime', 'Old vs New Regime', 'Section 87A', 'Personal Finance'],
+    status: 'PUBLISHED',
+    featured: true,
+    priority: 10,
+    author: {
+      name: 'SizeSnap Finance Desk',
+      role: 'Indian Tax & Personal Finance Research',
+    },
+    readingTime: 7,
+    publishedAt: 1776500000000,
+    createdAt: 1776500000000,
+    updatedAt: 1776500000000,
+    seoTitle: 'Income Tax Slabs FY 2026-27 (AY 2027-28): Old vs New Regime & ₹12.75L Rule',
+    seoDescription:
+      'Updated FY 2026–27 Income Tax slabs in India explained with examples. Understand the ₹12.75L zero-tax salaried threshold, marginal relief, and when Old Regime saves more.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/income-tax-slab-fy-2026-27-old-vs-new-regime-guide',
+    relatedTools: [
+      'income-tax-calculator',
+      'salary-in-hand-calculator',
+      'rent-receipt-generator',
+      'ppf-calculator',
+    ],
+    relatedArticles: [
+      'hra-rent-receipt-tax-saving-rules-india-2026',
+      'sip-emi-fd-ppf-smart-financial-calculators-india-2026-guide',
+    ],
+    content: `<p>Choosing between the <strong>New Tax Regime</strong> and the <strong>Old Tax Regime</strong> in FY 2026–27 (AY 2027–28) can easily save salaried professionals ₹35,000 to ₹1,10,000+ every year. With the revised slab thresholds and higher Section 87A rebate, the New Regime is now the default—and mathematically superior—choice for most Indian taxpayers.</p>
+
+<h2>1. Updated New Tax Regime Slabs (FY 2026–27)</h2>
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px;">
+  <thead>
+    <tr style="background-color: #F3F4F6; text-align: left;">
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Net Taxable Income Slab</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">New Regime Tax Rate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td style="padding: 10px; border: 1px solid #E5E7EB;">₹0 – ₹4,00,000</td><td style="padding: 10px; border: 1px solid #E5E7EB;">0% (Nil)</td></tr>
+    <tr><td style="padding: 10px; border: 1px solid #E5E7EB;">₹4,00,001 – ₹8,00,000</td><td style="padding: 10px; border: 1px solid #E5E7EB;">5%</td></tr>
+    <tr><td style="padding: 10px; border: 1px solid #E5E7EB;">₹8,00,001 – ₹12,00,000</td><td style="padding: 10px; border: 1px solid #E5E7EB;">10%</td></tr>
+    <tr><td style="padding: 10px; border: 1px solid #E5E7EB;">₹12,00,001 – ₹16,00,000</td><td style="padding: 10px; border: 1px solid #E5E7EB;">15%</td></tr>
+    <tr><td style="padding: 10px; border: 1px solid #E5E7EB;">₹16,00,001 – ₹20,00,000</td><td style="padding: 10px; border: 1px solid #E5E7EB;">20%</td></tr>
+    <tr><td style="padding: 10px; border: 1px solid #E5E7EB;">₹20,00,001 – ₹24,00,000</td><td style="padding: 10px; border: 1px solid #E5E7EB;">25%</td></tr>
+    <tr><td style="padding: 10px; border: 1px solid #E5E7EB;">Above ₹24,00,000</td><td style="padding: 10px; border: 1px solid #E5E7EB;">30%</td></tr>
+  </tbody>
+</table>
+
+<h2>2. How Salaried Income up to ₹12.75 Lakh Pays Zero Income Tax</h2>
+<p>Salaried taxpayers receive a flat <strong>₹75,000 Standard Deduction</strong> under the New Regime. If your gross annual salary is ₹12,75,000, your net taxable income drops to ₹12,00,000. Although normal slab math shows ₹60,000 tax (5% on ₹4L–₹8L + 10% on ₹8L–₹12L), <strong>Section 87A Rebate</strong> cancels the entire ₹60,000—making your final payable tax <strong>₹0</strong>.</p>
+
+<h2>3. How Marginal Relief Protects Incomes Just Above ₹12 Lakh</h2>
+<p>Suppose your net taxable income is ₹12,25,000 (₹25,000 above the rebate cutoff). Without marginal relief, your tax would suddenly jump to ₹63,750. Thanks to <strong>Marginal Relief</strong>, base tax is capped at your excess income above ₹12 Lakh (₹25,000 + 4% cess = ₹26,000). Model your exact numbers instantly in our <a href="/tools/income-tax-calculator">Income Tax Calculator (FY 2026–27)</a> or check monthly take-home pay in the <a href="/tools/salary-in-hand-calculator">In-Hand Salary Calculator</a>.</p>
+
+<h2>4. When Should You Still Choose the Old Tax Regime?</h2>
+<p>The Old Tax Regime only saves more tax if you claim very high combined exemptions—typically <strong>₹6.5 Lakh to ₹8 Lakh+</strong> across HRA, Section 80C (₹1.5L), Section 80D health insurance, Home Loan interest Section 24(b) (₹2L), and NPS Section 80CCD(1B) (₹50,000). Explore all 15 tax and investment tools in our <a href="/finance-calculators">Indian Personal Finance Hub</a>.</p>`,
+  },
+  {
+    id: 'gst-invoice-rules-india-hsn-sac-cgst-sgst-guide',
+    title: 'GST Invoice Rules in India (2026): Mandatory Fields, HSN/SAC Codes & CGST/SGST vs IGST',
+    slug: 'gst-invoice-rules-india-hsn-sac-cgst-sgst-guide',
+    excerpt:
+      'Every GST-registered freelancer, shop, and MSME must follow CBIC tax invoice rules. Learn mandatory invoice fields, HSN digit rules by turnover, reverse GST math, and free PDF invoicing.',
+    category: 'tool-guides',
+    tags: ['GST Invoice', 'GST Calculator', 'HSN Code', 'CGST SGST IGST', 'Indian Business'],
+    status: 'PUBLISHED',
+    featured: true,
+    priority: 9,
+    author: {
+      name: 'SizeSnap Business Desk',
+      role: 'MSME & GST Billing Documentation',
+    },
+    readingTime: 6,
+    publishedAt: 1776510000000,
+    createdAt: 1776510000000,
+    updatedAt: 1776510000000,
+    seoTitle: 'GST Invoice Format & Rules India 2026 — HSN/SAC, CGST/SGST & Free PDF',
+    seoDescription:
+      'Step-by-step GST invoice compliance checklist for Indian freelancers and small businesses. Includes mandatory GSTIN fields, HSN turnover digits, and free PDF invoice generator.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/gst-invoice-rules-india-hsn-sac-cgst-sgst-guide',
+    relatedTools: ['gst-invoice-generator', 'gst-calculator', 'upi-qr-generator'],
+    relatedArticles: ['how-to-create-custom-amount-upi-qr-code-for-shop-freelancers'],
+    content: `<p>Whether you run a freelance agency, local electronics shop, or growing D2C brand in India, issuing a properly formatted <strong>GST Tax Invoice</strong> ensures your B2B buyers can claim Input Tax Credit (ITC) without GSTR-2B mismatches. Below are the exact fields and tax calculation rules every business owner should verify.</p>
+
+<h2>1. Mandatory Fields on an Indian GST Tax Invoice</h2>
+<ul>
+  <li><strong>Supplier Details:</strong> Legal/trade name, registered address, and 15-digit <strong>GSTIN</strong>.</li>
+  <li><strong>Unique Sequential Invoice Number:</strong> Up to 16 characters (alphanumeric, hyphens, or slashes) unique per financial year (e.g., <code>INV/26-27/0042</code>).</li>
+  <li><strong>Place of Supply &amp; State Code:</strong> Determines whether to charge CGST+SGST or IGST.</li>
+  <li><strong>HSN (Goods) / SAC (Services) Code:</strong> 4 digits for turnover up to ₹5 Crore (B2B), and 6 digits for turnover above ₹5 Crore.</li>
+  <li><strong>Taxable Value, Tax Rate &amp; Total in Words:</strong> Line-wise subtotal, CGST/SGST or IGST tax breakup, and grand total written in words.</li>
+</ul>
+
+<h2>2. CGST + SGST vs IGST: Quick Reference</h2>
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px;">
+  <thead>
+    <tr style="background-color: #F3F4F6; text-align: left;">
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Transaction Type</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Example (18% GST)</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Tax Split on Invoice</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Intra-State</strong> (Same State)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Seller in Maharashtra → Buyer in Pune</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">9% CGST + 9% SGST</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Inter-State</strong> (Different States)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Seller in Delhi → Buyer in Bengaluru</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">18% IGST</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Never Make This Reverse-GST Calculation Mistake</h2>
+<p>When quoting a GST-inclusive price like ₹11,800 (including 18% GST), do <strong>not</strong> subtract 18% directly from ₹11,800 (which wrongly gives ₹9,676). The correct formula is <code>Base Price = 11,800 ÷ 1.18 = ₹10,000</code> and <code>GST = ₹1,800</code>. Verify inclusive and exclusive prices instantly with our <a href="/tools/gst-calculator">Free GST Calculator India</a>, then generate a clean A4 bill with scannable UPI QR using our <a href="/tools/gst-invoice-generator">GST Invoice PDF Generator</a> or browse all office tools in our <a href="/business-tools">Business Tools Hub</a>.</p>`,
+  },
+  {
+    id: 'hra-rent-receipt-tax-saving-rules-india-2026',
+    title: 'HRA Rent Receipt & Tax Exemption Rules in India (2026): Landlord PAN, Revenue Stamp & Formula',
+    slug: 'hra-rent-receipt-tax-saving-rules-india-2026',
+    excerpt:
+      'Claiming House Rent Allowance (HRA) under the Old Tax Regime? Learn the exact 3-rule HRA exemption formula, ₹1 Lakh landlord PAN threshold, ₹1 revenue stamp rule, and generate free PDF receipts.',
+    category: 'how-to',
+    tags: ['HRA Exemption', 'Rent Receipt PDF', 'Income Tax Saving', 'Salaried India'],
+    status: 'PUBLISHED',
+    featured: false,
+    priority: 8,
+    author: {
+      name: 'SizeSnap Finance Desk',
+      role: 'Indian Tax & Personal Finance Research',
+    },
+    readingTime: 5,
+    publishedAt: 1776520000000,
+    createdAt: 1776520000000,
+    updatedAt: 1776520000000,
+    seoTitle: 'HRA Rent Receipt Rules India 2026: Landlord PAN, Stamp & Tax Formula',
+    seoDescription:
+      'Complete checklist for submitting HRA rent receipts to HR in India. Covers the 50%/40% metro formula, mandatory landlord PAN above ₹1L/year, and free PDF receipt maker.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/hra-rent-receipt-tax-saving-rules-india-2026',
+    relatedTools: ['rent-receipt-generator', 'income-tax-calculator', 'salary-slip-generator'],
+    relatedArticles: ['income-tax-slab-fy-2026-27-old-vs-new-regime-guide'],
+    content: `<p>Every January–March, salaried employees across India scramble to submit investment proofs and <strong>HRA Rent Receipts</strong> to their HR/payroll team to avoid heavy year-end TDS deductions. Before opting for the Old Tax Regime and claiming HRA, verify these four compliance rules.</p>
+
+<h2>1. The 3-Rule HRA Tax Exemption Formula (Section 10(13A))</h2>
+<p>Your tax-exempt HRA is the <strong>lowest</strong> of these three amounts:</p>
+<ol>
+  <li>Actual HRA received from your employer (shown on your monthly payslip).</li>
+  <li><strong>50% of Basic Salary + DA</strong> if you live in Delhi, Mumbai, Kolkata, or Chennai (<strong>40%</strong> for all other cities including Bengaluru, Hyderabad, Pune, and Noida).</li>
+  <li>Actual annual rent paid minus <strong>10% of Basic Salary + DA</strong>.</li>
+</ol>
+
+<h2>2. Landlord PAN &amp; ₹1 Revenue Stamp Requirements</h2>
+<ul>
+  <li><strong>Annual Rent Above ₹1,00,000 (₹8,333/month):</strong> Reporting your landlord&apos;s valid <strong>PAN number</strong> on the rent receipt and HR declaration is mandatory.</li>
+  <li><strong>Cash Rent Above ₹5,000 per receipt:</strong> Affix a ₹1 revenue stamp (available at post offices) and have the landlord sign across it. For bank transfer / UPI rent payments, digital transaction proof plus signed receipt is widely accepted by employers.</li>
+  <li><strong>Paying Rent to Parents:</strong> Legal if your parents own the house, you transfer rent genuinely via bank/UPI, and your parents declare that rental income in their own ITR.</li>
+</ul>
+
+<h2>3. Generate All 12 Monthly Rent Receipts in One Clean PDF</h2>
+<p>Skip messy Word templates—create clean monthly or quarterly rent receipts with tenant details, rented address, landlord PAN, and signature block in 30 seconds using our <a href="/tools/rent-receipt-generator">Free HRA Rent Receipt PDF Generator</a>. Before claiming, double-check whether the Old Regime actually beats the updated New Regime in our <a href="/tools/income-tax-calculator">Income Tax Calculator (FY 2026–27)</a>.</p>`,
+  },
+  {
+    id: 'us-uk-schengen-visa-photo-size-requirements-2026',
+    title: 'US, UK, Schengen, Canada & Dubai Visa Photo Size Requirements (2026 Official Guide)',
+    slug: 'us-uk-schengen-visa-photo-size-requirements-2026',
+    excerpt:
+      'Avoid VFS and embassy rejections! Compare exact pixel sizes, millimeter dimensions, head height ratios, and background rules for USA DS-160, Schengen, UK, Canada, Dubai & Australia visa photos.',
+    category: 'how-to',
+    tags: ['Visa Photo Size', 'US Visa 2x2', 'Schengen Photo', 'UK Passport Photo', 'Canada Visa'],
+    status: 'PUBLISHED',
+    featured: true,
+    priority: 9,
+    author: {
+      name: 'SizeSnap Documentation Team',
+      role: 'International Visa & Passport Standards',
+    },
+    readingTime: 6,
+    publishedAt: 1776530000000,
+    createdAt: 1776530000000,
+    updatedAt: 1776530000000,
+    seoTitle: 'US, UK, Schengen, Canada & Dubai Visa Photo Size Chart (2026)',
+    seoDescription:
+      'Official 2026 visa & passport photo size chart for USA (2x2 in), Schengen (35x45 mm), UK, Canada (50x70 mm), and Dubai. Create compliant photos & 4x6 sheets free.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/us-uk-schengen-visa-photo-size-requirements-2026',
+    relatedTools: ['visa-photo-maker', 'passport-photo-maker', 'white-background-passport-photo'],
+    relatedArticles: ['ssc-cgl-photo-size-name-date-guidelines-2026'],
+    content: `<p>Every international embassy enforces strict biometric photo proportions—a standard Indian passport photo (35×45 mm) will immediately fail the <strong>US DS-160 2×2 inch (600×600 px)</strong> upload check, while Canada requires a taller <strong>50×70 mm</strong> portrait. Use this 2026 quick-reference table before submitting your visa application.</p>
+
+<h2>Official Embassy Visa Photo Dimensions Chart (2026)</h2>
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px;">
+  <thead>
+    <tr style="background-color: #F3F4F6; text-align: left;">
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Country / Visa</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Physical Size</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Digital Pixels (300 DPI)</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Background &amp; Glasses</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>USA (DS-160 / B1/B2 / F1)</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">2 × 2 inch (51×51 mm)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">600 × 600 px (&lt;240 KB)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Plain white · No glasses</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Schengen / Europe</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">35 × 45 mm</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">413 × 531 px</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Light grey / white · 70–80% face</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>United Kingdom (UKVI)</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">35 × 45 mm</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">600 × 750 px (min)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Plain cream / light grey</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Canada (Visitor / Study / PR)</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">50 × 70 mm</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">590 × 827 px</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Plain white · Neutral face</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>UAE / Dubai Visa</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">43 × 55 mm</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">508 × 650 px</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Pure white · Front facing</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4 Quick Studio Rules to Shoot a Compliant Photo at Home</h2>
+<ol>
+  <li><strong>Even Front Lighting:</strong> Stand 1 meter away from a plain white wall facing a sunlit window to eliminate neck and ear shadows.</li>
+  <li><strong>Remove Eyeglasses:</strong> US, UK, and most Schengen embassies reject photos with glasses—even clear frames—due to lens glare.</li>
+  <li><strong>Match the Eye-Line Guide:</strong> Your head should sit centered without tilting, with shoulders visible and mouth closed.</li>
+  <li><strong>Crop &amp; Print on a 4×6 Sheet:</strong> Use our <a href="/tools/visa-photo-maker">International Visa Photo Maker</a> to align eyes on the official guide and export both a digital portal JPEG and a 300 DPI 4×6 studio sheet you can print for ₹20 at any photo shop.</li>
+</ol>`,
+  },
+  {
+    id: 'indian-marriage-biodata-format-guide-for-boy-girl',
+    title: 'How to Make a Clean Indian Marriage Biodata PDF (2026 Format, Checklist & Free Maker)',
+    slug: 'indian-marriage-biodata-format-guide-for-boy-girl',
+    excerpt:
+      'Create a respectful, modern 1-page Indian marriage biodata for boy or girl. Includes the ideal section order, what details to keep optional, photo tips, and a free watermark-free PDF generator.',
+    category: 'how-to',
+    tags: ['Marriage Biodata', 'Shaadi Biodata PDF', 'Biodata Format India', 'Free PDF Maker'],
+    status: 'PUBLISHED',
+    featured: false,
+    priority: 8,
+    author: {
+      name: 'SizeSnap Editorial Team',
+      role: 'Document Design & Templates',
+    },
+    readingTime: 5,
+    publishedAt: 1776540000000,
+    createdAt: 1776540000000,
+    updatedAt: 1776540000000,
+    seoTitle: 'Indian Marriage Biodata Format (2026) — Best 1-Page PDF Guide & Free Maker',
+    seoDescription:
+      'Learn the ideal Indian marriage biodata format for boys & girls in 2026. Section checklist, privacy tips for WhatsApp sharing, and free no-watermark A4 PDF maker.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/indian-marriage-biodata-format-guide-for-boy-girl',
+    relatedTools: ['marriage-biodata-maker', 'resume-biodata-maker', 'passport-photo-maker'],
+    relatedArticles: ['us-uk-schengen-visa-photo-size-requirements-2026'],
+    content: `<p>In India, a marriage biodata is usually shared first on <strong>WhatsApp</strong> among families and relatives. Multi-page Word documents or cluttered Canva exports often look awkward on mobile screens and carry distracting logos. A crisp, single-page A4 PDF with balanced typography leaves an immediate positive impression.</p>
+
+<h2>1. The Ideal 4-Section Marriage Biodata Structure</h2>
+<ol>
+  <li><strong>Personal Details:</strong> Full name, Date of Birth (plus Time &amp; Place of Birth if horoscope matching matters to your family), height, religion/caste, and hometown.</li>
+  <li><strong>Education &amp; Career:</strong> Highest degree and university, current job role or business details, work city, and optional income bracket.</li>
+  <li><strong>Family Background:</strong> Father&apos;s and mother&apos;s names and occupations, siblings (number, marital status, and profession), and native place.</li>
+  <li><strong>Contact &amp; Partner Expectations:</strong> Primary contact person (usually a parent), mobile number, city/locality, and 1–2 respectful lines on partner preferences.</li>
+</ol>
+
+<h2>2. Smart Privacy Tips Before Sharing on WhatsApp</h2>
+<ul>
+  <li>Skip your exact house/flat number—listing just the locality and city (e.g., <em>Indiranagar, Bengaluru</em>) is safer when sharing widely.</li>
+  <li>If you prefer not to list exact salary, Gotra, or Manglik status, simply leave those fields empty—modern one-page formats omit blank rows cleanly.</li>
+  <li>Use a natural, smiling portrait photo with clean lighting rather than a cropped wedding group photo.</li>
+</ul>
+
+<h2>3. Create Your Free Watermark-Free Biodata PDF in 2 Minutes</h2>
+<p>Build a traditional Royal Maroon, Peacock Navy, or Classic Ivory marriage biodata with optional photo upload and zero watermarks using our <a href="/tools/marriage-biodata-maker">Free Indian Marriage Biodata Maker PDF</a>. Everything stays 100% private inside your browser. Looking for a job CV instead? Try our <a href="/tools/resume-biodata-maker">ATS Resume &amp; Biodata PDF Maker</a>.</p>`,
+  },
 ];

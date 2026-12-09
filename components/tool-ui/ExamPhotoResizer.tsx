@@ -827,12 +827,12 @@ export function ExamPhotoResizer({ exam, initialDocId }: ExamPhotoResizerProps) 
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
                   <span>100% Private Browser Processing</span>
                 </span>
-                <a
+                <Link
                   href="/tools/cyber-cafe-passport-photo-maker"
                   className="font-semibold text-[#414FA8] hover:underline"
                 >
                   Need 8–36 Passport Photos on a 4×6 / A4 Sheet? →
-                </a>
+                </Link>
               </div>
             </div>
           </div>

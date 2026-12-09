@@ -394,6 +394,7 @@ export function PictureToPixelArtTool() {
               </div>
               <div className="flex-1 min-h-[220px] max-h-[340px] flex items-center justify-center p-3 bg-white rounded border border-gray-100 overflow-hidden">
                 {originalUrl && (
+                  /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     src={originalUrl}
                     alt="Original"
@@ -416,6 +417,7 @@ export function PictureToPixelArtTool() {
                     <RefreshCw className="w-4 h-4 animate-spin text-[#414FA8]" /> Generating Pixel Art...
                   </div>
                 ) : resultUrl ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     src={resultUrl}
                     alt="Pixel Art Result"

@@ -472,6 +472,7 @@ export function HeicToJpgConverter() {
                   {/* Thumbnail / Status Icon */}
                   <div className="relative w-12 h-12 rounded bg-gray-100 flex items-center justify-center overflow-hidden shrink-0 border border-gray-200">
                     {item.convertedUrl ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
                       <img
                         src={item.convertedUrl}
                         alt={item.name}

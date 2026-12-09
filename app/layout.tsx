@@ -79,6 +79,11 @@ export const metadata: Metadata = {
         ? process.env.NEXT_PUBLIC_GSC_VERIFICATION
         : undefined,
   },
+  alternates: {
+    types: {
+      'application/rss+xml': 'https://www.sizesnap.in/feed.xml',
+    },
+  },
   other: {
     'google-adsense-account': 'ca-pub-5696239388754680',
   },

@@ -171,8 +171,9 @@ export function CyberCafePassportPhotoTool() {
   }, []);
 
   useEffect(() => {
+    const urls = urlsRef.current;
     return () => {
-      urlsRef.current.forEach((u) => {
+      urls.forEach((u) => {
         try {
           URL.revokeObjectURL(u);
         } catch {

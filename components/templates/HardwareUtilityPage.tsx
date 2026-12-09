@@ -35,6 +35,8 @@ export interface UtilitySeoConfig {
   howToSteps: Array<{ name: string; text: string }>;
   faqs: Array<{ q: string; a: string }>;
   relatedSlugs: string[];
+  applicationCategory?: string;
+  relatedHeading?: string;
 }
 
 export function buildUtilityMetadata(config: UtilitySeoConfig): Metadata {
@@ -77,7 +79,7 @@ export function HardwareUtilityPage({ config, children }: HardwareUtilityPagePro
         '@type': 'WebApplication',
         name: config.schemaName,
         url: canonicalUrl,
-        applicationCategory: 'UtilityApplication',
+        applicationCategory: config.applicationCategory || 'UtilityApplication',
         operatingSystem: 'All',
         description: config.schemaDescription,
         offers: {
@@ -217,7 +219,7 @@ export function HardwareUtilityPage({ config, children }: HardwareUtilityPagePro
             {relatedTools.length > 0 && (
               <div className="space-y-4">
                 <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider">
-                  Related Device &amp; Utility Tools
+                  {config.relatedHeading || 'Related Device & Utility Tools'}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                   {relatedTools.map((tool) => (

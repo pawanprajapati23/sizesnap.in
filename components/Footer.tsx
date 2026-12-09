@@ -61,6 +61,33 @@ const KB_TAGS = [
   { label: 'Morse Code Flash', href: '/tools/morse-code-transmitter' },
   { label: 'Online Mirror', href: '/tools/mirror-mode' },
   { label: 'Magnifying Glass', href: '/tools/magnifying-glass' },
+  { label: 'SIP & Step-Up SIP', href: '/tools/sip-calculator' },
+  { label: 'Fixed Deposit (FD)', href: '/tools/fd-calculator' },
+  { label: '15-Year PPF', href: '/tools/ppf-calculator' },
+  { label: 'Home Loan EMI', href: '/tools/home-loan-emi-calculator' },
+  { label: 'Lumpsum & CAGR', href: '/tools/lumpsum-calculator' },
+  { label: 'In-Hand Salary (2026)', href: '/tools/salary-in-hand-calculator' },
+  { label: 'GST Invoice PDF', href: '/tools/gst-invoice-generator' },
+  { label: 'HRA Rent Receipt', href: '/tools/rent-receipt-generator' },
+  { label: 'Salary Slip PDF', href: '/tools/salary-slip-generator' },
+  { label: 'Resume & Biodata PDF', href: '/tools/resume-biodata-maker' },
+  { label: 'Typing Speed Test', href: '/tools/typing-speed-test' },
+  { label: 'Exam Age Eligibility', href: '/tools/exam-age-eligibility-calculator' },
+  { label: 'Kruti Dev ↔ Unicode', href: '/tools/kruti-dev-to-unicode' },
+  { label: 'SWP Calculator', href: '/tools/swp-calculator' },
+  { label: 'RD Calculator', href: '/tools/rd-calculator' },
+  { label: 'EPF Corpus', href: '/tools/epf-calculator' },
+  { label: 'Gratuity India', href: '/tools/gratuity-calculator' },
+  { label: 'Gold + 3% GST', href: '/tools/gold-jewellery-price-calculator' },
+  { label: 'BMI Calculator', href: '/tools/bmi-calculator' },
+  { label: 'Calorie & TDEE', href: '/tools/calorie-tdee-calculator' },
+  { label: 'Buy vs Rent Home', href: '/tools/buy-vs-rent-calculator' },
+  { label: 'WhatsApp Direct Chat', href: '/tools/whatsapp-direct-chat' },
+  { label: 'Income Tax FY 26–27', href: '/tools/income-tax-calculator' },
+  { label: 'GST Calculator', href: '/tools/gst-calculator' },
+  { label: 'Car & Personal Loan EMI', href: '/tools/loan-emi-calculator' },
+  { label: 'Marriage Biodata PDF', href: '/tools/marriage-biodata-maker' },
+  { label: 'Visa Photo Maker', href: '/tools/visa-photo-maker' },
 ];
 
 export function Footer() {
@@ -139,6 +166,18 @@ export function Footer() {
               <li><Link prefetch={false} href="/tools/passport-photo-maker" className="hover:text-[#6366F1] transition-colors">Passport photo maker online</Link></li>
               <li><Link prefetch={false} href="/tools/speedometer" className="hover:text-[#6366F1] transition-colors">Live GPS Speedometer (Train/Run)</Link></li>
               <li><Link prefetch={false} href="/tools/url-shortener" className="hover:text-[#6366F1] transition-colors">Free URL Shortener + QR</Link></li>
+              <li><Link prefetch={false} href="/tools/sip-calculator" className="hover:text-[#6366F1] transition-colors">SIP &amp; Step-Up SIP Calculator</Link></li>
+              <li><Link prefetch={false} href="/tools/salary-in-hand-calculator" className="hover:text-[#6366F1] transition-colors">In-Hand Salary Calculator (FY 26–27)</Link></li>
+              <li><Link prefetch={false} href="/tools/home-loan-emi-calculator" className="hover:text-[#6366F1] transition-colors">Home Loan EMI &amp; Prepayment</Link></li>
+              <li><Link prefetch={false} href="/tools/gst-invoice-generator" className="hover:text-[#6366F1] transition-colors">Free GST Invoice PDF Maker</Link></li>
+              <li><Link prefetch={false} href="/tools/rent-receipt-generator" className="hover:text-[#6366F1] transition-colors">HRA Rent Receipt Generator</Link></li>
+              <li><Link prefetch={false} href="/tools/typing-speed-test" className="hover:text-[#6366F1] transition-colors">SSC / CPCT Typing Speed Test</Link></li>
+              <li><Link prefetch={false} href="/finance-calculators" className="hover:text-[#6366F1] transition-colors">Finance &amp; Tax Calculators Hub</Link></li>
+              <li><Link prefetch={false} href="/business-tools" className="hover:text-[#6366F1] transition-colors">Business &amp; GST PDF Tools Hub</Link></li>
+              <li><Link prefetch={false} href="/device-tools" className="hover:text-[#6366F1] transition-colors">Device &amp; Sensor Tests Hub</Link></li>
+              <li><Link prefetch={false} href="/tools/income-tax-calculator" className="hover:text-[#6366F1] transition-colors">Income Tax Calculator (FY 26–27)</Link></li>
+              <li><Link prefetch={false} href="/tools/marriage-biodata-maker" className="hover:text-[#6366F1] transition-colors">Indian Marriage Biodata PDF</Link></li>
+              <li><Link prefetch={false} href="/tools/visa-photo-maker" className="hover:text-[#6366F1] transition-colors">US / UK / Schengen Visa Photo</Link></li>
               <li><Link prefetch={false} href="/exams" className="hover:text-[#6366F1] transition-colors">Photo size for SSC &amp; UPSC</Link></li>
               <li><Link prefetch={false} href="/guides" className="hover:text-[#6366F1] transition-colors">Hindi &amp; English Exam Guides</Link></li>
               <li><Link prefetch={false} href="/blog" className="hover:text-[#6366F1] transition-colors">SizeSnap Guides &amp; Blog</Link></li>
@@ -175,6 +214,7 @@ export function Footer() {
               <Link prefetch={false} href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
               <Link prefetch={false} href="/terms" className="hover:text-white transition-colors">Terms</Link>
               <Link prefetch={false} href="/disclaimer" className="hover:text-white transition-colors">Disclaimer</Link>
+              <a href="/feed.xml" className="hover:text-white transition-colors">RSS Feed</a>
             </div>
           </div>
           <p className="text-[11px] text-gray-500 text-center sm:text-left leading-relaxed">

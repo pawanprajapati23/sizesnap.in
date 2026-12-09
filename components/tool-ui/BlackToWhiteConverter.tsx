@@ -392,6 +392,7 @@ export function BlackToWhiteConverter() {
               </div>
               <div className="flex-1 min-h-[220px] max-h-[340px] flex items-center justify-center p-3 bg-white rounded border border-gray-100 overflow-hidden">
                 {originalUrl && (
+                  /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     src={originalUrl}
                     alt="Original Upload"
@@ -423,6 +424,7 @@ export function BlackToWhiteConverter() {
                     <RefreshCw className="w-4 h-4 animate-spin text-[#414FA8]" /> Processing...
                   </div>
                 ) : resultUrl ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     src={resultUrl}
                     alt="White Converted Result"

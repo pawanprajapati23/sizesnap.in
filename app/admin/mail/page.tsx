@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useMemo, useRef } from 'react';
+import React, { useCallback, useEffect, useState, useMemo, useRef } from 'react';
 import {
   Mail,
   Send,
@@ -152,24 +152,7 @@ export default function MailPage() {
 
   const unreadCount = threads.filter((t) => !t.read).length;
 
-  const loadThreads = async (folder: Folder) => {
-    setLoadingList(true);
-    try {
-      const res = await fetch(`/api/admin/email/threads?folder=${folder}`);
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || 'Failed to load');
-      const list: ThreadSummary[] = json.threads || [];
-      setThreads(list);
-      if (list.length > 0) await loadThread(list[0]);
-      else { setSelectedThread(null); setThreadMessages([]); }
-    } catch (err: any) {
-      setAlert({ type: 'error', text: err.message || 'Error loading emails' });
-    } finally {
-      setLoadingList(false);
-    }
-  };
-
-  const loadThread = async (thread: ThreadSummary) => {
+  const loadThread = useCallback(async (thread: ThreadSummary) => {
     setSelectedThread(thread);
     setLoadingMessages(true);
     try {
@@ -190,13 +173,30 @@ export default function MailPage() {
     } finally {
       setLoadingMessages(false);
     }
-  };
+  }, []);
+
+  const loadThreads = useCallback(async (folder: Folder) => {
+    setLoadingList(true);
+    try {
+      const res = await fetch(`/api/admin/email/threads?folder=${folder}`);
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Failed to load');
+      const list: ThreadSummary[] = json.threads || [];
+      setThreads(list);
+      if (list.length > 0) await loadThread(list[0]);
+      else { setSelectedThread(null); setThreadMessages([]); }
+    } catch (err: any) {
+      setAlert({ type: 'error', text: err.message || 'Error loading emails' });
+    } finally {
+      setLoadingList(false);
+    }
+  }, [loadThread]);
 
   useEffect(() => {
     queueMicrotask(() => {
       void loadThreads(activeFolder);
     });
-  }, [activeFolder]);
+  }, [activeFolder, loadThreads]);
 
   const filteredThreads = useMemo(() => {
     if (!searchQuery.trim()) return threads;

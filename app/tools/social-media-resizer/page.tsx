@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -35,7 +36,7 @@ export default function SocialMediaResizerPage() {
               <React.Fragment key={idx}>
                 {idx > 0 && <span className="text-gray-400">/</span>}
                 {idx < breadcrumbs.length - 1 ? (
-                  <a href={crumb.url} className="hover:text-[#414FA8] transition-colors">{crumb.name}</a>
+                  <Link href={crumb.url} className="hover:text-[#414FA8] transition-colors">{crumb.name}</Link>
                 ) : (
                   <span className="text-gray-800 font-semibold">{crumb.name}</span>
                 )}

@@ -701,6 +701,7 @@ export function DocumentShadowRemoverTool() {
           {activePage && (
             <div className="bg-white p-4 rounded-[4px] border border-gray-200 shadow-xs flex flex-col items-center">
               <div className="relative max-h-[550px] w-full flex items-center justify-center bg-gray-900/5 rounded p-2 overflow-hidden border border-gray-200">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={showOriginal ? activePage.originalDataUrl : activePage.cleanedDataUrl}
                   alt={activePage.name}
@@ -727,6 +728,7 @@ export function DocumentShadowRemoverTool() {
                           : 'border-gray-200 opacity-70 hover:opacity-100'
                       }`}
                     >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={p.cleanedDataUrl} alt={p.name} className="w-full h-full object-cover" />
                       <span className="absolute bottom-0 right-0 bg-black/60 text-white text-[9px] px-1 font-bold">
                         {idx + 1}

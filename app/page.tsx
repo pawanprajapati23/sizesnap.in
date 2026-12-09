@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { Award, BookOpen, ArrowRight, FileText } from 'lucide-react';
+import { Award, BookOpen, ArrowRight, FileText, Smartphone, Landmark, Briefcase } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { HeroQuickDropzone } from '@/components/HeroQuickDropzone';
 import { ToolDirectory } from '@/components/ToolDirectory';
@@ -31,6 +31,49 @@ const FEATURED_EXAM_SLUGS = [
   'rrb-railway-photo-signature-resizer',
   'neet-jee-photo-signature-resizer',
   'pan-card-nsdl-uti-photo-signature-resizer',
+];
+
+const TRENDING_DEVICE_TOOLS = [
+  { name: 'Internet Speed & Ping Test', desc: 'Check Mbps, Ping & Jitter', href: '/tools/internet-speed-test' },
+  { name: 'UPI QR Code Generator', desc: 'Custom ₹ Amount QR Card', href: '/tools/upi-qr-generator' },
+  { name: 'Wi-Fi QR Code Generator', desc: 'Instant Scan-to-Connect', href: '/tools/wifi-qr-generator' },
+  { name: 'Speaker Water Ejector', desc: '165Hz Sound Cleaner', href: '/tools/speaker-water-ejector' },
+  { name: 'On-Screen Digital Ruler', desc: 'Calibrated cm & inch', href: '/tools/online-ruler' },
+  { name: 'QR & Barcode Scanner', desc: 'Live Camera & Image Scan', href: '/tools/qr-barcode-scanner' },
+  { name: 'Decibel (dB) Sound Meter', desc: 'Real-Time Noise Check', href: '/tools/sound-level-meter' },
+  { name: 'Screen Ring Light', desc: 'Warm/Cool Selfie Light', href: '/tools/screen-ring-light' },
+  { name: 'Refresh Rate (Hz) Test', desc: '60/120/144Hz FPS Meter', href: '/tools/refresh-rate-test' },
+  { name: 'Digital Compass & Vastu', desc: 'Live Azimuth Degrees', href: '/tools/digital-compass' },
+  { name: 'Online Mirror Mode', desc: 'HD Front Camera + Light', href: '/tools/mirror-mode' },
+  { name: 'Magnifying Glass (8x)', desc: 'Zoom + Freeze + Torch', href: '/tools/magnifying-glass' },
+];
+
+const FINANCE_AND_PDF_TOOLS = [
+  { name: 'Income Tax Calculator (FY 26–27)', desc: 'Old vs New + ₹12.75L Rule', href: '/tools/income-tax-calculator', badge: 'Tax 2026' },
+  { name: 'SIP & Step-Up SIP Calculator', desc: 'Mutual Fund Wealth Plan', href: '/tools/sip-calculator', badge: 'Finance' },
+  { name: 'CTC to In-Hand Salary (FY 26–27)', desc: 'Monthly Take-Home & PF', href: '/tools/salary-in-hand-calculator', badge: 'Salary' },
+  { name: 'Home Loan EMI & Prepayment', desc: 'Save Lakhs in Interest', href: '/tools/home-loan-emi-calculator', badge: 'Home Loan' },
+  { name: 'Car, Personal & Study Loan EMI', desc: 'Down Payment + CSV Export', href: '/tools/loan-emi-calculator', badge: 'Loan EMI' },
+  { name: 'GST Calculator India', desc: 'Add/Remove · CGST & SGST', href: '/tools/gst-calculator', badge: 'Business' },
+  { name: 'Fixed Deposit (FD) Calculator', desc: 'Quarterly + Senior +0.5%', href: '/tools/fd-calculator', badge: 'Bank FD' },
+  { name: '15-Year Tax-Free PPF Calculator', desc: 'EEE Passbook Schedule', href: '/tools/ppf-calculator', badge: 'Tax-Free' },
+  { name: 'Unlock PDF (Remove Password)', desc: 'Aadhaar & Bank PDFs', href: '/tools/unlock-pdf', badge: 'PDF Safe' },
+  { name: 'Sign PDF Online Free', desc: 'Draw or Stamp eSignature', href: '/tools/sign-pdf', badge: 'PDF Safe' },
+];
+
+const BUSINESS_EXAM_HEALTH_TOOLS = [
+  { name: 'Free GST Invoice Generator', desc: 'A4 Tax Bill PDF + UPI QR', href: '/tools/gst-invoice-generator', badge: 'Business' },
+  { name: 'Indian Marriage Biodata PDF', desc: 'Traditional Frame + Photo', href: '/tools/marriage-biodata-maker', badge: 'Biodata' },
+  { name: 'Visa & Passport Photo Maker', desc: 'US 2×2, UK, Schengen, UAE', href: '/tools/visa-photo-maker', badge: 'Visa 300DPI' },
+  { name: 'HRA Rent Receipt PDF Maker', desc: 'Monthly Tax Proof + Stamp Box', href: '/tools/rent-receipt-generator', badge: 'Tax Proof' },
+  { name: 'Monthly Salary Slip PDF', desc: 'Corporate Payslip + UAN/EPF', href: '/tools/salary-slip-generator', badge: 'Payroll' },
+  { name: 'ATS Resume & Biodata Maker', desc: 'Watermark-Free Clean A4 PDF', href: '/tools/resume-biodata-maker', badge: 'Resume' },
+  { name: 'Typing Speed Test (WPM)', desc: 'SSC CGL/CHSL & CPCT Mode', href: '/tools/typing-speed-test', badge: 'Exam Prep' },
+  { name: '2026 Exam Age Eligibility', desc: 'SSC, UPSC, Agniveer, RRB', href: '/tools/exam-age-eligibility-calculator', badge: 'Exam Prep' },
+  { name: 'Kruti Dev ↔ Mangal Unicode', desc: 'Instant 2-Way Hindi Converter', href: '/tools/kruti-dev-to-unicode', badge: 'Hindi Font' },
+  { name: 'Gold Jewellery + 3% GST Bill', desc: '22K (916) Making Charges Check', href: '/tools/gold-jewellery-price-calculator', badge: 'Gold Bill' },
+  { name: 'BMI & Daily Calorie (TDEE)', desc: 'Ideal Weight, Protein & Water', href: '/tools/bmi-calculator', badge: 'Health' },
+  { name: 'WhatsApp Direct Chat + QR', desc: 'Message Without Saving Number', href: '/tools/whatsapp-direct-chat', badge: 'Daily Use' },
 ];
 
 export default function HomePage() {
@@ -66,6 +109,141 @@ export default function HomePage() {
 
             <HeroQuickDropzone />
             <ToolDirectory hideHeroHeading />
+
+            {/* Showcase Hub 1: Trending Daily Utilities & Device Tools */}
+            <section className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
+                <div>
+                  <h2 className="text-base sm:text-lg font-bold text-[#333333] flex items-center gap-2">
+                    <Smartphone className="h-4 w-4 text-[#414FA8]" />
+                    Trending Daily Utilities &amp; Device Tools
+                  </h2>
+                  <p className="text-xs text-gray-500 mt-0.5">
+                    Zero-download browser utilities for Wi-Fi speed, UPI QR, speaker water ejection, sensors &amp; display tests.
+                  </p>
+                </div>
+                <Link
+                  href="/device-tools"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#414FA8] hover:underline"
+                >
+                  <span>All 25+ Device Tools</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {TRENDING_DEVICE_TOOLS.map((tool) => (
+                  <Link
+                    key={tool.href}
+                    href={tool.href}
+                    className="group p-3 rounded-[4px] border border-gray-200 bg-gray-50/70 hover:bg-[#EEF1FB] hover:border-[#414FA8] transition-colors flex items-center justify-between gap-2"
+                  >
+                    <div className="min-w-0">
+                      <span className="block text-xs font-bold text-gray-900 group-hover:text-[#414FA8] truncate">
+                        {tool.name}
+                      </span>
+                      <span className="block text-[11px] text-gray-500 truncate mt-0.5">
+                        {tool.desc}
+                      </span>
+                    </div>
+                    <ArrowRight className="h-3.5 w-3.5 text-gray-400 group-hover:text-[#414FA8] shrink-0" />
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            {/* Showcase Hub 2: Personal Finance Calculators & Private PDF Security */}
+            <section className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
+                <div>
+                  <h2 className="text-base sm:text-lg font-bold text-[#333333] flex items-center gap-2">
+                    <Landmark className="h-4 w-4 text-[#414FA8]" />
+                    Personal Finance Calculators &amp; Private PDF Security
+                  </h2>
+                  <p className="text-xs text-gray-500 mt-0.5">
+                    Indian SIP, FD, PPF, Home Loan EMI, FY 2026–27 Salary Tax calculators &amp; 100% private PDF password tools.
+                  </p>
+                </div>
+                <Link
+                  href="/finance-calculators"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#414FA8] hover:underline"
+                >
+                  <span>All Finance Calculators</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {FINANCE_AND_PDF_TOOLS.map((tool) => (
+                  <Link
+                    key={tool.href}
+                    href={tool.href}
+                    className="group p-3 rounded-[4px] border border-gray-200 bg-gray-50/70 hover:bg-[#EEF1FB] hover:border-[#414FA8] transition-colors flex items-center justify-between gap-2"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-xs sm:text-sm font-bold text-gray-900 group-hover:text-[#414FA8] truncate">
+                          {tool.name}
+                        </span>
+                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#EEF1FB] text-[#414FA8] shrink-0">
+                          {tool.badge}
+                        </span>
+                      </div>
+                      <span className="block text-[11px] text-gray-500 truncate mt-0.5">
+                        {tool.desc}
+                      </span>
+                    </div>
+                    <ArrowRight className="h-3.5 w-3.5 text-gray-400 group-hover:text-[#414FA8] shrink-0" />
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            {/* Showcase Hub 3: Business PDF Makers, Typing Test & Health Tools */}
+            <section className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
+                <div>
+                  <h2 className="text-base sm:text-lg font-bold text-[#333333] flex items-center gap-2">
+                    <Briefcase className="h-4 w-4 text-[#414FA8]" />
+                    Business PDF Makers, Typing Test &amp; Daily Life Tools
+                  </h2>
+                  <p className="text-xs text-gray-500 mt-0.5">
+                    GST Invoices, HRA Rent Receipts, Salary Slips, Marriage Biodata, SSC Typing Test, Kruti Dev &amp; Fitness tools.
+                  </p>
+                </div>
+                <div className="flex items-center gap-3 text-xs font-semibold">
+                  <Link href="/business-tools" className="inline-flex items-center gap-1 text-[#414FA8] hover:underline">
+                    <span>All Business Tools</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <Link href="/tools/buy-vs-rent-calculator" className="text-[#414FA8] hover:underline">
+                    Buy vs Rent →
+                  </Link>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {BUSINESS_EXAM_HEALTH_TOOLS.map((tool) => (
+                  <Link
+                    key={tool.href}
+                    href={tool.href}
+                    className="group p-3 rounded-[4px] border border-gray-200 bg-gray-50/70 hover:bg-[#EEF1FB] hover:border-[#414FA8] transition-colors flex items-center justify-between gap-2"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-xs font-bold text-gray-900 group-hover:text-[#414FA8] truncate">
+                          {tool.name}
+                        </span>
+                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#EEF1FB] text-[#414FA8] shrink-0">
+                          {tool.badge}
+                        </span>
+                      </div>
+                      <span className="block text-[11px] text-gray-500 truncate mt-0.5">
+                        {tool.desc}
+                      </span>
+                    </div>
+                    <ArrowRight className="h-3.5 w-3.5 text-gray-400 group-hover:text-[#414FA8] shrink-0" />
+                  </Link>
+                ))}
+              </div>
+            </section>
 
             {/* High-Authority Internal Link Hub: 2026 Indian Exam & Portal Presets */}
             <section className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">

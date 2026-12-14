@@ -47,6 +47,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/tools/signature-10kb-20kb-photo-signature-resizer',
+        destination: '/tools/signature-resizer-10kb-to-20kb',
+        permanent: true,
+      },
+      {
         source: '/privacy',
         destination: '/privacy-policy',
         permanent: true,

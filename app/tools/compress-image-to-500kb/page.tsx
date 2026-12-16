@@ -3,6 +3,10 @@ import type { Metadata } from 'next';
 import { ExactKbPage } from '@/components/templates/ExactKbPage';
 
 export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: true,
+  },
   title: 'Compress Image to 500KB Online Free (Under 500 KB JPG) | SizeSnap',
   description:
     'Compress image to exact 500KB or under 500 KB online for free. Ideal for job application portals, university uploads, and email attachments without losing quality.',

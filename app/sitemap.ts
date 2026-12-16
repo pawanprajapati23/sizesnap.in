@@ -41,6 +41,32 @@ const REDIRECTED_TOOL_SLUGS = new Set<string>([
   'study-hours-calculator',
 ]);
 
+// Micro-increment KB clone pages kept live for users (noindex, follow) but excluded from sitemap.xml
+// to prevent programmatic doorway / Low Value Content penalties
+const MICRO_KB_NOINDEX_SLUGS = new Set<string>([
+  'compress-image-to-5kb',
+  'compress-image-to-11kb',
+  'compress-image-to-12kb',
+  'compress-image-to-13kb',
+  '14kb-photo-size',
+  'compress-image-to-15kb',
+  'compress-image-to-28kb',
+  'compress-image-to-30kb',
+  'compress-image-to-40kb',
+  '60kb-photo-size',
+  '110kb-photo-size',
+  'compress-image-to-150kb',
+  'compress-image-to-300kb',
+  'compress-image-to-500kb',
+  'compress-image-between-30kb-to-70kb',
+  'compress-pdf-12kb',
+  'compress-pdf-50kb',
+  'compress-pdf-300kb',
+  'compress-pdf-500kb',
+  'jpg-to-pdf-under-100kb',
+  'jpg-to-pdf-under-500kb',
+]);
+
 // Core high-authority SizeSnap clusters for focused crawl budget & Google topical authority
 const CORE_SITEMAP_CATEGORIES = new Set([
   'image',
@@ -77,7 +103,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/exam-tools',
     '/student-tools',
     '/ecommerce-tools',
-    '/calculator-tools',
     '/finance-calculators',
     '/device-tools',
     '/business-tools',
@@ -116,10 +141,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     pushEntry(`${baseUrl}${route}`, priority, BUILD_LASTMOD, route === '' || route === '/blog' || route === '/exams' ? 'daily' : 'weekly');
   });
 
-  // Tools routes (dynamic & static tools) - ONLY canonical 200 OK core cluster tools, NO redirects or thin off-niche clones
+  // Tools routes (dynamic & static tools) - ONLY canonical 200 OK core cluster tools, NO redirects or thin clones
   ALL_TOOLS.forEach((tool) => {
     if (tool.status !== 'production') return;
-    if (TOOL_REDIRECT_MAP[tool.slug] || REDIRECTED_TOOL_SLUGS.has(tool.slug)) return;
+    if (TOOL_REDIRECT_MAP[tool.slug] || REDIRECTED_TOOL_SLUGS.has(tool.slug) || MICRO_KB_NOINDEX_SLUGS.has(tool.slug)) return;
     if (!CORE_SITEMAP_CATEGORIES.has(tool.categoryId) && tool.seoPriority !== 'High') return;
 
     const path = tool.route || `/tools/${tool.slug}`;

@@ -5,6 +5,10 @@ import { ExactKbPage } from '@/components/templates/ExactKbPage';
 import { ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: true,
+  },
   title: 'Compress Image Between 30KB to 70KB Online Free - Railway RRB Photo Resizer | SizeSnap',
   description:
     'Compress photo and signature between 30KB to 70KB online for free without blur. Golden 50KB midpoint target for Railway RRB NTPC, ALP, Technician & Group D.',

@@ -5,6 +5,10 @@ import { ExactKbPage } from '@/components/templates/ExactKbPage';
 import { ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: true,
+  },
   title: 'Resize Image to 15KB Online Free - 15KB Photo & Signature Maker | SizeSnap',
   description:
     'Compress photo and signature to exact 15KB online for free without blur. Ideal 15KB JPG resizer for SSC, UPSC, State PSC, Police & exam portals. 100% private.',

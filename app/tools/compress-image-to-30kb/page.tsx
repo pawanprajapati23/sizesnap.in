@@ -3,6 +3,10 @@ import type { Metadata } from 'next';
 import { ExactKbPage } from '@/components/templates/ExactKbPage';
 
 export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: true,
+  },
   title: 'Compress Image to 30KB Online Free (30KB Photo Size) | SizeSnap',
   description:
     'Compress photo or signature to exact 30KB online free. Perfect 30KB JPG resizer (jpg30kb) for PAN Card (NSDL/UTIITSL), CUET, SSC & IBPS applications.',

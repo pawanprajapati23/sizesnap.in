@@ -19,6 +19,10 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: true,
+  },
   title: 'Compress PDF to 50KB Online Free - 50 KB PDF Converter & Resizer | SizeSnap',
   description:
     'Compress PDF to exact 50KB or under 50KB online for free without losing text clarity. Ideal for strict state police, municipal, and government recruitment portal uploads. 100% client-side private.',

@@ -20,6 +20,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: exam.metaTitle,
     description: exam.metaDescription,
+    robots: {
+      index: false,
+      follow: true,
+    },
     alternates: {
       canonical: `https://www.sizesnap.in/exams/${exam.slug}`,
     },

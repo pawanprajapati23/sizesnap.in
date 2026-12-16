@@ -35,13 +35,10 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
   { id: 'image', title: 'Image Tools', description: 'Compress, resize, passport photo, and convert images cleanly' },
   { id: 'pdf', title: 'PDF Tools', description: 'Essential PDF manipulation, exact-KB compression, and conversion tools' },
   { id: 'exam-tools', title: 'Exam Tools', description: 'Standard dimensions and utilities for government examinations and documents' },
-  { id: 'student-tools', title: 'Student Tools', description: 'Academic calculators, CGPA, attendance, and study timers' },
+  { id: 'student-tools', title: 'Student Tools', description: 'Academic calculators, CGPA, attendance, and study tools' },
   { id: 'ecommerce', title: 'E-commerce Tools', description: 'Shipping label print formatters and product image tools for sellers' },
-  { id: 'calculator', title: 'Calculator Tools', description: 'Percentage, GST, EMI, age, and general calculator tools' },
-  { id: 'developer', title: 'Developer Tools', description: 'Deterministic and secure utilities for programming and coding tasks' },
-  { id: 'seo', title: 'SEO Tools', description: 'Meta tags, schemas, and on-page optimization utilities' },
-  { id: 'writing', title: 'Writing Tools', description: 'Tools to prepare, structure, format, and check written content' },
-  { id: 'text', title: 'Text Tools', description: 'Essential formatting, counting, and string manipulation utilities' },
+  { id: 'calculator', title: 'Finance & Calculators', description: 'Income Tax, SIP, EMI, GST, FD, PPF, and age calculators' },
+  { id: 'developer', title: 'Device & Hardware Tools', description: 'Speed test, UPI QR, speaker cleaner, sensor tests, and browser utilities' },
 ];
 
 const RAW_ALL_TOOLS: ToolItem[] = [
@@ -58,7 +55,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['meta-description-generator', 'open-graph-generator', 'serp-snippet-preview'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'meta-tag-generator'
   },
@@ -74,7 +71,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['meta-tag-generator', 'serp-snippet-preview'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'meta-description-generator'
   },
@@ -90,7 +87,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['twitter-card-generator', 'meta-tag-generator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'open-graph-generator'
   },
@@ -106,7 +103,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['open-graph-generator', 'meta-tag-generator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'twitter-card-generator'
   },
@@ -122,7 +119,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['sitemap-generator', 'htaccess-redirect-generator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'robots-txt-generator'
   },
@@ -138,7 +135,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['sitemap-validator', 'robots-txt-generator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'sitemap-generator'
   },
@@ -154,7 +151,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['sitemap-generator', 'canonical-url-generator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'sitemap-validator'
   },
@@ -170,7 +167,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['slug-generator', 'hreflang-generator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'canonical-url-generator'
   },
@@ -186,7 +183,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['canonical-url-generator', 'serp-snippet-preview'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'slug-generator'
   },
@@ -202,7 +199,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['meta-tag-generator', 'meta-description-generator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'serp-snippet-preview'
   },
@@ -218,7 +215,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['faq-schema-generator', 'breadcrumb-schema-generator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'schema-markup-generator'
   },
@@ -234,7 +231,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['schema-markup-generator', 'breadcrumb-schema-generator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'faq-schema-generator'
   },
@@ -250,7 +247,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['schema-markup-generator', 'faq-schema-generator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'breadcrumb-schema-generator'
   },
@@ -266,7 +263,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['seo-content-analyzer', 'word-counter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'keyword-density-checker'
   },
@@ -282,7 +279,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['seo-content-analyzer', 'text-cleaner'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'heading-checker'
   },
@@ -298,7 +295,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['keyword-density-checker', 'heading-checker'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'seo-content-analyzer'
   },
@@ -314,7 +311,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['canonical-url-generator', 'meta-tag-generator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'hreflang-generator'
   },
@@ -330,7 +327,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['robots-txt-generator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'htaccess-redirect-generator'
   },
@@ -365,7 +362,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['percentage-calculator', 'percentage-difference-calculator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'percentage-increase-calculator'
   },
@@ -381,7 +378,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['percentage-calculator', 'percentage-increase-calculator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'percentage-difference-calculator'
   },
@@ -414,7 +411,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['age-calculator', 'time-duration-calculator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'date-difference-calculator'
   },
@@ -430,7 +427,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['date-difference-calculator', 'time-zone-converter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'time-duration-calculator'
   },
@@ -446,7 +443,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['time-duration-calculator', 'time-zone-converter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'unit-converter'
   },
@@ -462,7 +459,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['percentage-calculator', 'profit-margin-calculator', 'markup-calculator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'discount-calculator'
   },
@@ -478,7 +475,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['markup-calculator', 'discount-calculator', 'gst-calculator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'profit-margin-calculator'
   },
@@ -494,7 +491,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['profit-margin-calculator', 'discount-calculator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'markup-calculator'
   },
@@ -526,7 +523,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['simple-interest-calculator', 'compound-interest-calculator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'emi-calculator'
   },
@@ -542,7 +539,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['compound-interest-calculator', 'emi-calculator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'simple-interest-calculator'
   },
@@ -558,7 +555,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['simple-interest-calculator', 'emi-calculator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'compound-interest-calculator'
   },
@@ -574,7 +571,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['percentage-calculator', 'random-number-generator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'average-calculator'
   },
@@ -590,7 +587,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['percentage-calculator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'ratio-calculator'
   },
@@ -606,7 +603,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['random-number-generator', 'unit-converter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'number-to-words'
   },
@@ -622,7 +619,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['number-to-words', 'average-calculator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'random-number-generator'
   },
@@ -638,7 +635,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['time-duration-calculator', 'date-difference-calculator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'time-zone-converter'
   },
@@ -656,7 +653,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['json-validator', 'json-minifier', 'json-viewer'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'json-formatter'
   },
@@ -672,7 +669,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['json-formatter', 'json-viewer'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'json-validator'
   },
@@ -688,7 +685,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['json-formatter', 'json-validator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'json-minifier'
   },
@@ -704,7 +701,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['json-formatter', 'json-validator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'json-viewer'
   },
@@ -720,7 +717,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['csv-to-json', 'json-formatter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'json-to-csv'
   },
@@ -736,7 +733,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['json-to-csv', 'json-formatter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'csv-to-json'
   },
@@ -752,7 +749,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['base64-decoder', 'hash-generator', 'url-encoder'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'base64-encoder'
   },
@@ -768,7 +765,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['base64-encoder', 'url-decoder', 'jwt-decoder'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'base64-decoder'
   },
@@ -784,7 +781,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['url-decoder', 'base64-encoder'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'url-encoder'
   },
@@ -800,7 +797,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['url-encoder', 'base64-decoder'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'url-decoder'
   },
@@ -816,7 +813,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['hash-generator', 'unix-timestamp-converter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'uuid-generator'
   },
@@ -832,7 +829,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['uuid-generator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'unix-timestamp-converter'
   },
@@ -848,7 +845,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['base64-decoder', 'json-formatter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'jwt-decoder'
   },
@@ -864,7 +861,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: [],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'regex-tester'
   },
@@ -880,7 +877,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['uuid-generator', 'base64-encoder'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'hash-generator'
   },
@@ -896,7 +893,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['css-formatter', 'javascript-formatter', 'xml-formatter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'html-formatter'
   },
@@ -912,7 +909,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['html-formatter', 'javascript-formatter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'css-formatter'
   },
@@ -928,7 +925,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['html-formatter', 'css-formatter', 'json-formatter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'javascript-formatter'
   },
@@ -944,7 +941,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['json-formatter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'sql-formatter'
   },
@@ -960,7 +957,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['json-formatter', 'html-formatter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'xml-formatter'
   },
@@ -977,7 +974,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['text-cleaner', 'paragraph-formatter', 'remove-extra-spaces'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'text-formatter'
   },
@@ -993,7 +990,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['remove-line-breaks', 'word-counter', 'text-formatter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'paragraph-formatter'
   },
@@ -1009,7 +1006,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['paragraph-formatter', 'remove-empty-lines', 'text-cleaner'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'remove-line-breaks'
   },
@@ -1025,7 +1022,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['text-cleaner', 'text-formatter', 'remove-empty-lines'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'remove-extra-spaces'
   },
@@ -1041,7 +1038,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['sort-lines', 'remove-duplicate-lines', 'bullet-point-generator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'list-formatter'
   },
@@ -1057,7 +1054,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['list-formatter', 'numbered-list-generator', 'sort-lines'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'bullet-point-generator'
   },
@@ -1073,7 +1070,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['bullet-point-generator', 'list-formatter', 'sort-lines'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'numbered-list-generator'
   },
@@ -1089,7 +1086,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['random-paragraph-generator', 'word-counter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'lorem-ipsum-generator'
   },
@@ -1105,7 +1102,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['lorem-ipsum-generator', 'word-counter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'random-paragraph-generator'
   },
@@ -1121,7 +1118,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['text-cleaner', 'remove-extra-spaces', 'word-counter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'email-text-formatter'
   },
@@ -1138,7 +1135,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['character-counter', 'word-counter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'character-frequency-counter'
   },
@@ -1154,7 +1151,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['remove-empty-lines', 'word-counter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'line-counter'
   },
@@ -1171,7 +1168,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['character-counter', 'sentence-counter', 'reading-time-calculator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'word-counter',
     popular: true
@@ -1188,7 +1185,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['word-counter', 'sentence-counter', 'reading-time-calculator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'character-counter'
   },
@@ -1204,7 +1201,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['word-counter', 'character-counter', 'reading-time-calculator'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'sentence-counter'
   },
@@ -1220,7 +1217,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['word-counter', 'character-counter', 'sentence-counter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'reading-time-calculator'
   },
@@ -1236,7 +1233,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['text-cleaner', 'text-reverse', 'text-repeater'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'case-converter'
   },
@@ -1252,7 +1249,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['case-converter', 'text-reverse', 'text-cleaner'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'text-repeater'
   },
@@ -1268,7 +1265,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['sort-lines', 'remove-empty-lines', 'text-cleaner'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'remove-duplicate-lines'
   },
@@ -1284,7 +1281,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['remove-duplicate-lines', 'remove-empty-lines', 'text-cleaner'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'sort-lines'
   },
@@ -1300,7 +1297,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['text-cleaner', 'remove-duplicate-lines', 'sort-lines'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'remove-empty-lines'
   },
@@ -1316,7 +1313,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['remove-empty-lines', 'remove-duplicate-lines', 'find-and-replace'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'text-cleaner'
   },
@@ -1332,7 +1329,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['text-cleaner', 'remove-duplicate-lines', 'case-converter'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'find-and-replace'
   },
@@ -1348,7 +1345,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     searchIntent: 'Utility',
     relatedTools: ['case-converter', 'text-repeater', 'sort-lines'],
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'text-reverse'
   },
@@ -4011,7 +4008,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     keywords: ['gpa calculator', 'college gpa calculator', 'semester gpa'],
     searchIntent: 'Calculate semester GPA based on subject grades',
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'gpa_calc'
   },
@@ -4027,7 +4024,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     keywords: ['sgpa calculator', 'sgpa to percentage', 'semester gpa'],
     searchIntent: 'Calculate SGPA based on subject credits and grades',
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'sgpa_calc'
   },
@@ -4075,7 +4072,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     keywords: ['required attendance', 'how many classes can I skip', 'bunk calculator'],
     searchIntent: 'Calculate classes needed to reach a target attendance percentage',
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'req_attendance_calc'
   },
@@ -4107,7 +4104,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     keywords: ['pomodoro timer', 'study timer', 'focus timer', 'tomato timer'],
     searchIntent: 'Use a simple online timer for the Pomodoro technique',
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'pomodoro_timer'
   },
@@ -4123,7 +4120,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     keywords: ['exam countdown', 'test countdown', 'days until exam'],
     searchIntent: 'Track time remaining until a specific exam date',
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'exam_countdown'
   },
@@ -4139,7 +4136,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     keywords: ['study stopwatch', 'time tracker', 'study session timer'],
     searchIntent: 'Stopwatch to track total continuous study time',
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'study_stopwatch'
   },
@@ -4155,7 +4152,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     keywords: ['grade calculator', 'class grade calculator', 'overall grade'],
     searchIntent: 'Calculate current class grade from weighted assignments',
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'grade_calc'
   },
@@ -4171,7 +4168,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     keywords: ['final grade calculator', 'what do I need on my final', 'target grade'],
     searchIntent: 'Calculate the exam score needed to achieve a specific overall class grade',
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'High',
     analyticsIdentifier: 'marks_req_calc'
   },
@@ -4187,7 +4184,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     keywords: ['weighted grade calculator', 'weighted average calculator', 'calculate weighted grade'],
     searchIntent: 'Calculate a weighted average for grades or scores',
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'weighted_grade_calc'
   },
@@ -4203,7 +4200,7 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     keywords: ['pdf page counter', 'count pages in pdf', 'how many pages in pdf'],
     searchIntent: 'Count the total number of pages in a PDF document',
     processingType: 'client',
-    status: 'production',
+    status: 'draft',
     seoPriority: 'Medium',
     analyticsIdentifier: 'pdf_page_counter'
   },
@@ -4860,8 +4857,8 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     id: 'url-shortener',
     name: 'URL Shortener Free',
     slug: 'url-shortener',
-    categoryId: 'seo',
-    categoryTitle: 'SEO Tools',
+    categoryId: 'developer',
+    categoryTitle: 'Device & Hardware Tools',
     shortDescription: 'Shorten long URLs into clean short links with custom aliases, real-time click analytics & downloadable PNG QR codes.',
     route: '/tools/url-shortener',
     keywords: [
@@ -6705,8 +6702,8 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     id: 'text-to-handwriting',
     name: 'Text to Handwriting Converter',
     slug: 'text-to-handwriting',
-    categoryId: 'writing',
-    categoryTitle: 'Writing Tools',
+    categoryId: 'student-tools',
+    categoryTitle: 'Student Tools',
     shortDescription: 'Convert typed text into realistic handwritten pages with pen color and paper margin controls.',
     route: '/tools/text-to-handwriting',
     keywords: ['text to handwriting', 'handwriting converter online', 'assignment maker'],
@@ -7030,8 +7027,8 @@ const RAW_ALL_TOOLS: ToolItem[] = [
     id: 'kruti-dev-to-unicode',
     name: 'Kruti Dev 010 ↔ Mangal Unicode Converter',
     slug: 'kruti-dev-to-unicode',
-    categoryId: 'text',
-    categoryTitle: 'Text Tools',
+    categoryId: 'exam-tools',
+    categoryTitle: 'Exam Tools',
     shortDescription: 'Two-way online Hindi font converter between legacy Kruti Dev 010 and modern Mangal Unicode Devanagari.',
     route: '/tools/kruti-dev-to-unicode',
     keywords: ['kruti dev to unicode', 'unicode to kruti dev 010', 'mangal to kruti dev converter'],
@@ -7339,16 +7336,14 @@ export const SIDEBAR_QUICK_LINKS: SidebarLink[] = [
   { title: 'Compress PDF to 140KB', slug: 'compress-pdf-140kb' },
   { title: 'Signature Resizer (10-20KB)', slug: 'signature-resizer-10kb-to-20kb' },
   { title: 'Aadhaar Front & Back Merger', slug: 'id-card-front-back-merger' },
-  { title: '14KB Photo & Signature', slug: '14kb-photo-size' },
+  { title: 'Compress Image to 20KB', slug: 'compress-image-to-20kb' },
   { title: 'JPG to PDF Under 150 KB', slug: 'jpg-to-pdf-under-150kb' },
   { title: 'Passport Photo Maker', slug: 'passport-photo-maker' },
   { title: '4x6 Postcard Photo (NEET)', slug: 'postcard-size-photo-maker' },
   { title: 'PAN Card Photo Resizer', slug: 'pan-card-photo-resizer' },
-  { title: '20KB Photo Size', slug: '20kb-photo-size' },
-  { title: '50KB Photo Size', slug: '50kb-photo-size' },
-  { title: '12KB Photo Size', slug: 'compress-image-to-12kb' },
-  { title: '13KB Photo Size', slug: 'compress-image-to-13kb' },
-  { title: '100KB Photo Size', slug: '100kb-photo-size' },
+  { title: 'Compress Image to 50KB', slug: 'compress-image-to-50kb' },
+  { title: 'Compress Image to 100KB', slug: 'compress-image-to-100kb' },
+  { title: 'Compress PDF to 100KB', slug: 'compress-pdf-100kb' },
   { title: 'Compress PDF to 200KB', slug: 'compress-pdf-200kb' },
   { title: 'SSC Photo & Signature', slug: 'ssc-photo-signature-resizer', href: '/exams/ssc-photo-signature-resizer' },
   { title: '200 DPI Converter', slug: '200-dpi-converter' },
@@ -7356,6 +7351,7 @@ export const SIDEBAR_QUICK_LINKS: SidebarLink[] = [
   { title: 'Remove Background', slug: 'remove-background' },
   { title: 'Live GPS Speedometer', slug: 'speedometer' },
   { title: 'URL Shortener + QR', slug: 'url-shortener' },
+  { title: 'Income Tax Calculator', slug: 'income-tax-calculator' },
   { title: 'Compress PDF (All Sizes)', slug: 'compress-pdf' },
 ];
 
@@ -7384,9 +7380,10 @@ export const NAV_MENUS: NavMenu[] = [
       { name: 'Merge PDF Online', slug: 'merge-pdf' },
       { name: 'Image to PDF', slug: 'image-to-pdf' },
       { name: 'Compress PDF to 200KB', slug: 'compress-pdf-200kb' },
-      { name: 'Compress PDF to 300KB', slug: 'compress-pdf-300kb' },
       { name: 'Compress PDF to 100KB', slug: 'compress-pdf-100kb' },
-      { name: 'Compress PDF to 50KB', slug: 'compress-pdf-50kb' },
+      { name: 'Unlock PDF (Remove Password)', slug: 'unlock-pdf' },
+      { name: 'Protect PDF with Password', slug: 'protect-pdf' },
+      { name: 'Sign PDF Online Free', slug: 'sign-pdf' },
       { name: 'PDF to Images', slug: 'pdf-to-images' },
       { name: 'Split PDF', slug: 'split-pdf' },
       { name: 'Free GST Invoice PDF', slug: 'gst-invoice-generator' },
@@ -7404,13 +7401,11 @@ export const NAV_MENUS: NavMenu[] = [
       { name: 'Signature Resizer (10-20KB)', slug: 'signature-resizer-10kb-to-20kb' },
       { name: 'Between 10KB to 20KB', slug: 'compress-image-between-10kb-to-20kb' },
       { name: 'Between 20KB to 50KB', slug: 'compress-image-between-20kb-to-50kb' },
+      { name: 'Compress to 10KB', slug: 'compress-image-to-10kb' },
       { name: 'Compress to 20KB', slug: 'compress-image-to-20kb' },
-      { name: '20KB Photo Size', slug: '20kb-photo-size' },
-      { name: '30KB Photo Size', slug: '30kb-photo-size' },
       { name: 'Compress to 50KB', slug: 'compress-image-to-50kb' },
-      { name: '50KB Photo Size', slug: '50kb-photo-size' },
       { name: 'Compress to 100KB', slug: 'compress-image-to-100kb' },
-      { name: '100KB Photo Size', slug: '100kb-photo-size' },
+      { name: 'Compress to 200KB', slug: 'compress-image-to-200kb' },
       { name: 'Increase Image Size in KB', slug: 'increase-image-size-in-kb' },
     ],
   },

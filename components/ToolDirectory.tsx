@@ -107,9 +107,6 @@ export function ToolDirectory({
       'ecommerce',
       'calculator',
       'developer',
-      'seo',
-      'writing',
-      'text',
     ];
     return TOOL_CATEGORIES.filter((c) => curatedCategoryIds.includes(c.id))
       .map((category) => {
@@ -467,7 +464,14 @@ export function ToolDirectory({
           </section>
 
           {categorizedTools.map(({ category, tools }) => {
-            const categoryHref = category.id.endsWith('-tools') ? `/${category.id}` : `/${category.id}-tools`;
+            const categoryHref =
+              category.id === 'developer'
+                ? '/device-tools'
+                : category.id === 'calculator'
+                ? '/finance-calculators'
+                : category.id.endsWith('-tools')
+                ? `/${category.id}`
+                : `/${category.id}-tools`;
             return (
               <section
                 key={category.id}

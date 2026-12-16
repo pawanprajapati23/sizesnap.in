@@ -5,6 +5,10 @@ import { ExactKbPage } from '@/components/templates/ExactKbPage';
 import { ArrowRight, CheckCircle2, ShieldCheck, FileText } from 'lucide-react';
 
 export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: true,
+  },
   title: '40KB Photo Size - Resize Image to 40KB Online Free | SizeSnap',
   description:
     'Compress and resize photo, signature, or document to exact 40KB online for free. Ideal for UPSSSC, Railway RRB, and exam forms without blur. 100% private.',

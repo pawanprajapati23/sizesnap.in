@@ -5,6 +5,10 @@ import { JpgToPdfUnderKbPage } from '@/components/templates/JpgToPdfUnderKbPage'
 import { ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: true,
+  },
   title: 'JPG to PDF Under 500 KB - Convert Image to PDF Below 500KB Free | SizeSnap',
   description:
     'Convert JPG, JPEG & PNG photos or multi-page documents to PDF under 500 KB online for free. Ideal for Passport Seva, EPFO PF claim, IT returns & court e-filing.',

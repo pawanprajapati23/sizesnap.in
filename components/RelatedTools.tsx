@@ -30,6 +30,7 @@ export function RelatedTools({ category, currentSlug }: RelatedToolsProps) {
   // Find up to 4 canonical popular tools in the same category
   const relatedTools = ALL_TOOLS.filter((t) => {
     if (TOOL_REDIRECT_MAP[t.slug]) return false;
+    if (t.status === 'draft' || t.status === 'deprecated') return false;
     if (currentSlug && t.slug === currentSlug) return false;
 
     if (category === 'Image') return t.categoryId === 'image';

@@ -6,88 +6,18 @@ import Image from 'next/image';
 import { ShieldCheck, Zap, Lock } from 'lucide-react';
 
 const KB_TAGS = [
-  { label: '10 KB', href: '/tools/compress-image-to-10kb' },
-  { label: '11 KB Photo', href: '/tools/compress-image-to-11kb' },
-  { label: '12 KB Photo', href: '/tools/compress-image-to-12kb' },
-  { label: '13 KB Photo', href: '/tools/compress-image-to-13kb' },
-  { label: '14 KB Size', href: '/tools/14kb-photo-size' },
-  { label: '15 KB Photo', href: '/tools/compress-image-to-15kb' },
-  { label: '20 KB (Govt)', href: '/tools/compress-image-to-20kb' },
-  { label: '28 KB', href: '/tools/compress-image-to-28kb' },
-  { label: '30 KB (Sign)', href: '/tools/compress-image-to-30kb' },
-  { label: '40 KB', href: '/tools/compress-image-to-40kb' },
-  { label: '50 KB', href: '/tools/compress-image-to-50kb' },
-  { label: '100 KB', href: '/tools/compress-image-to-100kb' },
-  { label: '110 KB Photo', href: '/tools/110kb-photo-size' },
-  { label: '150 KB', href: '/tools/compress-image-to-150kb' },
+  { label: '10 KB Photo', href: '/tools/compress-image-to-10kb' },
+  { label: '20 KB Photo', href: '/tools/compress-image-to-20kb' },
+  { label: '50 KB Photo', href: '/tools/compress-image-to-50kb' },
+  { label: '100 KB Photo', href: '/tools/compress-image-to-100kb' },
+  { label: '20–50 KB Range', href: '/tools/compress-image-between-20kb-to-50kb' },
+  { label: '10–20 KB Sign', href: '/tools/signature-resizer-10kb-to-20kb' },
+  { label: '140 KB PDF', href: '/tools/compress-pdf-140kb' },
   { label: 'PDF Under 150 KB', href: '/tools/jpg-to-pdf-under-150kb' },
-  { label: 'PDF Under 200 KB', href: '/tools/jpg-to-pdf-under-200kb' },
-  { label: 'PDF Under 100 KB', href: '/tools/jpg-to-pdf-under-100kb' },
-  { label: 'PDF Under 500 KB', href: '/tools/jpg-to-pdf-under-500kb' },
-  { label: 'PDF 12 KB', href: '/tools/compress-pdf-12kb' },
-  { label: 'PDF 100 KB', href: '/tools/compress-pdf-100kb' },
-  { label: 'PDF 140 KB', href: '/tools/compress-pdf-140kb' },
-  { label: 'Shadow Remover', href: '/tools/remove-shadow-from-document' },
-  { label: '20-50 KB', href: '/tools/compress-image-between-20kb-to-50kb' },
-  { label: '10-20 KB', href: '/tools/compress-image-between-10kb-to-20kb' },
-  { label: '30-70 KB', href: '/tools/compress-image-between-30kb-to-70kb' },
-  { label: '5 KB Sign', href: '/tools/compress-image-to-5kb' },
-  { label: '3.5x4.5 cm', href: '/tools/resize-image-3-5cm-4-5cm' },
+  { label: '3.5×4.5 cm Photo', href: '/tools/resize-image-3-5cm-4-5cm' },
   { label: 'Name & Date Photo', href: '/tools/add-name-and-date-on-photo' },
-  { label: 'White BG Photo', href: '/tools/white-background-passport-photo' },
-  { label: 'Doc Scanner', href: '/tools/document-scanner' },
-  { label: 'Unlock PDF', href: '/tools/unlock-pdf' },
-  { label: 'Protect PDF', href: '/tools/protect-pdf' },
-  { label: 'Sign PDF', href: '/tools/sign-pdf' },
-  { label: 'GPS Speedometer', href: '/tools/speedometer' },
-  { label: 'URL Shortener', href: '/tools/url-shortener' },
-  { label: 'Speaker Water Ejector', href: '/tools/speaker-water-ejector' },
-  { label: 'Online Ruler (cm/in)', href: '/tools/online-ruler' },
-  { label: 'QR & Barcode Scanner', href: '/tools/qr-barcode-scanner' },
-  { label: 'Decibel (dB) Meter', href: '/tools/sound-level-meter' },
-  { label: 'Screen Ring Light', href: '/tools/screen-ring-light' },
-  { label: 'Bubble Level', href: '/tools/bubble-level' },
-  { label: 'Digital Compass', href: '/tools/digital-compass' },
-  { label: 'Refresh Rate (Hz)', href: '/tools/refresh-rate-test' },
-  { label: 'Multi-Touch Test', href: '/tools/multi-touch-test' },
-  { label: 'Internet Speed Test', href: '/tools/internet-speed-test' },
-  { label: 'Battery Estimator', href: '/tools/battery-health-estimator' },
-  { label: 'GPS Altitude Meter', href: '/tools/altitude-meter' },
-  { label: 'Step Counter', href: '/tools/pedometer-step-counter' },
-  { label: 'UPI QR Generator', href: '/tools/upi-qr-generator' },
-  { label: 'Wi-Fi QR Generator', href: '/tools/wifi-qr-generator' },
-  { label: 'Metronome & BPM', href: '/tools/metronome' },
-  { label: 'Guitar Tuner', href: '/tools/instrument-tuner' },
-  { label: 'Morse Code Flash', href: '/tools/morse-code-transmitter' },
-  { label: 'Online Mirror', href: '/tools/mirror-mode' },
-  { label: 'Magnifying Glass', href: '/tools/magnifying-glass' },
-  { label: 'SIP & Step-Up SIP', href: '/tools/sip-calculator' },
-  { label: 'Fixed Deposit (FD)', href: '/tools/fd-calculator' },
-  { label: '15-Year PPF', href: '/tools/ppf-calculator' },
-  { label: 'Home Loan EMI', href: '/tools/home-loan-emi-calculator' },
-  { label: 'Lumpsum & CAGR', href: '/tools/lumpsum-calculator' },
-  { label: 'In-Hand Salary (2026)', href: '/tools/salary-in-hand-calculator' },
-  { label: 'GST Invoice PDF', href: '/tools/gst-invoice-generator' },
-  { label: 'HRA Rent Receipt', href: '/tools/rent-receipt-generator' },
-  { label: 'Salary Slip PDF', href: '/tools/salary-slip-generator' },
-  { label: 'Resume & Biodata PDF', href: '/tools/resume-biodata-maker' },
-  { label: 'Typing Speed Test', href: '/tools/typing-speed-test' },
-  { label: 'Exam Age Eligibility', href: '/tools/exam-age-eligibility-calculator' },
-  { label: 'Kruti Dev ↔ Unicode', href: '/tools/kruti-dev-to-unicode' },
-  { label: 'SWP Calculator', href: '/tools/swp-calculator' },
-  { label: 'RD Calculator', href: '/tools/rd-calculator' },
-  { label: 'EPF Corpus', href: '/tools/epf-calculator' },
-  { label: 'Gratuity India', href: '/tools/gratuity-calculator' },
-  { label: 'Gold + 3% GST', href: '/tools/gold-jewellery-price-calculator' },
-  { label: 'BMI Calculator', href: '/tools/bmi-calculator' },
-  { label: 'Calorie & TDEE', href: '/tools/calorie-tdee-calculator' },
-  { label: 'Buy vs Rent Home', href: '/tools/buy-vs-rent-calculator' },
-  { label: 'WhatsApp Direct Chat', href: '/tools/whatsapp-direct-chat' },
-  { label: 'Income Tax FY 26–27', href: '/tools/income-tax-calculator' },
-  { label: 'GST Calculator', href: '/tools/gst-calculator' },
-  { label: 'Car & Personal Loan EMI', href: '/tools/loan-emi-calculator' },
-  { label: 'Marriage Biodata PDF', href: '/tools/marriage-biodata-maker' },
-  { label: 'Visa Photo Maker', href: '/tools/visa-photo-maker' },
+  { label: 'Passport Photo Maker', href: '/tools/passport-photo-maker' },
+  { label: 'Document Scanner', href: '/tools/document-scanner' },
 ];
 
 export function Footer() {
@@ -140,48 +70,32 @@ export function Footer() {
 
           {/* Compress Links */}
           <div className="space-y-4">
-            <h4 className="text-sm font-bold text-gray-100 tracking-wide">Image Resizer</h4>
+            <h4 className="text-sm font-bold text-gray-100 tracking-wide">Core Resizers</h4>
             <ul className="space-y-2.5 text-sm text-gray-400">
-              <li><Link prefetch={false} href="/tools/compress-image-between-20kb-to-50kb" className="hover:text-[#6366F1] transition-colors">Between 20KB to 50KB</Link></li>
-              <li><Link prefetch={false} href="/tools/compress-image-to-12kb" className="hover:text-[#6366F1] transition-colors">Compress image to 12kb</Link></li>
-              <li><Link prefetch={false} href="/tools/14kb-photo-size" className="hover:text-[#6366F1] transition-colors">14kb photo size resizer</Link></li>
-              <li><Link prefetch={false} href="/tools/compress-image-to-20kb" className="hover:text-[#6366F1] transition-colors">Compress image to 20kb</Link></li>
-              <li><Link prefetch={false} href="/tools/compress-image-to-40kb" className="hover:text-[#6366F1] transition-colors">Resize image to 40kb</Link></li>
-              <li><Link prefetch={false} href="/tools/compress-image-to-50kb" className="hover:text-[#6366F1] transition-colors">Compress image to 50kb</Link></li>
-              <li><Link prefetch={false} href="/tools/reduce-image-size-in-kb" className="hover:text-[#6366F1] transition-colors">Reduce image size in kb</Link></li>
+              <li><Link prefetch={false} href="/tools/compress-image-between-20kb-to-50kb" className="hover:text-[#6366F1] transition-colors">Photo 20KB to 50KB</Link></li>
+              <li><Link prefetch={false} href="/tools/signature-resizer-10kb-to-20kb" className="hover:text-[#6366F1] transition-colors">Signature 10KB to 20KB</Link></li>
+              <li><Link prefetch={false} href="/tools/compress-image-to-20kb" className="hover:text-[#6366F1] transition-colors">Compress Image to 20KB</Link></li>
+              <li><Link prefetch={false} href="/tools/compress-image-to-50kb" className="hover:text-[#6366F1] transition-colors">Compress Image to 50KB</Link></li>
+              <li><Link prefetch={false} href="/tools/compress-image-to-100kb" className="hover:text-[#6366F1] transition-colors">Compress Image to 100KB</Link></li>
+              <li><Link prefetch={false} href="/tools/reduce-image-size-in-kb" className="hover:text-[#6366F1] transition-colors">Reduce Image Size in KB</Link></li>
+              <li><Link prefetch={false} href="/tools/compress-pdf-140kb" className="hover:text-[#6366F1] transition-colors">Compress PDF to 140KB</Link></li>
+              <li><Link prefetch={false} href="/tools/jpg-to-pdf-under-150kb" className="hover:text-[#6366F1] transition-colors">JPG to PDF Under 150KB</Link></li>
             </ul>
           </div>
 
-          {/* Utilities */}
+          {/* Hubs & Guides */}
           <div className="space-y-4">
-            <h4 className="text-sm font-bold text-gray-100 tracking-wide">Top Utilities</h4>
+            <h4 className="text-sm font-bold text-gray-100 tracking-wide">Explore Hubs</h4>
             <ul className="space-y-2.5 text-sm text-gray-400">
-              <li><Link prefetch={false} href="/tools/jpg-to-pdf-under-150kb" className="hover:text-[#6366F1] transition-colors">JPG to PDF Under 150KB</Link></li>
-              <li><Link prefetch={false} href="/tools/remove-shadow-from-document" className="hover:text-[#6366F1] transition-colors">Remove Shadow from PDF &amp; Photo</Link></li>
-              <li><Link prefetch={false} href="/tools/compress-pdf-140kb" className="hover:text-[#6366F1] transition-colors">Compress PDF to 140KB</Link></li>
-              <li><Link prefetch={false} href="/tools/compress-pdf-100kb" className="hover:text-[#6366F1] transition-colors">Compress PDF to 100KB</Link></li>
-              <li><Link prefetch={false} href="/tools/unlock-pdf" className="hover:text-[#6366F1] transition-colors">Unlock PDF (Remove Password)</Link></li>
-              <li><Link prefetch={false} href="/tools/protect-pdf" className="hover:text-[#6366F1] transition-colors">Protect PDF with Password</Link></li>
-              <li><Link prefetch={false} href="/tools/sign-pdf" className="hover:text-[#6366F1] transition-colors">Sign PDF Online Free</Link></li>
-              <li><Link prefetch={false} href="/tools/passport-photo-maker" className="hover:text-[#6366F1] transition-colors">Passport photo maker online</Link></li>
-              <li><Link prefetch={false} href="/tools/speedometer" className="hover:text-[#6366F1] transition-colors">Live GPS Speedometer (Train/Run)</Link></li>
-              <li><Link prefetch={false} href="/tools/url-shortener" className="hover:text-[#6366F1] transition-colors">Free URL Shortener + QR</Link></li>
-              <li><Link prefetch={false} href="/tools/sip-calculator" className="hover:text-[#6366F1] transition-colors">SIP &amp; Step-Up SIP Calculator</Link></li>
-              <li><Link prefetch={false} href="/tools/salary-in-hand-calculator" className="hover:text-[#6366F1] transition-colors">In-Hand Salary Calculator (FY 26–27)</Link></li>
-              <li><Link prefetch={false} href="/tools/home-loan-emi-calculator" className="hover:text-[#6366F1] transition-colors">Home Loan EMI &amp; Prepayment</Link></li>
-              <li><Link prefetch={false} href="/tools/gst-invoice-generator" className="hover:text-[#6366F1] transition-colors">Free GST Invoice PDF Maker</Link></li>
-              <li><Link prefetch={false} href="/tools/rent-receipt-generator" className="hover:text-[#6366F1] transition-colors">HRA Rent Receipt Generator</Link></li>
-              <li><Link prefetch={false} href="/tools/typing-speed-test" className="hover:text-[#6366F1] transition-colors">SSC / CPCT Typing Speed Test</Link></li>
-              <li><Link prefetch={false} href="/finance-calculators" className="hover:text-[#6366F1] transition-colors">Finance &amp; Tax Calculators Hub</Link></li>
-              <li><Link prefetch={false} href="/business-tools" className="hover:text-[#6366F1] transition-colors">Business &amp; GST PDF Tools Hub</Link></li>
-              <li><Link prefetch={false} href="/device-tools" className="hover:text-[#6366F1] transition-colors">Device &amp; Sensor Tests Hub</Link></li>
-              <li><Link prefetch={false} href="/tools/income-tax-calculator" className="hover:text-[#6366F1] transition-colors">Income Tax Calculator (FY 26–27)</Link></li>
-              <li><Link prefetch={false} href="/tools/marriage-biodata-maker" className="hover:text-[#6366F1] transition-colors">Indian Marriage Biodata PDF</Link></li>
-              <li><Link prefetch={false} href="/tools/visa-photo-maker" className="hover:text-[#6366F1] transition-colors">US / UK / Schengen Visa Photo</Link></li>
-              <li><Link prefetch={false} href="/exams" className="hover:text-[#6366F1] transition-colors">Photo size for SSC &amp; UPSC</Link></li>
+              <li><Link prefetch={false} href="/exams" className="hover:text-[#6366F1] transition-colors">Govt Exam Photo Presets</Link></li>
               <li><Link prefetch={false} href="/guides" className="hover:text-[#6366F1] transition-colors">Hindi &amp; English Exam Guides</Link></li>
               <li><Link prefetch={false} href="/blog" className="hover:text-[#6366F1] transition-colors">SizeSnap Guides &amp; Blog</Link></li>
-              <li><Link prefetch={false} href="/#directory" className="hover:text-[#6366F1] transition-colors font-medium">All Tools &rarr;</Link></li>
+              <li><Link prefetch={false} href="/image-tools" className="hover:text-[#6366F1] transition-colors">Image Compression Tools</Link></li>
+              <li><Link prefetch={false} href="/pdf-tools" className="hover:text-[#6366F1] transition-colors">PDF Security &amp; Compression</Link></li>
+              <li><Link prefetch={false} href="/finance-calculators" className="hover:text-[#6366F1] transition-colors">Finance &amp; Tax Calculators</Link></li>
+              <li><Link prefetch={false} href="/business-tools" className="hover:text-[#6366F1] transition-colors">Business &amp; GST PDF Makers</Link></li>
+              <li><Link prefetch={false} href="/device-tools" className="hover:text-[#6366F1] transition-colors">Device &amp; Sensor Tests</Link></li>
+              <li><Link prefetch={false} href="/tools" className="hover:text-[#6366F1] transition-colors font-medium">Browse All Tools &rarr;</Link></li>
             </ul>
           </div>
         </div>

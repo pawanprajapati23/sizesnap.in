@@ -102,6 +102,38 @@ export function CategoryHubPage({
                   ))}
                 </div>
               </div>
+
+              {/* Editorial Value & Privacy Information */}
+              <div className="bg-white p-5 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">
+                <h2 className="text-base sm:text-lg font-bold text-gray-900 border-b border-gray-100 pb-2">
+                  About SizeSnap {title}
+                </h2>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  Every utility listed in our {title.toLowerCase()} collection is engineered to run directly inside your web browser using modern WebAssembly and HTML5 Canvas APIs. Unlike traditional cloud converters that upload your personal photos, signatures, or PDFs to external servers, SizeSnap processes your files locally on your phone or computer—ensuring fast results, zero queue wait times, and complete privacy with no watermarks.
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 text-xs">
+                  <div className="p-3 rounded bg-gray-50 border border-gray-200/70 space-y-1">
+                    <h3 className="font-bold text-gray-800">Are these tools free for students and cyber cafes?</h3>
+                    <p className="text-gray-600 leading-relaxed">
+                      Yes. All tools work without registration, daily caps, or paid plans—making them practical for Indian competitive exam portals, college admissions, and everyday office workflows.
+                    </p>
+                  </div>
+                  <div className="p-3 rounded bg-gray-50 border border-gray-200/70 space-y-1">
+                    <h3 className="font-bold text-gray-800">Need step-by-step instructions?</h3>
+                    <p className="text-gray-600 leading-relaxed">
+                      Explore our{' '}
+                      <Link href="/guides" className="text-[#414FA8] font-semibold hover:underline">
+                        Hindi &amp; English Exam Guides
+                      </Link>{' '}
+                      or{' '}
+                      <Link href="/exams" className="text-[#414FA8] font-semibold hover:underline">
+                        Official Exam Presets Hub
+                      </Link>{' '}
+                      for exact KB, pixel, and DPI requirements.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div className="w-full lg:col-span-4 xl:col-span-3">

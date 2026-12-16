@@ -21,7 +21,7 @@ const CALCULATORS = [
   {
     name: "Percentage Calculator",
     description: "Calculate basic percentages quickly and easily for any number.",
-    url: "/tools/percentage-calculator",
+    url: "/percentage-calculator",
     icon: Percent,
     color: "text-blue-600",
     bg: "bg-blue-50"
@@ -45,7 +45,7 @@ const CALCULATORS = [
   {
     name: "Marks Percentage Calculator",
     description: "Find out the percentage of marks obtained out of total marks.",
-    url: "/tools/marks-percentage-calculator",
+    url: "/marks-percentage-calculator",
     icon: FileText,
     color: "text-red-600",
     bg: "bg-red-50"
@@ -53,7 +53,7 @@ const CALCULATORS = [
   {
     name: "Attendance Calculator",
     description: "Calculate how many classes you can miss or need to attend to meet criteria.",
-    url: "/tools/attendance-calculator",
+    url: "/attendance-calculator",
     icon: CalendarDays,
     color: "text-orange-600",
     bg: "bg-orange-50"
@@ -61,7 +61,7 @@ const CALCULATORS = [
   {
     name: "Age Calculator",
     description: "Calculate your exact age in years, months, and days for exam forms.",
-    url: "/tools/age-calculator",
+    url: "/age-calculator",
     icon: Calendar,
     color: "text-teal-600",
     bg: "bg-teal-50"
@@ -69,7 +69,7 @@ const CALCULATORS = [
   {
     name: "CGPA Calculator",
     description: "Calculate your overall CGPA from your semester grades or SGPA.",
-    url: "/tools/cgpa-calculator",
+    url: "/cgpa-calculator",
     icon: BookOpen,
     color: "text-indigo-600",
     bg: "bg-indigo-50"
@@ -93,7 +93,7 @@ const CALCULATORS = [
   {
     name: "Study Hours Calculator",
     description: "Plan and track your daily study hours to complete your syllabus on time.",
-    url: "/tools/study-hours-calculator",
+    url: "/study-hours-calculator",
     icon: Clock,
     color: "text-amber-600",
     bg: "bg-amber-50"

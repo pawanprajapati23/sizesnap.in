@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ExactKbPage } from '@/components/templates/ExactKbPage';
 
@@ -45,16 +46,24 @@ const RELATED_SLUGS = [
 
 const FAQS = [
   {
-    q: 'How to compress an image to 50KB?',
-    a: 'Upload your photo, ensure the target size is set to 50KB, and let SizeSnap automatically adjust quality and dimensions to hit exactly 50KB or under. Download your optimized file instantly.',
+    q: 'How do I compress a passport photo to under 50KB without losing clarity?',
+    a: 'Select your portrait photo in the SizeSnap uploader above. With target size set to 50KB, our browser engine strips camera metadata and tunes JPEG quantization tables so your face, eyes, and shoulders stay sharp under 50KB.',
   },
   {
-    q: 'Is it safe to compress my passport photo here?',
-    a: 'Yes, 100% safe. Your images are compressed strictly in your web browser. Nothing is uploaded to our servers, protecting your personal data completely.',
+    q: 'Photo ka size 50KB se kam kaise karein (50KB से कम फोटो साइज कैसे बनाएं)?',
+    a: 'Apni passport photo upload karein—target pehle se 50KB par set hai. SizeSnap kuch hi seconds me bina face blur kiye photo ko 45KB–50KB ke beech resize kar dega, jise aap seedha SSC, Police, ya Passport form me upload kar sakte hain.',
   },
   {
-    q: 'Will the image quality drop if I compress it to 50KB?',
-    a: 'We use a smart compression algorithm that preserves the highest possible quality. 50KB is usually enough for a high-quality passport photo or scanned document.',
+    q: 'Which exams and ID portals mandate a 50KB maximum limit for photographs?',
+    a: 'SSC CGL/CHSL/MTS/GD (20KB–50KB), IBPS & SBI Bank exams (20KB–50KB), UP Police & State Police Bharti (20KB–50KB), NSDL/UTIITSL PAN Card (under 50KB), and Agniveer recruitment portals all rely on a 50KB ceiling.',
+  },
+  {
+    q: 'What pixel dimensions work best at 50KB for passport photos?',
+    a: 'Standard Indian passport proportions of 3.5 cm × 4.5 cm (roughly 275 × 355 px at 200 DPI, or 413 × 531 px at 300 DPI) compress cleanly to 35KB–48KB with studio-grade clarity.',
+  },
+  {
+    q: 'Does SizeSnap store my personal passport photo on any server?',
+    a: 'No. Compression runs 100% locally on your device RAM via HTML5 Canvas. No photos ever leave your phone or computer.',
   },
 ];
 
@@ -66,18 +75,75 @@ export default function CompressTo50kbPage() {
   ];
 
   const articleHtml = (
-    <>
-      <h2 className="text-lg font-bold text-gray-900 mb-3 border-b border-gray-100 pb-2">
-        Why Compress to 50KB?
-      </h2>
-      <p className="text-sm mb-4 leading-relaxed">
-        Many official portals, state government websites, and university admission forms specifically request that passport-sized photographs be kept strictly under 50KB in file size. Uploading a larger file will result in an error on their application forms. Our tool is optimized to shrink your photos down to 50KB while preserving the clarity of your face and features.
-      </p>
-      <h3 className="text-base font-bold text-gray-800 mb-2">How we guarantee your privacy</h3>
-      <p className="text-sm leading-relaxed">
-        Unlike conventional compressor sites that upload your sensitive documents to their servers, SizeSnap executes all image processing natively within your web browser using HTML5 Canvas and WebAssembly. Your files never leave your phone or computer.
-      </p>
-    </>
+    <div className="space-y-6 text-gray-700 leading-relaxed text-sm">
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 mb-3 border-b border-gray-100 pb-2">
+          50KB Passport Photo Compression for Govt Forms &amp; University Admissions
+        </h2>
+        <p className="mb-3">
+          Across India, <strong>20 KB to 50 KB</strong> is the universal standard for candidate passport photographs on recruitment and scholarship portals. Studio JPEGs and smartphone selfies usually range from 1.5 MB to 6 MB, triggering immediate upload errors when applying on SSC, IBPS, State PSC, or university admission websites.
+        </p>
+        <p>
+          At <strong>50 KB</strong>, you have plenty of headroom to preserve crisp facial features, clear ear visibility, and readable Name &amp; Date of Photo (DOP) strips—provided the compressor avoids aggressive downscaling. SizeSnap targets ~45KB–49KB automatically so your file stays safely inside the 20KB–50KB acceptance window.
+        </p>
+      </section>
+
+      <section>
+        <h3 className="text-base font-bold text-gray-900 mb-2.5">
+          Major Portals Requiring Under 50KB Photos
+        </h3>
+        <div className="overflow-x-auto rounded border border-gray-200">
+          <table className="min-w-full divide-y divide-gray-200 text-xs sm:text-sm text-left">
+            <thead className="bg-gray-50 text-gray-800 font-semibold">
+              <tr>
+                <th className="py-2 px-3">Exam / Authority</th>
+                <th className="py-2 px-3">File Size Rule</th>
+                <th className="py-2 px-3">Dimensions / Format</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100 bg-white">
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">SSC (CGL, CHSL, GD, MTS)</td>
+                <td className="py-2 px-3 font-semibold text-emerald-700">20 KB – 50 KB</td>
+                <td className="py-2 px-3">3.5 cm × 4.5 cm (JPG/JPEG)</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">IBPS / SBI PO, Clerk &amp; SO</td>
+                <td className="py-2 px-3 font-semibold text-emerald-700">20 KB – 50 KB</td>
+                <td className="py-2 px-3">200 × 230 px (JPG)</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">UP Police &amp; State Constable</td>
+                <td className="py-2 px-3 font-semibold text-emerald-700">20 KB – 50 KB</td>
+                <td className="py-2 px-3">3.5 cm × 4.5 cm (White/Light BG)</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">PAN Card (NSDL / Protean)</td>
+                <td className="py-2 px-3 font-semibold text-emerald-700">Under 50 KB</td>
+                <td className="py-2 px-3">213 × 213 px @ 300 DPI</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">Indian Army / Airforce Agniveer</td>
+                <td className="py-2 px-3 font-semibold text-emerald-700">10 KB – 50 KB</td>
+                <td className="py-2 px-3">Passport size (JPG)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="p-4 rounded bg-gray-50 border border-gray-200 space-y-2 text-xs">
+        <h3 className="font-bold text-gray-900 text-sm">3 Checks Before Uploading Your 50KB Photo</h3>
+        <ul className="list-disc pl-5 space-y-1 text-gray-700">
+          <li>Ensure both ears and full face are visible against a plain white or light-colored background.</li>
+          <li>Never submit a PNG renamed to <code>.jpg</code>—use SizeSnap to export true JPEG encoding.</li>
+          <li>Need a 3.5×4.5 cm crop or Name &amp; Date (DOP) strip too? Open our{' '}
+            <Link href="/tools/resize-image-3-5cm-4-5cm" className="text-[#414FA8] font-semibold underline">3.5×4.5 cm Resizer</Link> or{' '}
+            <Link href="/tools/add-name-and-date-on-photo" className="text-[#414FA8] font-semibold underline">Name &amp; Date Photo Maker</Link>.
+          </li>
+        </ul>
+      </section>
+    </div>
   );
 
   return (

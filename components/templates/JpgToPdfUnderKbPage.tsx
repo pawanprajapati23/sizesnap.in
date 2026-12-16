@@ -165,12 +165,11 @@ export function JpgToPdfUnderKbPage({
                 </span>
                 <div className="flex flex-wrap gap-2 text-xs">
                   {[
-                    { label: 'JPG to PDF Under 100 KB', href: '/tools/jpg-to-pdf-under-100kb', kb: 100 },
                     { label: 'JPG to PDF Under 150 KB', href: '/tools/jpg-to-pdf-under-150kb', kb: 150 },
                     { label: 'JPG to PDF Under 200 KB', href: '/tools/jpg-to-pdf-under-200kb', kb: 200 },
-                    { label: 'JPG to PDF Under 500 KB', href: '/tools/jpg-to-pdf-under-500kb', kb: 500 },
+                    { label: 'Compress PDF 100KB', href: '/tools/compress-pdf-100kb', kb: 100 },
                     { label: 'Compress PDF 140KB', href: '/tools/compress-pdf-140kb', kb: 140 },
-                    { label: 'Compress PDF 300KB', href: '/tools/compress-pdf-300kb', kb: 300 },
+                    { label: 'Compress PDF 200KB', href: '/tools/compress-pdf-200kb', kb: 201 },
                     { label: 'Document Scanner', href: '/tools/document-scanner', kb: 0 },
                   ].map((btn) => (
                     <Link

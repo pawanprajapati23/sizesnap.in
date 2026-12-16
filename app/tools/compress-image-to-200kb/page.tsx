@@ -22,9 +22,9 @@ export const metadata: Metadata = {
 
 const RELATED_SLUGS = [
   'compress-image-to-100kb',
-  'compress-image-to-300kb',
   'compress-image-to-50kb',
   'compress-image-to-20kb',
+  'compress-image-to-10kb',
   'reduce-image-size-in-kb',
   'compress-image',
 ];

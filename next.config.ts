@@ -28,6 +28,7 @@ const nextConfig: NextConfig = {
   },
   // Allow access to remote image placeholder.
   images: {
+    formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       {
         protocol: 'https',
@@ -42,6 +43,9 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
     ],
+  },
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'motion'],
   },
   transpilePackages: ['motion'],
   async redirects() {
@@ -193,7 +197,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/tools/password-generator',
-        destination: '/developer-tools',
+        destination: '/device-tools',
         permanent: true,
       },
       {
@@ -379,6 +383,24 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: '/logo.png',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/favicon.png',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
       {
         source: '/sw.js',
         headers: [

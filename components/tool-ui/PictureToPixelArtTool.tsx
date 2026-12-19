@@ -86,46 +86,58 @@ export function PictureToPixelArtTool() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const originalImgRef = useRef<HTMLImageElement | null>(null);
+  const originalUrlRef = useRef<string | null>(null);
+  const resultUrlRef = useRef<string | null>(null);
   const lastActivityIdRef = useRef<string | null>(null);
+  const trackedFileKeyRef = useRef<string | null>(null);
+  const renderJobIdRef = useRef<number>(0);
 
   useEffect(() => {
     return () => {
-      if (originalUrl) URL.revokeObjectURL(originalUrl);
-      if (resultUrl) URL.revokeObjectURL(resultUrl);
+      if (originalUrlRef.current) URL.revokeObjectURL(originalUrlRef.current);
+      if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
     };
-  }, [originalUrl, resultUrl]);
+  }, []);
 
-  const handleFile = (file: File) => {
-    if (!file.type.startsWith('image/')) {
-      alert('Please upload an image file (JPG, PNG, WebP).');
-      return;
+  const replaceOriginalUrl = (nextUrl: string | null) => {
+    if (originalUrlRef.current && originalUrlRef.current !== nextUrl) {
+      URL.revokeObjectURL(originalUrlRef.current);
     }
-    setImageFile(file);
-    if (originalUrl) URL.revokeObjectURL(originalUrl);
-    const url = URL.createObjectURL(file);
-    setOriginalUrl(url);
+    originalUrlRef.current = nextUrl;
+    setOriginalUrl(nextUrl);
+  };
 
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      originalImgRef.current = img;
-      renderPixelArt(img, pixelSize, palette, showGrid, file.name);
-    };
-    img.src = url;
+  const replaceResultUrl = (nextUrl: string | null) => {
+    if (resultUrlRef.current && resultUrlRef.current !== nextUrl) {
+      URL.revokeObjectURL(resultUrlRef.current);
+    }
+    resultUrlRef.current = nextUrl;
+    setResultUrl(nextUrl);
   };
 
   const renderPixelArt = useCallback(
     (
       img: HTMLImageElement,
+      file: File,
       blockSize: number,
       selectedPalette: PaletteType,
-      grid: boolean,
-      filename: string
+      grid: boolean
     ) => {
+      const jobId = ++renderJobIdRef.current;
       setIsProcessing(true);
       try {
-        const origW = img.naturalWidth || img.width;
-        const origH = img.naturalHeight || img.height;
+        let origW = img.naturalWidth || img.width;
+        let origH = img.naturalHeight || img.height;
+        if (!origW || !origH) {
+          setIsProcessing(false);
+          return;
+        }
+        const MAX_PIXELS = 16_000_000;
+        if (origW * origH > MAX_PIXELS) {
+          const scale = Math.sqrt(MAX_PIXELS / (origW * origH));
+          origW = Math.max(1, Math.floor(origW * scale));
+          origH = Math.max(1, Math.floor(origH * scale));
+        }
 
         // Downsampled dimensions
         const smallW = Math.max(1, Math.floor(origW / blockSize));
@@ -136,7 +148,10 @@ export function PictureToPixelArtTool() {
         smallCanvas.width = smallW;
         smallCanvas.height = smallH;
         const smallCtx = smallCanvas.getContext('2d');
-        if (!smallCtx) return;
+        if (!smallCtx) {
+          setIsProcessing(false);
+          return;
+        }
 
         smallCtx.drawImage(img, 0, 0, smallW, smallH);
         const smallImgData = smallCtx.getImageData(0, 0, smallW, smallH);
@@ -166,7 +181,10 @@ export function PictureToPixelArtTool() {
         fullCanvas.width = origW;
         fullCanvas.height = origH;
         const fullCtx = fullCanvas.getContext('2d');
-        if (!fullCtx) return;
+        if (!fullCtx) {
+          setIsProcessing(false);
+          return;
+        }
 
         fullCtx.imageSmoothingEnabled = false;
         fullCtx.drawImage(smallCanvas, 0, 0, smallW, smallH, 0, 0, origW, origH);
@@ -191,19 +209,24 @@ export function PictureToPixelArtTool() {
 
         fullCanvas.toBlob(
           (blob) => {
-            if (!blob) return;
-            if (resultUrl) URL.revokeObjectURL(resultUrl);
+            if (jobId !== renderJobIdRef.current) return;
+            if (!blob) {
+              setIsProcessing(false);
+              return;
+            }
             const newUrl = URL.createObjectURL(blob);
-            setResultUrl(newUrl);
+            replaceResultUrl(newUrl);
             setResultBlob(blob);
             setIsProcessing(false);
 
-            if (imageFile) {
+            const fileKey = `${file.name}:${file.size}:${file.lastModified}`;
+            if (trackedFileKeyRef.current !== fileKey) {
+              trackedFileKeyRef.current = fileKey;
               trackProcessingSuccess({
                 tool: 'picture-to-pixel-art',
                 toolName: 'Picture to Pixel Art',
                 fileType: 'image',
-                inputKb: Math.round(imageFile.size / 1024),
+                inputKb: Math.round(file.size / 1024),
                 outputKb: Math.round(blob.size / 1024),
               })
                 .then((id) => {
@@ -215,36 +238,70 @@ export function PictureToPixelArtTool() {
           'image/png'
         );
       } catch (err: unknown) {
+        if (jobId !== renderJobIdRef.current) return;
         console.error(err);
         setIsProcessing(false);
         trackProcessingError(
           'picture-to-pixel-art',
           err instanceof Error ? err.message : 'Pixel art rendering error'
-        );
+        ).catch(() => {});
       }
     },
-    [imageFile, resultUrl]
+    []
   );
 
-  useEffect(() => {
-    if (originalImgRef.current && imageFile) {
-      renderPixelArt(originalImgRef.current, pixelSize, palette, showGrid, imageFile.name);
+  const handleFile = (file: File) => {
+    if (!file.type.startsWith('image/')) {
+      return;
     }
+    const url = URL.createObjectURL(file);
+    replaceOriginalUrl(url);
+    replaceResultUrl(null);
+    setResultBlob(null);
+    setIsProcessing(true);
+    trackedFileKeyRef.current = null;
+    originalImgRef.current = null;
+    setImageFile(file);
+
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      if (originalUrlRef.current !== url) return;
+      originalImgRef.current = img;
+      renderPixelArt(img, file, pixelSize, palette, showGrid);
+    };
+    img.onerror = () => {
+      if (originalUrlRef.current !== url) return;
+      setIsProcessing(false);
+    };
+    img.src = url;
+  };
+
+  useEffect(() => {
+    if (!originalImgRef.current || !imageFile) return;
+    const timer = window.setTimeout(() => {
+      if (originalImgRef.current && imageFile) {
+        renderPixelArt(originalImgRef.current, imageFile, pixelSize, palette, showGrid);
+      }
+    }, 60);
+    return () => window.clearTimeout(timer);
   }, [pixelSize, palette, showGrid, renderPixelArt, imageFile]);
 
   const handleDownload = () => {
     if (!resultBlob || !imageFile) return;
-    trackDownload('picture-to-pixel-art', lastActivityIdRef.current || undefined);
+    trackDownload('picture-to-pixel-art', lastActivityIdRef.current || undefined).catch(() => {});
 
     const baseName = imageFile.name.replace(/\.[^/.]+$/, '');
     const filename = `${baseName}_pixel_art.png`;
-
+    const dlUrl = URL.createObjectURL(resultBlob);
     const a = document.createElement('a');
-    a.href = resultUrl!;
+    a.href = dlUrl;
     a.download = filename;
+    a.rel = 'noopener';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(dlUrl), 3000);
   };
 
   const handleCopyClipboard = async () => {
@@ -258,18 +315,19 @@ export function PictureToPixelArtTool() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      alert('Could not copy image directly to clipboard on this browser. Please use Download button.');
+      setCopied(false);
     }
   };
 
   const handleReset = () => {
-    if (originalUrl) URL.revokeObjectURL(originalUrl);
-    if (resultUrl) URL.revokeObjectURL(resultUrl);
+    ++renderJobIdRef.current;
+    replaceOriginalUrl(null);
+    replaceResultUrl(null);
     setImageFile(null);
-    setOriginalUrl(null);
-    setResultUrl(null);
     setResultBlob(null);
+    setIsProcessing(false);
     originalImgRef.current = null;
+    trackedFileKeyRef.current = null;
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 

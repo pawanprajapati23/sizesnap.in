@@ -252,6 +252,15 @@ export default function RootLayout({
         <FeedbackWidget />
         {children}
 
+        {/* Monetag Tag (zone 12042540) - loaded non-blocking after hydration, skipped on /admin */}
+        <Script id="monetag-zone-12042540" strategy="afterInteractive">
+          {`
+            if (!window.location.pathname.startsWith('/admin')) {
+              (function(s){s.dataset.zone='12042540',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
+            }
+          `}
+        </Script>
+
         <Analytics />
         <SpeedInsights />
       </body>

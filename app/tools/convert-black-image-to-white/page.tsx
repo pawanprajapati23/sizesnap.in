@@ -227,25 +227,31 @@ export default function ConvertBlackImageToWhitePage() {
 
                 <section className="border-t border-gray-100 pt-5">
                   <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-3 flex items-center gap-2">
-                    <Zap className="w-5 h-5 text-[#414FA8]" /> 3 Powerful Conversion Modes
+                    <Zap className="w-5 h-5 text-[#414FA8]" /> 4 Conversion Modes (PNG &amp; JPG Download)
                   </h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                     <div className="p-4 rounded-lg bg-gray-50 border border-gray-100">
-                      <h3 className="font-bold text-gray-900 text-sm mb-1">1. Black to White (Transparent)</h3>
+                      <h3 className="font-bold text-gray-900 text-sm mb-1">1. Black Logo → White PNG</h3>
                       <p className="text-xs text-gray-600 leading-relaxed">
-                        Converts dark pixels to white while turning bright backgrounds transparent. Perfect for logos and icons.
+                        Turns dark logo strokes into pure white while making light backgrounds transparent for dark mode headers.
                       </p>
                     </div>
                     <div className="p-4 rounded-lg bg-gray-50 border border-gray-100">
-                      <h3 className="font-bold text-gray-900 text-sm mb-1">2. Invert Colors (Negative)</h3>
+                      <h3 className="font-bold text-gray-900 text-sm mb-1">2. Black BG → White BG</h3>
                       <p className="text-xs text-gray-600 leading-relaxed">
-                        Flips color values across the spectrum. Black becomes white, white becomes black. Great for blueprint scans.
+                        Replaces dark or black backgrounds on scanned documents, notes, and photos with clean pure white paper.
                       </p>
                     </div>
                     <div className="p-4 rounded-lg bg-gray-50 border border-gray-100">
-                      <h3 className="font-bold text-gray-900 text-sm mb-1">3. Pure Monochrome B&W</h3>
+                      <h3 className="font-bold text-gray-900 text-sm mb-1">3. Invert Colors</h3>
                       <p className="text-xs text-gray-600 leading-relaxed">
-                        High-contrast binarization that separates dark ink strokes from paper noise for documents and signatures.
+                        Negative transformation where black turns white and white turns black — ideal for dark PDFs and blueprints.
+                      </p>
+                    </div>
+                    <div className="p-4 rounded-lg bg-gray-50 border border-gray-100">
+                      <h3 className="font-bold text-gray-900 text-sm mb-1">4. Clean B&amp;W Doc</h3>
+                      <p className="text-xs text-gray-600 leading-relaxed">
+                        High-contrast binarization that sharpens dark ink text against bright white paper for crisp printing.
                       </p>
                     </div>
                   </div>

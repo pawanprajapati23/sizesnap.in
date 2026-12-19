@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { MessageSquare, X, Check, Loader2 } from 'lucide-react';
-import { submitFeedback } from '@/lib/firebase';
 
 export default function FeedbackWidget() {
   // Manual feedback state (bottom-right pinned tab)
@@ -36,13 +35,17 @@ export default function FeedbackWidget() {
     if (!message.trim()) return;
 
     setStatus('submitting');
-    submitFeedback({
-      type,
-      message,
-      url: window.location.href,
-    }).catch(err => {
-      console.error(err);
-    });
+    import('@/lib/firebase')
+      .then(({ submitFeedback }) =>
+        submitFeedback({
+          type,
+          message,
+          url: window.location.href,
+        })
+      )
+      .catch((err) => {
+        console.error(err);
+      });
 
     setTimeout(() => {
       setStatus('success');

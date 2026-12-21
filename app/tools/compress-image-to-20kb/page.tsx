@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { ExactKbPage } from '@/components/templates/ExactKbPage';
 
 export const metadata: Metadata = {
-  title: 'Compress Image to 20KB Online Free (20KB Photo Size) | SizeSnap',
+  title: '20KB Photo Size — Compress Image to 20KB JPG Free',
   description:
     'Compress photo or signature to exact 20KB online free without blur. Ideal 20KB photo size converter (jpg20kb) for SSC, UPSC, IBPS, Railway & govt exam forms.',
   keywords: [

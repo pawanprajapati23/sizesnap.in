@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Compress PDF to 200KB Online Free - 200 KB PDF Resizer & Converter | SizeSnap',
+  title: 'Compress PDF to 200KB — Reduce PDF Size Free',
   description:
     'Compress PDF to exact 200KB or under 200KB online for free without losing text clarity. Ideal for SSC marksheets, GATE, State PSC, and competitive exam document uploads. 100% client-side private.',
   keywords: [

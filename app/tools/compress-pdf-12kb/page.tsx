@@ -10,10 +10,6 @@ import { ToolButton } from '@/components/ToolButton';
 import { HelpCircle, Lock, Zap, Shield } from 'lucide-react';
 
 export const metadata: Metadata = {
-  robots: {
-    index: false,
-    follow: true,
-  },
   title: 'Compress PDF to 12KB Online Free | SizeSnap',
   description:
     'Easily compress PDF to 12KB online for free. Ideal for strict government exams, signature uploads, and fast file sharing. 100% private in browser.',

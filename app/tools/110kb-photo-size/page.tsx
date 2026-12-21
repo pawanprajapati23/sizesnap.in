@@ -3,10 +3,6 @@ import type { Metadata } from 'next';
 import { ExactKbPage } from '@/components/templates/ExactKbPage';
 
 export const metadata: Metadata = {
-  robots: {
-    index: false,
-    follow: true,
-  },
   title: '110 KB Photo Size Converter - Resize Image to 110KB Free',
   description:
     'Convert and resize photo to exact 110 KB JPG online free without blur. Ideal 110kb photo size converter for IBPS, banking, police & govt portals.',

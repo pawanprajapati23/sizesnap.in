@@ -41,30 +41,14 @@ const REDIRECTED_TOOL_SLUGS = new Set<string>([
   'study-hours-calculator',
 ]);
 
-// Micro-increment KB clone pages kept live for users (noindex, follow) but excluded from sitemap.xml
-// to prevent programmatic doorway / Low Value Content penalties
+// Keep only genuinely zero-traffic duplicate micro-pages excluded from sitemap.xml.
+// High-traffic KB pages (12KB, 13KB, 14KB, 15KB, 40KB, 150KB, PDF 12KB, JPG-to-PDF 100KB/500KB, etc.)
+// are proven GSC winners (49.7% of site impressions) and MUST remain indexed in sitemap.xml.
 const MICRO_KB_NOINDEX_SLUGS = new Set<string>([
-  'compress-image-to-5kb',
-  'compress-image-to-11kb',
-  'compress-image-to-12kb',
-  'compress-image-to-13kb',
-  '14kb-photo-size',
-  'compress-image-to-15kb',
-  'compress-image-to-28kb',
-  'compress-image-to-30kb',
-  'compress-image-to-40kb',
-  '60kb-photo-size',
-  '110kb-photo-size',
-  'compress-image-to-150kb',
   'compress-image-to-300kb',
   'compress-image-to-500kb',
   'compress-image-between-30kb-to-70kb',
-  'compress-pdf-12kb',
   'compress-pdf-50kb',
-  'compress-pdf-300kb',
-  'compress-pdf-500kb',
-  'jpg-to-pdf-under-100kb',
-  'jpg-to-pdf-under-500kb',
 ]);
 
 // Core high-authority SizeSnap clusters for focused crawl budget & Google topical authority

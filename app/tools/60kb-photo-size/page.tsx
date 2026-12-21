@@ -3,10 +3,6 @@ import type { Metadata } from 'next';
 import { ExactKbPage } from '@/components/templates/ExactKbPage';
 
 export const metadata: Metadata = {
-  robots: {
-    index: false,
-    follow: true,
-  },
   title: '60KB Photo Size - Compress Image to 60KB Online Free | SizeSnap',
   description:
     'Resize and compress photo to exactly 60KB online for free without losing clarity. Ideal for recruitment forms and competitive exams requiring JPG 60KB image upload. 100% private, client-side.',

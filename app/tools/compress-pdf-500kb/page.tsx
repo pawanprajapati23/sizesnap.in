@@ -19,10 +19,6 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  robots: {
-    index: false,
-    follow: true,
-  },
   title: 'Compress PDF to 500KB Online Free - 500 KB PDF Converter & Resizer | SizeSnap',
   description:
     'Compress PDF to exact 500KB or under 500KB online for free without losing document quality. Ideal for multi-page transcripts, project reports, and EPFO portal uploads. 100% client-side private.',

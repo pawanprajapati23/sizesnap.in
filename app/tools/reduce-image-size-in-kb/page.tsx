@@ -12,9 +12,9 @@ import { KbTargetPills } from '@/components/KbTargetPills';
 import { WhatsAppShareButton } from '@/components/WhatsAppShareButton';
 
 export const metadata: Metadata = {
-  title: 'Reduce Image Size in KB - Image Resizer in KB & Size Decrease Online | SizeSnap',
+  title: 'Reduce Image Size in KB — Free Photo KB Reducer',
   description:
-    'Free online size reducer and image resizer in KB. Decrease image size to exact KB (10KB, 14KB, 20KB, 50KB, 100KB, 200KB) for SSC, UPSC, and government portals without losing quality. 100% private.',
+    'Reduce image size to exact KB (10KB, 15KB, 20KB, 50KB, 100KB) instantly with zero blur. Free JPG & PNG KB reducer for Indian govt forms. 100% private.',
   keywords: [
     'image resizer in kb',
     'image size decrease',

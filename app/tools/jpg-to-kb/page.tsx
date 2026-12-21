@@ -11,9 +11,9 @@ import { ChevronRight, HelpCircle, Lock, Zap, Shield, CheckCircle2, Sliders } fr
 import { KbTargetPills } from '@/components/KbTargetPills';
 
 export const metadata: Metadata = {
-  title: 'JPG to KB - Compress JPG Image File to Exact KB Size Online Free | SizeSnap',
+  title: 'JPG to KB Converter — Reduce JPG Size in KB (Exact)',
   description:
-    'Free online JPG to KB compressor. Reduce JPG image file size to exact KB (20KB, 50KB, 100KB, 200KB) for SSC, UPSC, IBPS, and government job portals. Fast, 100% private in browser.',
+    'Convert JPG to exact KB (10KB, 15KB, 20KB, 50KB, 100KB) online free without blur. Best JPG KB reducer for SSC, UPSC & exam portals. 100% private.',
   keywords: [
     'jpg to kb',
     'jpg file compressor',

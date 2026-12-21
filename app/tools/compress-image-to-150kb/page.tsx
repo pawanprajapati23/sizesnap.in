@@ -5,11 +5,7 @@ import { ExactKbPage } from '@/components/templates/ExactKbPage';
 import { ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  robots: {
-    index: false,
-    follow: true,
-  },
-  title: 'Compress Image to 150KB Online Free - 150KB Photo & Document Resizer | SizeSnap',
+  title: '150KB Photo Size — Compress Image to 150KB JPG Free',
   description:
     'Compress photo, certificate, and document image to exact 150KB online for free without blur. Ideal 150KB JPG resizer for UPSC, State PSC & exam portals. 100% private.',
   keywords: [
@@ -39,7 +35,7 @@ export const metadata: Metadata = {
 const RELATED_SLUGS = [
   'compress-image-to-100kb',
   'compress-image-to-200kb',
-  'compress-image-to-300kb',
+  'jpg-to-pdf-under-150kb',
   'compress-pdf-140kb',
   'reduce-image-size-in-kb',
   'passport-photo-maker',

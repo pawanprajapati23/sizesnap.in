@@ -5,13 +5,9 @@ import { ExactKbPage } from '@/components/templates/ExactKbPage';
 import { ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  robots: {
-    index: false,
-    follow: true,
-  },
-  title: 'Resize Image to 15KB Online Free - 15KB Photo & Signature Maker | SizeSnap',
+  title: '15KB Photo Size — Resize Image to 15KB JPG (No Blur)',
   description:
-    'Compress photo and signature to exact 15KB online for free without blur. Ideal 15KB JPG resizer for SSC, UPSC, State PSC, Police & exam portals. 100% private.',
+    'Resize photo or signature to exact 15 KB JPG free in 1 click (photo ko 15kb kaise banaye). Sharp, no blur for SSC, UPSC & UP Police forms. 100% private.',
   keywords: [
     '15 kb photo size jpg',
     '15 kb photo size',
@@ -111,6 +107,53 @@ export default function CompressTo15kbPage() {
             <strong>Download:</strong> Click <strong>Download</strong> to save your 15KB file directly.
           </li>
         </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 mb-3">
+          Which Indian Govt Exams Accept 15KB Photo or Signature?
+        </h2>
+        <div className="overflow-x-auto border border-gray-200 rounded-md">
+          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr className="bg-gray-50 border-b border-gray-200">
+                <th className="py-2.5 px-3 font-semibold text-gray-800">Exam / Portal</th>
+                <th className="py-2.5 px-3 font-semibold text-gray-800">Document</th>
+                <th className="py-2.5 px-3 font-semibold text-gray-800">Allowed Range</th>
+                <th className="py-2.5 px-3 font-semibold text-gray-800">Best Safe Target</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              <tr>
+                <td className="py-2.5 px-3 font-medium text-gray-900">SSC CGL / CHSL / GD / MTS</td>
+                <td className="py-2.5 px-3">Signature</td>
+                <td className="py-2.5 px-3">10 KB – 20 KB</td>
+                <td className="py-2.5 px-3 font-semibold text-emerald-700">15 KB JPG</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-3 font-medium text-gray-900">UP Police Constable / SI</td>
+                <td className="py-2.5 px-3">Signature</td>
+                <td className="py-2.5 px-3">5 KB – 20 KB</td>
+                <td className="py-2.5 px-3 font-semibold text-emerald-700">15 KB JPG</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-3 font-medium text-gray-900">IBPS / SBI / RBI Banking</td>
+                <td className="py-2.5 px-3">Signature</td>
+                <td className="py-2.5 px-3">10 KB – 20 KB</td>
+                <td className="py-2.5 px-3 font-semibold text-emerald-700">15 KB JPG</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-3 font-medium text-gray-900">RRB Railway (NTPC / Group D)</td>
+                <td className="py-2.5 px-3">Signature</td>
+                <td className="py-2.5 px-3">10 KB – 40 KB</td>
+                <td className="py-2.5 px-3 font-semibold text-emerald-700">15 KB JPG</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-xs sm:text-sm text-gray-600 bg-indigo-50/50 border border-indigo-100 rounded p-3">
+          <strong>Hindi Quick Guide (फोटो को 15KB कैसे बनाएं):</strong> ऊपर अपना फोटो या सिग्नेचर अपलोड करें — साइज पहले से <strong>15KB</strong> सेट है। कुछ ही सेकंड में बिना ब्लर के शार्प JPG तैयार हो जाएगी, जिसे आप सीधे डाउनलोड करके <Link href="/exams/up-police-photo-resizer" className="text-[#414FA8] font-semibold underline">UP Police</Link>, SSC, UPSC या Railway फॉर्म में अपलोड कर सकते हैं।
+        </p>
       </section>
 
       <section className="bg-emerald-50/60 border border-emerald-200 rounded p-4 text-emerald-950">

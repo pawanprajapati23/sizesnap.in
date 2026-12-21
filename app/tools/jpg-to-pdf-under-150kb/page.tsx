@@ -5,9 +5,9 @@ import { JpgToPdfUnderKbPage } from '@/components/templates/JpgToPdfUnderKbPage'
 import { ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'JPG to PDF Under 150 KB - Image to PDF 150KB Online Free',
+  title: 'JPG to PDF Under 150KB — Convert Photo to 150 KB PDF',
   description:
-    'Convert JPG, JPEG & PNG to PDF strictly under 150 KB online free without blur. Best for marksheets, certificates & govt job uploads. 100% private.',
+    'Convert JPG or PNG photos to clear PDF under 150 KB instantly. Free, no watermark, ideal for marksheets, certificates & govt exam uploads. 100% private.',
   keywords: [
     'jpg to pdf under 150 kb',
     'jpg to pdf under 150kb',

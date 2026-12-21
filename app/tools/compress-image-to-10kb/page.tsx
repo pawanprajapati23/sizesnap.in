@@ -5,7 +5,7 @@ import { ExactKbPage } from '@/components/templates/ExactKbPage';
 import { ShieldCheck, Zap, FileCheck, CheckCircle2, AlertTriangle, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Compress Image to 10KB Online Free (Photo & Signature) | SizeSnap',
+  title: '10KB Photo & Sign — Compress Image to 10KB JPG Free',
   description:
     'Compress photo and signature to exact 10KB online for free without blur. Instant JPG/PNG resizer for SSC, UPSC, State PSC & government exam portals. 100% private & client-side.',
   keywords: [

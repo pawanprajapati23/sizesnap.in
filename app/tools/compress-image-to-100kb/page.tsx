@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { ExactKbPage } from '@/components/templates/ExactKbPage';
 
 export const metadata: Metadata = {
-  title: 'Compress Image to 100KB Online Free (100KB Photo Size) | SizeSnap',
+  title: '100KB Photo Size — Compress Image to 100KB JPG Free',
   description:
     'Reduce photo or scanned document size to exact 100KB online free (jpg100kb) for IBPS, NEET, UPSC, CUET & scholarship portals. 100% private in browser.',
   keywords: [

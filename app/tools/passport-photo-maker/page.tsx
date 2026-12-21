@@ -12,9 +12,9 @@ import { FAQSchema, SoftwareAppSchema } from '@/components/SeoSchemas';
 import { WhatsAppShareButton } from '@/components/WhatsAppShareButton';
 
 export const metadata: Metadata = {
-  title: 'Passport Photo Maker Online (3.5 x 4.5 cm) - Dimensions, SSC, UPSC, Govt Exams (20KB - 50KB) | SizeSnap',
+  title: 'Passport Photo Maker 3.5×4.5 cm (20–50KB Free)',
   description:
-    'Free online passport size photo maker with official passport photo dimensions (3.5×4.5 cm, 2×2 inches US Visa). Resize images to 20KB-50KB for SSC CGL, UPSC, PAN Card, admit cards with printable A4 sheets.',
+    'Create official 3.5×4.5 cm passport photos (20KB–50KB) & 2×2 inch visa photos online free. Add name/date, print A4 sheet. Instant, 100% private.',
   keywords: [
     'passport photo maker online',
     'passport photo dimensions',

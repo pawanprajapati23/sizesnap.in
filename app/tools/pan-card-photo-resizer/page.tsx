@@ -24,9 +24,9 @@ import {
 import { FAQSchema, SoftwareAppSchema, HowToSchema } from '@/components/SeoSchemas';
 
 export const metadata: Metadata = {
-  title: 'PAN Card Photo & Signature Resizer (UTIITSL & NSDL 213x213) | SizeSnap',
+  title: 'NSDL & UTI PAN Card Photo Resize (213×213px Free)',
   description:
-    'Free online PAN card photo and signature resizer for UTIITSL and NSDL / Protean. Resize photo to 213x213 px (<30KB for UTI / <50KB for NSDL) and signature to 400x200 px in 1 click with 2-in-1 combo download. 100% private in browser.',
+    '1-click NSDL (Protean) & UTIITSL PAN card photo resize to 213×213 px (300 DPI, <30KB/50KB) & signature resizer. Instant free combo download.',
   keywords: [
     'pan card photo resizer',
     'pan card photo size',

@@ -12,9 +12,9 @@ import { KbTargetPills } from '@/components/KbTargetPills';
 import { WhatsAppShareButton } from '@/components/WhatsAppShareButton';
 
 export const metadata: Metadata = {
-  title: 'Image to PDF Converter - Convert JPG to PDF & Pictures to PDF Free | SizeSnap',
+  title: 'Image to PDF Converter — JPG to PDF Free (Clear)',
   description:
-    'Convert JPG to PDF and combine PNG, JPEG, and WebP pictures into a clean PDF document online for free. Custom paper sizes (A4, Letter), margins, orientation, and reorderable pages. 100% private in browser.',
+    'Convert JPG, PNG & WebP photos to clean PDF free in seconds. Combine multiple images, pick A4 size, zero watermark, 100% private in browser.',
   keywords: [
     'convert jpg to pdf',
     'image to pdf',

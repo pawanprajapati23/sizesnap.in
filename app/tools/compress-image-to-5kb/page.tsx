@@ -5,10 +5,6 @@ import { ExactKbPage } from '@/components/templates/ExactKbPage';
 import { ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  robots: {
-    index: false,
-    follow: true,
-  },
   title: 'Compress Image to 5KB Online Free - 5KB Signature & Photo Maker | SizeSnap',
   description:
     'Compress photo and signature to exact 5KB online for free without blur. Lightweight 5KB JPG resizer for online portals, exam forms, and signatures. 100% private.',

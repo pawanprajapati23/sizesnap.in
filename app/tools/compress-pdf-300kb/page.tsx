@@ -20,10 +20,6 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  robots: {
-    index: false,
-    follow: true,
-  },
   title: 'Compress PDF to 300KB Online Free - 300 KB PDF Resizer & Converter | SizeSnap',
   description:
     'Compress PDF to exact 300KB or under 300KB online for free without losing text clarity. Ideal for BPSC, RPSC, State PSC marksheets, and competitive exam document uploads. 100% client-side private.',

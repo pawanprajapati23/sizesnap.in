@@ -12,10 +12,11 @@ const CONFIG: UtilitySeoConfig = {
   badgeText: 'Power & Charging Diagnostic',
   trustBadge: 'Live Telemetry + Calculator',
   title: 'Battery Health & Charging Speed Estimator – Live Charge Time Check',
-  metaTitle: 'Battery Health & Charging Speed Estimator Online | SizeSnap',
+  metaTitle: 'Charging Speed Test Online & Battery Health Check',
   metaDescription:
-    'Check live device battery percentage, charging status, estimated time to 100%, charging speed rate (%/hr), and battery health capacity online in your browser.',
+    'Run a free charging speed test online: check live battery %, charge rate (%/hr), fast charger time (18W–100W) & battery health capacity in your browser.',
   keywords: [
+    'charging speed test online',
     'battery health checker online',
     'charging speed estimator',
     'battery charge time calculator',

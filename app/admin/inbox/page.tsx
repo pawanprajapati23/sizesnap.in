@@ -99,21 +99,27 @@ export default function InboxPage() {
 
       <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
         <div className="p-4 border-b border-slate-200 bg-slate-50/60 flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex p-1 rounded-lg bg-slate-200/70">
-            {FILTER_TABS.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                  filter === tab.id
-                    ? 'bg-white text-slate-900 shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className="inline-flex flex-wrap p-1 rounded-lg bg-slate-200/70">
+            {FILTER_TABS.map((tab) => {
+              const count =
+                tab.id === 'all'
+                  ? messages.length
+                  : messages.filter((m) => m.type === tab.id).length;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setFilter(tab.id)}
+                  className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                    filter === tab.id
+                      ? 'bg-white text-slate-900 shadow-2xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {tab.label} <span className="opacity-60 font-mono ml-0.5">({count})</span>
+                </button>
+              );
+            })}
           </div>
 
           <span className="text-xs font-mono text-slate-500 tabular-nums">
@@ -138,6 +144,12 @@ export default function InboxPage() {
                         msg.type === 'bug'
                           ? 'text-rose-600'
                           : msg.type === 'suggestion'
+                          ? 'text-indigo-600'
+                          : msg.type === 'download_feedback' && msg.message.startsWith('👍')
+                          ? 'text-emerald-700'
+                          : msg.type === 'download_feedback' && msg.message.startsWith('👎')
+                          ? 'text-rose-600'
+                          : msg.type === 'download_feedback' && msg.message.startsWith('💬')
                           ? 'text-indigo-600'
                           : 'text-slate-800'
                       }`}

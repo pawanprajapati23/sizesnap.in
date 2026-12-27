@@ -26,5 +26,17 @@
   ],
   "observability": {
     "enabled": true
-  }
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    {
+      "pattern": "sizesnap.in",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.sizesnap.in",
+      "custom_domain": true
+    }
+  ]
 }

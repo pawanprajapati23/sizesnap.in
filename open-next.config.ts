@@ -1,8 +1,9 @@
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
+import r2IncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache";
 
 const config = defineCloudflareConfig({
-  // Note: Using default config so no R2/KV setup is required for initial Workers deployment.
-  // For ISR caching at scale, you can enable R2 and switch to r2IncrementalCache later.
+  incrementalCache: r2IncrementalCache,
+  enableCacheInterception: true,
 });
 
 export default {

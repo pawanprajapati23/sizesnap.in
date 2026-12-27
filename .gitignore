@@ -13,4 +13,6 @@ AGENTS.md
 .open-next/
 .wrangler/
 .dev.vars*
+bun.lock
+bun.lockb
 

@@ -51,7 +51,7 @@ export default function PrivacyPolicyPage() {
             <div>
               <h2 className="text-base font-bold text-gray-900 mb-2">3. Log Data, Analytics &amp; Voluntary Feedback</h2>
               <p className="mb-2">
-                Like most websites, SizeSnap may collect non-personally identifiable diagnostic and traffic metrics (such as page views, device type, browser type, and aggregate tool usage) through Google Analytics, Vercel Analytics, Vercel Speed Insights, and Firebase analytics counters strictly to improve site speed, fix bugs, and understand which tools help users most.
+                Like most websites, SizeSnap may collect non-personally identifiable diagnostic and traffic metrics (such as page views, device type, browser type, and aggregate tool usage) through Google Analytics, Cloudflare Web Analytics, and Firebase analytics counters strictly to improve site speed, fix bugs, and understand which tools help users most.
               </p>
               <p>
                 If you voluntarily submit a message, rating, or optional email address through our Contact page or feedback widget, we store only the message content, rating, tool page URL, and timestamp you chose to send so we can respond or improve that tool. Processed images and PDFs are never attached or stored.

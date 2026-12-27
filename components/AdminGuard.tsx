@@ -31,12 +31,25 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center">
-        <div className="w-16 h-16 bg-white rounded-2xl shadow-sm p-3 mb-4 animate-pulse">
-           {/* eslint-disable-next-line @next/next/no-img-element */}
-           <img src="/logo.png" alt="Loading" className="w-full h-full object-contain opacity-50" />
+      <div
+        className="min-h-screen flex flex-col items-center justify-center p-4 bg-[#0B0F19] text-slate-300"
+        style={{ colorScheme: 'dark' }}
+      >
+        <div className="flex flex-col items-center gap-3.5">
+          <span className="w-10 h-10 rounded-lg p-1.5 flex items-center justify-center bg-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.png"
+              alt="SizeSnap"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-contain"
+            />
+          </span>
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-400">
+            <span className="w-3.5 h-3.5 rounded-full border-2 border-white/20 border-t-white animate-spin" />
+            <span>Verifying session...</span>
+          </div>
         </div>
-        <div className="text-gray-500 font-medium">Verifying access...</div>
       </div>
     );
   }

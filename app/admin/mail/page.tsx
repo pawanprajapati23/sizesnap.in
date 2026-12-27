@@ -15,9 +15,10 @@ import {
   RotateCcw,
   Pencil,
   ChevronRight,
+  ChevronUp,
+  ChevronDown,
   Clock,
   Paperclip,
-  Star,
   Loader2,
   Download,
   FileText,
@@ -70,11 +71,13 @@ function formatFileSize(bytes?: number): string {
 
 function getFileIcon(filename: string) {
   const ext = filename.split('.').pop()?.toLowerCase() || '';
-  if (ext === 'pdf') return <FileText className="w-4 h-4 text-rose-500" />;
-  if (['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg'].includes(ext)) return <ImageIcon className="w-4 h-4 text-indigo-500" />;
-  if (['zip', 'rar', 'tar', 'gz', '7z'].includes(ext)) return <Archive className="w-4 h-4 text-amber-500" />;
-  if (['doc', 'docx'].includes(ext)) return <FileText className="w-4 h-4 text-blue-500" />;
-  return <Paperclip className="w-4 h-4 text-slate-500" />;
+  if (ext === 'pdf') return <FileText className="w-4 h-4 text-rose-400" />;
+  if (['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg'].includes(ext))
+    return <ImageIcon className="w-4 h-4 text-[#818CF8]" />;
+  if (['zip', 'rar', 'tar', 'gz', '7z'].includes(ext))
+    return <Archive className="w-4 h-4 text-amber-400" />;
+  if (['doc', 'docx'].includes(ext)) return <FileText className="w-4 h-4 text-sky-400" />;
+  return <Paperclip className="w-4 h-4 text-slate-400" />;
 }
 
 function getInitials(emailOrName: string): string {
@@ -86,14 +89,14 @@ function getInitials(emailOrName: string): string {
 
 function getAvatarColor(str: string): string {
   const colors = [
-    'bg-violet-500',
-    'bg-blue-500',
-    'bg-emerald-500',
-    'bg-orange-500',
-    'bg-rose-500',
-    'bg-indigo-500',
-    'bg-teal-500',
-    'bg-amber-500',
+    'bg-violet-500/80',
+    'bg-sky-500/80',
+    'bg-emerald-500/80',
+    'bg-amber-500/80',
+    'bg-rose-500/80',
+    'bg-indigo-500/80',
+    'bg-teal-500/80',
+    'bg-slate-600',
   ];
   let hash = 0;
   for (let i = 0; i < str.length; i++) hash = str.charCodeAt(i) + ((hash << 5) - hash);
@@ -106,7 +109,12 @@ function formatTime(dateStr: string): string {
   const now = new Date();
   const diff = now.getTime() - date.getTime();
   const days = Math.floor(diff / 86400000);
-  if (days === 0) return date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+  if (days === 0)
+    return date.toLocaleTimeString('en-IN', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    });
   if (days === 1) return 'Yesterday';
   if (days < 7) return date.toLocaleDateString('en-IN', { weekday: 'short' });
   return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
@@ -115,8 +123,13 @@ function formatTime(dateStr: string): string {
 function formatFullDate(dateStr: string): string {
   if (!dateStr) return '';
   return new Date(dateStr).toLocaleString('en-IN', {
-    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
-    hour: '2-digit', minute: '2-digit', hour12: true,
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
   });
 }
 
@@ -166,31 +179,40 @@ export default function MailPage() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'mark_read', threadId: thread.id }),
         }).catch(() => {});
-        setThreads((prev) => prev.map((t) => t.id === thread.id ? { ...t, read: true } : t));
+        setThreads((prev) => prev.map((t) => (t.id === thread.id ? { ...t, read: true } : t)));
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
     } finally {
       setLoadingMessages(false);
     }
   }, []);
 
-  const loadThreads = useCallback(async (folder: Folder) => {
-    setLoadingList(true);
-    try {
-      const res = await fetch(`/api/admin/email/threads?folder=${folder}`);
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || 'Failed to load');
-      const list: ThreadSummary[] = json.threads || [];
-      setThreads(list);
-      if (list.length > 0) await loadThread(list[0]);
-      else { setSelectedThread(null); setThreadMessages([]); }
-    } catch (err: any) {
-      setAlert({ type: 'error', text: err.message || 'Error loading emails' });
-    } finally {
-      setLoadingList(false);
-    }
-  }, [loadThread]);
+  const loadThreads = useCallback(
+    async (folder: Folder) => {
+      setLoadingList(true);
+      try {
+        const res = await fetch(`/api/admin/email/threads?folder=${folder}`);
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.error || 'Failed to load');
+        const list: ThreadSummary[] = json.threads || [];
+        setThreads(list);
+        if (list.length > 0) await loadThread(list[0]);
+        else {
+          setSelectedThread(null);
+          setThreadMessages([]);
+        }
+      } catch (err: unknown) {
+        setAlert({
+          type: 'error',
+          text: err instanceof Error ? err.message : 'Error loading emails',
+        });
+      } finally {
+        setLoadingList(false);
+      }
+    },
+    [loadThread]
+  );
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -248,27 +270,43 @@ export default function MailPage() {
       if (!res.ok) throw new Error(json.error);
       setAlert({ type: 'success', text: `Email sent to ${composeTo}!` });
       setComposeOpen(false);
-      setComposeTo(''); setComposeSubject(''); setComposeBody(''); setComposeAttachments([]); setInReplyTo(undefined);
+      setComposeTo('');
+      setComposeSubject('');
+      setComposeBody('');
+      setComposeAttachments([]);
+      setInReplyTo(undefined);
       if (activeFolder === 'sent') {
         loadThreads('sent');
         setTimeout(() => loadThreads('sent'), 1000);
       }
-    } catch (err: any) {
-      setAlert({ type: 'error', text: err.message || 'Failed to send' });
+    } catch (err: unknown) {
+      setAlert({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Failed to send',
+      });
     } finally {
       setSending(false);
     }
   };
 
   const openReply = (thread: ThreadSummary, lastMsg?: ThreadEmailMessage) => {
-    const sub = (thread.subject || '').startsWith('Re:') ? thread.subject || '' : `Re: ${thread.subject || ''}`;
-    const replyTarget = activeFolder === 'sent'
-      ? (thread.to?.[0] || lastMsg?.to?.[0] || '')
-      : (lastMsg?.from || thread.from || '');
+    const sub = (thread.subject || '').startsWith('Re:')
+      ? thread.subject || ''
+      : `Re: ${thread.subject || ''}`;
+    const replyTarget =
+      activeFolder === 'sent'
+        ? thread.to?.[0] || lastMsg?.to?.[0] || ''
+        : lastMsg?.from || thread.from || '';
     setComposeTo(replyTarget);
     setComposeSubject(sub);
     setInReplyTo(lastMsg?.message_id || thread.id);
-    setComposeBody(`\n\n--- Original Message ---\nFrom: ${lastMsg?.from || thread.from}\nTo: ${(lastMsg?.to || thread.to)?.join(', ')}\nDate: ${formatFullDate(lastMsg?.received_at || thread.received_at)}\n\n${lastMsg?.text || ''}`);
+    setComposeBody(
+      `\n\n--- Original Message ---\nFrom: ${lastMsg?.from || thread.from}\nTo: ${(
+        lastMsg?.to || thread.to
+      )?.join(', ')}\nDate: ${formatFullDate(lastMsg?.received_at || thread.received_at)}\n\n${
+        lastMsg?.text || ''
+      }`
+    );
     setComposeOpen(true);
     setComposeMinimized(false);
   };
@@ -284,11 +322,16 @@ export default function MailPage() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error);
       setThreads((prev) => prev.filter((t) => t.id !== threadId));
-      if (selectedThread?.id === threadId) { setSelectedThread(null); setThreadMessages([]); }
+      if (selectedThread?.id === threadId) {
+        setSelectedThread(null);
+        setThreadMessages([]);
+      }
       setAlert({ type: 'success', text: 'Moved to trash.' });
-    } catch (err: any) {
-      setAlert({ type: 'error', text: err.message });
-    } finally { setActionLoadingId(null); }
+    } catch (err: unknown) {
+      setAlert({ type: 'error', text: err instanceof Error ? err.message : 'Failed to move' });
+    } finally {
+      setActionLoadingId(null);
+    }
   };
 
   const handleRestore = async (threadId: string) => {
@@ -302,11 +345,16 @@ export default function MailPage() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error);
       setThreads((prev) => prev.filter((t) => t.id !== threadId));
-      if (selectedThread?.id === threadId) { setSelectedThread(null); setThreadMessages([]); }
+      if (selectedThread?.id === threadId) {
+        setSelectedThread(null);
+        setThreadMessages([]);
+      }
       setAlert({ type: 'success', text: 'Restored to inbox.' });
-    } catch (err: any) {
-      setAlert({ type: 'error', text: err.message });
-    } finally { setActionLoadingId(null); }
+    } catch (err: unknown) {
+      setAlert({ type: 'error', text: err instanceof Error ? err.message : 'Failed to restore' });
+    } finally {
+      setActionLoadingId(null);
+    }
   };
 
   const handleDeleteForever = async (threadId: string) => {
@@ -320,57 +368,79 @@ export default function MailPage() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error);
       setThreads((prev) => prev.filter((t) => t.id !== threadId));
-      if (selectedThread?.id === threadId) { setSelectedThread(null); setThreadMessages([]); }
+      if (selectedThread?.id === threadId) {
+        setSelectedThread(null);
+        setThreadMessages([]);
+      }
       setAlert({ type: 'success', text: 'Deleted permanently.' });
-    } catch (err: any) {
-      setAlert({ type: 'error', text: err.message });
-    } finally { setActionLoadingId(null); }
+    } catch (err: unknown) {
+      setAlert({ type: 'error', text: err instanceof Error ? err.message : 'Failed to delete' });
+    } finally {
+      setActionLoadingId(null);
+    }
   };
 
   return (
-    <div className="flex flex-col h-full" style={{ colorScheme: 'light', backgroundColor: '#F8FAFC', color: '#0f172a' }}>
+    <div className="flex flex-col h-full">
       {/* Alert Toast */}
       {alert && (
-        <div className={`fixed top-4 right-4 z-[60] flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium animate-in slide-in-from-top-2 duration-200 ${
-          alert.type === 'success'
-            ? 'bg-white border-emerald-200 text-emerald-800'
-            : 'bg-white border-rose-200 text-rose-800'
-        }`}>
-          {alert.type === 'success'
-            ? <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-            : <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />}
+        <div
+          className={`fixed top-18 right-5 z-[60] flex items-center gap-3 px-4 py-3 rounded-xl border text-xs font-medium bg-[#111622] ${
+            alert.type === 'success'
+              ? 'border-emerald-500/30 text-emerald-300'
+              : 'border-rose-500/30 text-rose-300'
+          }`}
+        >
+          {alert.type === 'success' ? (
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          ) : (
+            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+          )}
           <span>{alert.text}</span>
-          <button onClick={() => setAlert(null)} className="ml-2 text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button
+            type="button"
+            onClick={() => setAlert(null)}
+            className="ml-2 text-slate-500 hover:text-white cursor-pointer"
+          >
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
 
       {/* Top Header */}
-      <div className="flex items-center justify-between mb-5">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-600 shadow-sm">
-            <Mail className="w-5 h-5 text-white" />
-          </div>
-          <div>
-            <h1 className="text-lg font-bold text-slate-900 leading-tight">Email Webmail</h1>
-            <p className="text-xs text-slate-500 leading-none mt-0.5">{SENDER_NAME} &lt;{SENDER_EMAIL}&gt;</p>
-          </div>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-white/[0.08]">
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Email Webmail</h1>
+          <p className="text-xs font-mono text-slate-400 mt-1">
+            {SENDER_NAME} &lt;{SENDER_EMAIL}&gt;
+          </p>
         </div>
 
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={() => loadThreads(activeFolder)}
             disabled={loadingList}
-            className="p-2 rounded-lg text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-white/[0.12] bg-[#111622] hover:bg-white/[0.06] text-xs font-semibold text-slate-200 transition-colors cursor-pointer disabled:opacity-50"
             title="Refresh"
           >
-            <RefreshCw className={`w-4 h-4 ${loadingList ? 'animate-spin text-indigo-500' : ''}`} />
+            <RefreshCw
+              className={`w-3.5 h-3.5 ${loadingList ? 'animate-spin text-white' : 'text-slate-400'}`}
+            />
+            <span>Refresh</span>
           </button>
 
           <button
-            onClick={() => { setComposeTo(''); setComposeSubject(''); setComposeBody(''); setInReplyTo(undefined); setComposeOpen(true); setComposeMinimized(false); }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
+            type="button"
+            onClick={() => {
+              setComposeTo('');
+              setComposeSubject('');
+              setComposeBody('');
+              setInReplyTo(undefined);
+              setComposeOpen(true);
+              setComposeMinimized(false);
+            }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white hover:bg-slate-200 text-[#0B0F19] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
           >
             <Pencil className="w-3.5 h-3.5" />
             <span>Compose</span>
@@ -379,29 +449,34 @@ export default function MailPage() {
       </div>
 
       {/* Main 3-column layout */}
-      <div className="flex gap-0 flex-1 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden" style={{ minHeight: '600px', height: 'calc(100vh - 180px)', backgroundColor: 'white', borderColor: '#e2e8f0', colorScheme: 'light' }}>
-
+      <div
+        className="flex flex-col md:flex-row flex-1 bg-[#111622] rounded-xl border border-white/[0.08] overflow-hidden"
+        style={{ minHeight: '600px', height: 'calc(100vh - 200px)' }}
+      >
         {/* Column 1: Folder Sidebar */}
-        <div className="w-44 shrink-0 border-r border-slate-100 flex flex-col py-3 px-2 bg-slate-50/50" style={{ backgroundColor: '#f8fafc', borderColor: '#f1f5f9' }}>
-          <div className="space-y-0.5">
+        <div className="w-full md:w-44 shrink-0 border-b md:border-b-0 md:border-r border-white/[0.08] flex md:flex-col justify-between py-3 px-2.5 bg-[#070A11]">
+          <div className="flex md:flex-col gap-1 flex-1">
             {FOLDERS.map((folder) => {
               const isActive = activeFolder === folder.id;
               return (
                 <button
                   key={folder.id}
+                  type="button"
                   onClick={() => setActiveFolder(folder.id)}
-                  className={`w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-all cursor-pointer ${
+                  className={`flex-1 md:flex-none md:w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-indigo-50 text-indigo-700'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                      ? 'bg-white/[0.1] text-white border border-white/[0.1]'
+                      : 'text-slate-400 hover:bg-white/[0.05] hover:text-slate-100 border border-transparent'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className={isActive ? 'text-indigo-600' : 'text-slate-400'}>{folder.icon}</span>
+                    <span className={isActive ? 'text-white' : 'text-slate-500'}>
+                      {folder.icon}
+                    </span>
                     <span>{folder.label}</span>
                   </div>
                   {folder.id === 'inbox' && unreadCount > 0 && (
-                    <span className="text-[11px] font-bold bg-indigo-600 text-white rounded-full w-5 h-5 flex items-center justify-center shrink-0">
+                    <span className="text-[10px] font-mono font-bold bg-white text-[#0B0F19] rounded-md px-1.5 py-0.5 tabular-nums shrink-0">
                       {unreadCount > 9 ? '9+' : unreadCount}
                     </span>
                   )}
@@ -410,34 +485,38 @@ export default function MailPage() {
             })}
           </div>
 
-          <div className="mt-auto px-3 pb-2 pt-6 border-t border-slate-100 mt-4">
+          <div className="hidden md:block px-2.5 pt-4 mt-4 border-t border-white/[0.08]">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center shrink-0">
-                <span className="text-white text-[10px] font-bold">PP</span>
+              <div className="w-7 h-7 rounded-md bg-white/[0.08] border border-white/[0.1] flex items-center justify-center shrink-0">
+                <span className="text-slate-200 text-[10px] font-bold">PP</span>
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-slate-900 truncate">Pawan P.</p>
-                <p className="text-[10px] text-slate-400 truncate">Admin</p>
+                <p className="text-xs font-semibold text-white truncate">Pawan P.</p>
+                <p className="text-[10px] text-slate-500 truncate">Admin</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Column 2: Thread List */}
-        <div className="w-72 shrink-0 border-r border-slate-100 flex flex-col">
+        <div className="w-full md:w-72 shrink-0 border-b md:border-b-0 md:border-r border-white/[0.08] flex flex-col bg-[#0B0F19]/60 max-h-72 md:max-h-none">
           {/* Search */}
-          <div className="p-3 border-b border-slate-100">
+          <div className="p-3 border-b border-white/[0.08]">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 placeholder="Search emails..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-8 py-2 text-xs rounded-lg bg-slate-100 border-0 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/30 focus:bg-white transition-all"
+                className="w-full pl-8 pr-8 py-2 text-xs rounded-lg bg-[#070A11] border border-white/[0.1] text-white placeholder:text-slate-500 focus:outline-none focus:border-white/30 focus:ring-2 focus:ring-white/10 transition-colors"
               />
               {searchQuery && (
-                <button onClick={() => setSearchQuery('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white cursor-pointer"
+                >
                   <X className="w-3 h-3" />
                 </button>
               )}
@@ -445,70 +524,98 @@ export default function MailPage() {
           </div>
 
           {/* Thread Count */}
-          <div className="px-4 py-2 flex items-center justify-between border-b border-slate-50">
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">{activeFolder}</span>
-            <span className="text-[11px] text-slate-400">{filteredThreads.length}</span>
+          <div className="px-4 py-2 flex items-center justify-between border-b border-white/[0.06] bg-[#070A11]/40">
+            <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-[0.08em]">
+              {activeFolder}
+            </span>
+            <span className="text-[11px] font-mono text-slate-400 tabular-nums">
+              {filteredThreads.length}
+            </span>
           </div>
 
           {/* Thread List */}
           <div className="flex-1 overflow-y-auto">
             {loadingList ? (
               <div className="flex flex-col items-center justify-center h-48 gap-2">
-                <Loader2 className="w-5 h-5 animate-spin text-indigo-400" />
-                <span className="text-xs text-slate-400">Loading...</span>
+                <Loader2 className="w-5 h-5 animate-spin text-[#818CF8]" />
+                <span className="text-xs text-slate-500">Loading...</span>
               </div>
             ) : filteredThreads.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-48 gap-2 px-4 text-center">
-                <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center">
-                  <Inbox className="w-5 h-5 text-slate-300" />
+                <div className="w-10 h-10 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center">
+                  <Inbox className="w-5 h-5 text-slate-600" />
                 </div>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-500 leading-relaxed">
                   {activeFolder === 'inbox' ? 'Your inbox is empty' : `No emails in ${activeFolder}`}
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-slate-50">
+              <div className="divide-y divide-white/[0.05]">
                 {filteredThreads.map((thread) => {
                   const isSelected = selectedThread?.id === thread.id;
                   const isUnread = !thread.read && thread.folder !== 'sent';
-                  const senderDisplay = activeFolder === 'sent'
-                    ? (thread.to?.[0] || 'Recipient')
-                    : (thread.from?.split('<')[0].trim() || thread.from || 'Unknown');
-                  const avatarKey = activeFolder === 'sent' ? (thread.to?.[0] || 'R') : (thread.from || 'U');
+                  const senderDisplay =
+                    activeFolder === 'sent'
+                      ? thread.to?.[0] || 'Recipient'
+                      : thread.from?.split('<')[0].trim() || thread.from || 'Unknown';
+                  const avatarKey =
+                    activeFolder === 'sent' ? thread.to?.[0] || 'R' : thread.from || 'U';
 
                   return (
                     <button
                       key={thread.id}
+                      type="button"
                       onClick={() => loadThread(thread)}
-                      className={`w-full text-left px-4 py-3.5 transition-all group ${
+                      className={`w-full text-left px-4 py-3.5 transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-indigo-50 border-l-2 border-indigo-500'
-                          : 'hover:bg-slate-50 border-l-2 border-transparent'
+                          ? 'bg-white/[0.08] shadow-[inset_2px_0_0_0_#818CF8]'
+                          : 'hover:bg-white/[0.04]'
                       }`}
                     >
                       <div className="flex items-start gap-2.5">
-                        {/* Avatar */}
-                        <div className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-white text-xs font-bold ${getAvatarColor(avatarKey)}`}>
+                        <div
+                          className={`w-8 h-8 rounded-md shrink-0 flex items-center justify-center text-white text-[11px] font-bold ${getAvatarColor(
+                            avatarKey
+                          )}`}
+                        >
                           {getInitials(senderDisplay)}
                         </div>
 
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-1 mb-0.5">
-                            <span className={`text-xs truncate ${isUnread ? 'font-bold text-slate-900' : 'font-medium text-slate-700'}`}>
+                            <span
+                              className={`text-xs truncate ${
+                                isUnread ? 'font-bold text-white' : 'font-medium text-slate-300'
+                              }`}
+                            >
                               {senderDisplay}
                             </span>
-                            <span className="text-[11px] text-slate-400 shrink-0 tabular-nums">{formatTime(thread.received_at)}</span>
+                            <span className="text-[10px] font-mono text-slate-500 shrink-0 tabular-nums">
+                              {formatTime(thread.received_at)}
+                            </span>
                           </div>
 
-                          <p className={`text-xs truncate mb-1 ${isUnread ? 'font-semibold text-slate-900' : 'text-slate-700'}`}>
+                          <p
+                            className={`text-xs truncate mb-1 ${
+                              isUnread ? 'font-semibold text-slate-100' : 'text-slate-400'
+                            }`}
+                          >
                             {thread.subject || '(No Subject)'}
                           </p>
 
                           <div className="flex items-center gap-1.5">
-                            {isUnread && <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />}
-                            {thread.has_attachment && <Paperclip className="w-3 h-3 text-slate-300 shrink-0" />}
+                            {isUnread && (
+                              <span className="text-[10px] font-semibold text-[#818CF8]">
+                                Unread
+                              </span>
+                            )}
+                            {thread.has_attachment && (
+                              <Paperclip className="w-3 h-3 text-slate-500 shrink-0" />
+                            )}
                             {thread.email_count > 1 && (
-                              <span className="text-[10px] text-slate-400 font-mono">{thread.email_count}</span>
+                              <span className="text-[10px] text-slate-500 font-mono tabular-nums">
+                                {thread.email_count} msgs
+                              </span>
                             )}
                           </div>
                         </div>
@@ -522,19 +629,19 @@ export default function MailPage() {
         </div>
 
         {/* Column 3: Email Viewer */}
-        <div className="flex-1 flex flex-col min-w-0">
+        <div className="flex-1 flex flex-col min-w-0 bg-[#111622]">
           {selectedThread ? (
             <>
               {/* Email Header */}
-              <div className="px-6 py-4 border-b border-slate-100 shrink-0">
-                <div className="flex items-start justify-between gap-4 mb-3">
-                  <div className="flex items-center gap-2 flex-1 min-w-0 flex-wrap">
-                    <h2 className="text-base font-bold text-slate-900 leading-snug">
+              <div className="px-6 py-4 border-b border-white/[0.08] bg-[#070A11]/30 shrink-0">
+                <div className="flex flex-wrap items-start justify-between gap-4 mb-3">
+                  <div className="flex items-center gap-2.5 flex-1 min-w-0 flex-wrap">
+                    <h2 className="text-base font-bold text-white leading-snug">
                       {selectedThread.subject || '(No Subject)'}
                     </h2>
                     {selectedThread.has_attachment && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 shrink-0">
-                        <Paperclip className="w-3 h-3 text-slate-400" />
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 shrink-0">
+                        <Paperclip className="w-3 h-3" />
                         <span>Attachment</span>
                       </span>
                     )}
@@ -543,8 +650,11 @@ export default function MailPage() {
                   {/* Action buttons */}
                   <div className="flex items-center gap-1.5 shrink-0">
                     <button
-                      onClick={() => openReply(selectedThread, threadMessages[threadMessages.length - 1])}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+                      type="button"
+                      onClick={() =>
+                        openReply(selectedThread, threadMessages[threadMessages.length - 1])
+                      }
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] text-xs font-medium text-slate-200 hover:text-white transition-colors cursor-pointer"
                     >
                       <Reply className="w-3.5 h-3.5" />
                       <span>Reply</span>
@@ -553,17 +663,19 @@ export default function MailPage() {
                     {activeFolder === 'trash' ? (
                       <>
                         <button
+                          type="button"
                           disabled={actionLoadingId === selectedThread.id}
                           onClick={() => handleRestore(selectedThread.id)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50 text-xs font-medium text-slate-600 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.12] hover:bg-emerald-500/10 text-xs font-medium text-slate-300 hover:text-emerald-400 hover:border-emerald-500/30 transition-colors cursor-pointer disabled:opacity-50"
                         >
                           <RotateCcw className="w-3.5 h-3.5" />
                           <span>Restore</span>
                         </button>
                         <button
+                          type="button"
                           disabled={actionLoadingId === selectedThread.id}
                           onClick={() => handleDeleteForever(selectedThread.id)}
-                          className="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg hover:bg-rose-500/15 text-slate-400 hover:text-rose-400 transition-colors cursor-pointer disabled:opacity-50"
                           title="Delete forever"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -571,14 +683,17 @@ export default function MailPage() {
                       </>
                     ) : (
                       <button
+                        type="button"
                         disabled={actionLoadingId === selectedThread.id}
                         onClick={() => handleMoveToTrash(selectedThread.id)}
-                        className="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg hover:bg-rose-500/15 text-slate-400 hover:text-rose-400 transition-colors cursor-pointer disabled:opacity-50"
                         title="Move to trash"
                       >
-                        {actionLoadingId === selectedThread.id
-                          ? <Loader2 className="w-4 h-4 animate-spin" />
-                          : <Trash2 className="w-4 h-4" />}
+                        {actionLoadingId === selectedThread.id ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <Trash2 className="w-4 h-4" />
+                        )}
                       </button>
                     )}
                   </div>
@@ -586,17 +701,25 @@ export default function MailPage() {
 
                 {/* Sender / Recipient meta */}
                 <div className="flex items-center gap-2.5">
-                  <div className={`w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0 ${
-                    getAvatarColor(activeFolder === 'sent' ? (selectedThread.to?.[0] || 'R') : (selectedThread.from || 'U'))
-                  }`}>
-                    {getInitials(activeFolder === 'sent' ? (selectedThread.to?.[0] || 'Recipient') : (selectedThread.from || 'Unknown'))}
+                  <div
+                    className={`w-9 h-9 rounded-md flex items-center justify-center text-white text-xs font-bold shrink-0 ${getAvatarColor(
+                      activeFolder === 'sent'
+                        ? selectedThread.to?.[0] || 'R'
+                        : selectedThread.from || 'U'
+                    )}`}
+                  >
+                    {getInitials(
+                      activeFolder === 'sent'
+                        ? selectedThread.to?.[0] || 'Recipient'
+                        : selectedThread.from || 'Unknown'
+                    )}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-sm font-semibold text-slate-900">
+                      <span className="text-sm font-semibold text-white">
                         {activeFolder === 'sent'
                           ? `To: ${selectedThread.to?.join(', ')}`
-                          : (selectedThread.from?.split('<')[0].trim() || selectedThread.from)}
+                          : selectedThread.from?.split('<')[0].trim() || selectedThread.from}
                       </span>
                       {activeFolder !== 'sent' && (
                         <span className="text-xs text-slate-400 font-mono">
@@ -604,11 +727,17 @@ export default function MailPage() {
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                      <span>{activeFolder === 'sent' ? `From: ${selectedThread.from || `${SENDER_NAME} <${SENDER_EMAIL}>`}` : `To: ${selectedThread.to?.join(', ')}`}</span>
-                      <span>·</span>
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+                      <span>
+                        {activeFolder === 'sent'
+                          ? `From: ${selectedThread.from || `${SENDER_NAME} <${SENDER_EMAIL}>`}`
+                          : `To: ${selectedThread.to?.join(', ')}`}
+                      </span>
+                      <span aria-hidden="true">·</span>
                       <Clock className="w-3 h-3" />
-                      <span>{formatFullDate(selectedThread.received_at)}</span>
+                      <span className="font-mono tabular-nums">
+                        {formatFullDate(selectedThread.received_at)}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -618,68 +747,80 @@ export default function MailPage() {
               <div className="flex-1 overflow-y-auto px-6 py-6 space-y-4">
                 {loadingMessages ? (
                   <div className="flex items-center justify-center h-32 gap-2">
-                    <Loader2 className="w-5 h-5 animate-spin text-indigo-400" />
+                    <Loader2 className="w-5 h-5 animate-spin text-[#818CF8]" />
                     <span className="text-sm text-slate-400">Loading...</span>
                   </div>
                 ) : threadMessages.length === 0 ? (
-                  <p className="text-sm text-slate-400 text-center py-8">No message content found.</p>
+                  <p className="text-sm text-slate-500 text-center py-8">
+                    No message content found.
+                  </p>
                 ) : (
                   threadMessages.map((msg, idx) => (
                     <div
                       key={msg.id || idx}
-                      className={`rounded-2xl border p-5 ${
+                      className={`rounded-xl border p-5 ${
                         msg.direction === 'outbound'
-                          ? 'bg-indigo-50/40 border-indigo-100'
-                          : 'bg-white border-slate-200'
+                          ? 'bg-indigo-500/[0.06] border-indigo-500/20'
+                          : 'bg-[#0B0F19] border-white/[0.08]'
                       }`}
                     >
-                      <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-slate-100">
-                        <div className={`w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold shrink-0 ${
-                          msg.direction === 'outbound' ? 'bg-indigo-600' : getAvatarColor(msg.from)
-                        }`}>
-                          {msg.direction === 'outbound' ? getInitials(SENDER_NAME) : getInitials(msg.from)}
+                      <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-white/[0.06]">
+                        <div
+                          className={`w-7 h-7 rounded-md flex items-center justify-center text-white text-[10px] font-bold shrink-0 ${
+                            msg.direction === 'outbound'
+                              ? 'bg-indigo-500/90'
+                              : getAvatarColor(msg.from)
+                          }`}
+                        >
+                          {msg.direction === 'outbound'
+                            ? getInitials(SENDER_NAME)
+                            : getInitials(msg.from)}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <span className="text-xs font-semibold text-slate-900">
-                            {msg.direction === 'outbound' ? SENDER_NAME : msg.from.split('<')[0].trim()}
+                          <span className="text-xs font-semibold text-white">
+                            {msg.direction === 'outbound'
+                              ? SENDER_NAME
+                              : msg.from.split('<')[0].trim()}
                           </span>
-                          <div className="flex items-center gap-1 text-[11px] text-slate-400">
+                          <div className="flex items-center gap-1 text-[11px] text-slate-500 font-mono tabular-nums">
                             <Clock className="w-3 h-3" />
                             <span>{formatFullDate(msg.received_at)}</span>
                           </div>
                         </div>
                         {msg.direction === 'outbound' && (
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-600 font-semibold">Sent</span>
+                          <span className="text-[11px] text-[#818CF8] font-semibold">Sent</span>
                         )}
                       </div>
 
                       {msg.html ? (
                         <iframe
-                          srcDoc={`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light only"><style>*{color-scheme:light only!important;}body{margin:0;padding:8px;font-family:sans-serif;background:#fff!important;color:#1e293b!important;}img{max-width:100%;height:auto;}a{color:#4f46e5;}@media(prefers-color-scheme:dark){body{background:#fff!important;color:#1e293b!important;}}</style></head><body>${msg.html}</body></html>`}
-                          className="w-full border-0 overflow-hidden"
+                          srcDoc={`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light only"><style>*{color-scheme:light only!important;}body{margin:0;padding:14px;font-family:system-ui,-apple-system,sans-serif;background:#fff!important;color:#1e293b!important;line-height:1.5;}img{max-width:100%;height:auto;}a{color:#4f46e5;}@media(prefers-color-scheme:dark){body{background:#fff!important;color:#1e293b!important;}}</style></head><body>${msg.html}</body></html>`}
+                          className="w-full border border-white/[0.1] rounded-lg overflow-hidden bg-white"
                           style={{ minHeight: '200px', height: 'auto', colorScheme: 'light' }}
                           onLoad={(e) => {
                             const iframe = e.currentTarget;
                             if (iframe.contentDocument?.body) {
-                              iframe.style.height = iframe.contentDocument.body.scrollHeight + 32 + 'px';
+                              iframe.style.height =
+                                iframe.contentDocument.body.scrollHeight + 32 + 'px';
                             }
                           }}
                           sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                           title="Email content"
                         />
                       ) : (
-                        <p className="text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
+                        <p className="text-sm text-slate-200 whitespace-pre-wrap leading-relaxed">
                           {msg.text || '(No content)'}
                         </p>
                       )}
 
                       {/* Attachments Section */}
                       {msg.attachments && msg.attachments.length > 0 && (
-                        <div className="mt-4 pt-3.5 border-t border-slate-100">
-                          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-2.5">
-                            <Paperclip className="w-3.5 h-3.5 text-slate-400" />
+                        <div className="mt-4 pt-3.5 border-t border-white/[0.06]">
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-300 mb-2.5">
+                            <Paperclip className="w-3.5 h-3.5 text-slate-500" />
                             <span>
-                              {msg.attachments.length} {msg.attachments.length === 1 ? 'Attachment' : 'Attachments'}
+                              {msg.attachments.length}{' '}
+                              {msg.attachments.length === 1 ? 'Attachment' : 'Attachments'}
                             </span>
                           </div>
 
@@ -687,7 +828,7 @@ export default function MailPage() {
                             {msg.attachments.map((att) => (
                               <div
                                 key={att.id}
-                                className="group flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50/60 transition-all shadow-2xs"
+                                className="group flex items-center justify-between p-2.5 rounded-lg border border-white/[0.1] bg-[#111622] hover:border-white/25 transition-colors"
                               >
                                 <a
                                   href={`/api/admin/email/attachment?emailId=${msg.id}&attachmentId=${att.id}`}
@@ -696,15 +837,15 @@ export default function MailPage() {
                                   className="flex items-center gap-2.5 min-w-0 flex-1 mr-2"
                                   title={`Open ${att.filename}`}
                                 >
-                                  <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center shrink-0 group-hover:bg-indigo-50 transition-colors">
+                                  <div className="w-8 h-8 rounded-md bg-white/[0.05] border border-white/[0.08] flex items-center justify-center shrink-0">
                                     {getFileIcon(att.filename)}
                                   </div>
                                   <div className="min-w-0 flex-1">
-                                    <p className="text-xs font-semibold text-slate-800 truncate group-hover:text-indigo-600 transition-colors">
+                                    <p className="text-xs font-semibold text-white truncate group-hover:text-[#818CF8] transition-colors">
                                       {att.filename}
                                     </p>
                                     {att.size ? (
-                                      <p className="text-[11px] text-slate-400 mt-0.5">
+                                      <p className="text-[11px] font-mono text-slate-500 mt-0.5 tabular-nums">
                                         {formatFileSize(att.size)}
                                       </p>
                                     ) : null}
@@ -716,7 +857,7 @@ export default function MailPage() {
                                     href={`/api/admin/email/attachment?emailId=${msg.id}&attachmentId=${att.id}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
+                                    className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors"
                                     title="View / Open in new tab"
                                   >
                                     <FileText className="w-3.5 h-3.5" />
@@ -724,7 +865,7 @@ export default function MailPage() {
                                   <a
                                     href={`/api/admin/email/attachment?emailId=${msg.id}&attachmentId=${att.id}&download=1`}
                                     download={att.filename}
-                                    className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
+                                    className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors"
                                     title="Download file"
                                   >
                                     <Download className="w-3.5 h-3.5" />
@@ -741,38 +882,53 @@ export default function MailPage() {
               </div>
 
               {/* Quick Reply Bar */}
-              <div className="shrink-0 px-6 py-4 border-t border-slate-100 bg-slate-50/50">
+              <div className="shrink-0 px-6 py-4 border-t border-white/[0.08] bg-[#070A11]/40">
                 <button
-                  onClick={() => openReply(selectedThread, threadMessages[threadMessages.length - 1])}
-                  className="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 hover:shadow-sm transition-all cursor-pointer text-left group"
+                  type="button"
+                  onClick={() =>
+                    openReply(selectedThread, threadMessages[threadMessages.length - 1])
+                  }
+                  className="w-full flex items-center gap-3 px-4 py-3 rounded-lg border border-white/[0.1] bg-[#0B0F19] hover:border-white/25 transition-colors cursor-pointer text-left group"
                 >
-                  <div className="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center shrink-0">
-                    <span className="text-white text-[10px] font-bold">{getInitials(SENDER_NAME)}</span>
+                  <div className="w-7 h-7 rounded-md bg-white/[0.1] flex items-center justify-center shrink-0">
+                    <span className="text-white text-[10px] font-bold">
+                      {getInitials(SENDER_NAME)}
+                    </span>
                   </div>
-                  <span className="text-sm text-slate-400 group-hover:text-slate-500 flex-1">
+                  <span className="text-xs text-slate-400 group-hover:text-slate-200 flex-1 truncate transition-colors">
                     {activeFolder === 'sent'
                       ? `Click to send another email to ${selectedThread.to?.[0] || 'recipient'}...`
                       : `Click to reply to ${selectedThread.from?.split('<')[0].trim() || 'this email'}...`}
                   </span>
-                  <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-indigo-400 transition-colors" />
+                  <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-white transition-colors" />
                 </button>
               </div>
             </>
           ) : (
             <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center p-12">
-              <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center">
-                <Mail className="w-8 h-8 text-slate-300" />
+              <div className="w-14 h-14 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center">
+                <Mail className="w-7 h-7 text-slate-600" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-slate-700">No email selected</p>
-                <p className="text-xs text-slate-400 mt-1">Select an email from the list to read it</p>
+                <p className="text-sm font-semibold text-white">No email selected</p>
+                <p className="text-xs text-slate-500 mt-1">
+                  Select an email from the list to read it
+                </p>
               </div>
               <button
-                onClick={() => { setComposeTo(''); setComposeSubject(''); setComposeBody(''); setInReplyTo(undefined); setComposeOpen(true); setComposeMinimized(false); }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-medium transition-colors cursor-pointer"
+                type="button"
+                onClick={() => {
+                  setComposeTo('');
+                  setComposeSubject('');
+                  setComposeBody('');
+                  setInReplyTo(undefined);
+                  setComposeOpen(true);
+                  setComposeMinimized(false);
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white hover:bg-slate-200 text-[#0B0F19] text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Pencil className="w-3.5 h-3.5" />
-                Compose a new email
+                <span>Compose new email</span>
               </button>
             </div>
           )}
@@ -782,34 +938,51 @@ export default function MailPage() {
       {/* Compose Floating Window */}
       {composeOpen && (
         <div
-          className="fixed bottom-6 right-6 z-50 w-[540px] max-w-[calc(100vw-24px)] rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col bg-white animate-in slide-in-from-bottom-4 duration-200"
-          style={{ maxHeight: composeMinimized ? '52px' : '560px' }}
+          className="fixed bottom-6 right-6 z-50 w-[540px] max-w-[calc(100vw-24px)] rounded-xl border border-white/[0.15] overflow-hidden flex flex-col bg-[#111622] shadow-2xl"
+          style={{ maxHeight: composeMinimized ? '48px' : '560px' }}
         >
           {/* Compose Header */}
-          <div className="flex items-center justify-between px-4 py-3 bg-slate-900 cursor-pointer" onClick={() => setComposeMinimized(!composeMinimized)}>
-            <div className="flex items-center gap-2">
-              <Pencil className="w-3.5 h-3.5 text-slate-400" />
-              <span className="text-sm font-semibold text-white">
+          <div
+            className="flex items-center justify-between px-4 py-3 bg-[#070A11] border-b border-white/[0.08] cursor-pointer"
+            onClick={() => setComposeMinimized(!composeMinimized)}
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <Pencil className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <span className="text-xs font-semibold text-white">
                 {inReplyTo ? 'Reply' : 'New Message'}
               </span>
               {composeMinimized && composeSubject && (
-                <span className="text-xs text-slate-400 truncate max-w-48 ml-1">— {composeSubject}</span>
+                <span className="text-xs text-slate-400 truncate max-w-48 ml-1">
+                  — {composeSubject}
+                </span>
               )}
             </div>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 shrink-0">
               <button
                 type="button"
-                onClick={(e) => { e.stopPropagation(); setComposeMinimized(!composeMinimized); }}
-                className="p-1 rounded hover:bg-slate-700 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setComposeMinimized(!composeMinimized);
+                }}
+                className="p-1 rounded hover:bg-white/[0.1] text-slate-400 hover:text-white transition-colors cursor-pointer"
+                aria-label={composeMinimized ? 'Expand compose window' : 'Minimize compose window'}
               >
-                <span className="text-sm font-bold leading-none">{composeMinimized ? '⬆' : '⬇'}</span>
+                {composeMinimized ? (
+                  <ChevronUp className="w-4 h-4" />
+                ) : (
+                  <ChevronDown className="w-4 h-4" />
+                )}
               </button>
               <button
                 type="button"
-                onClick={(e) => { e.stopPropagation(); setComposeOpen(false); }}
-                className="p-1 rounded hover:bg-slate-700 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setComposeOpen(false);
+                }}
+                className="p-1 rounded hover:bg-white/[0.1] text-slate-400 hover:text-white transition-colors cursor-pointer"
+                aria-label="Close compose window"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -817,34 +990,36 @@ export default function MailPage() {
           {!composeMinimized && (
             <form onSubmit={handleSend} className="flex-1 flex flex-col overflow-hidden">
               {/* From (readonly) */}
-              <div className="px-4 py-2.5 border-b border-slate-100 flex items-center gap-3">
-                <span className="text-xs text-slate-400 w-10 shrink-0">From</span>
-                <span className="text-xs text-slate-700 font-medium">{SENDER_NAME} &lt;{SENDER_EMAIL}&gt;</span>
+              <div className="px-4 py-2.5 border-b border-white/[0.06] flex items-center gap-3">
+                <span className="text-xs text-slate-500 w-10 shrink-0">From</span>
+                <span className="text-xs font-mono text-slate-300 font-medium truncate">
+                  {SENDER_NAME} &lt;{SENDER_EMAIL}&gt;
+                </span>
               </div>
 
               {/* To */}
-              <div className="px-4 py-2.5 border-b border-slate-100 flex items-center gap-3">
-                <label className="text-xs text-slate-400 w-10 shrink-0">To</label>
+              <div className="px-4 py-2.5 border-b border-white/[0.06] flex items-center gap-3">
+                <label className="text-xs text-slate-500 w-10 shrink-0">To</label>
                 <input
                   type="email"
                   required
                   placeholder="recipient@example.com"
                   value={composeTo}
                   onChange={(e) => setComposeTo(e.target.value)}
-                  className="flex-1 text-sm text-slate-900 bg-transparent border-0 outline-none placeholder:text-slate-300 font-medium"
+                  className="flex-1 text-xs text-white bg-transparent border-0 outline-none placeholder:text-slate-600 font-medium"
                 />
               </div>
 
               {/* Subject */}
-              <div className="px-4 py-2.5 border-b border-slate-100 flex items-center gap-3">
-                <label className="text-xs text-slate-400 w-10 shrink-0">Sub</label>
+              <div className="px-4 py-2.5 border-b border-white/[0.06] flex items-center gap-3">
+                <label className="text-xs text-slate-500 w-10 shrink-0">Sub</label>
                 <input
                   type="text"
                   required
                   placeholder="Subject..."
                   value={composeSubject}
                   onChange={(e) => setComposeSubject(e.target.value)}
-                  className="flex-1 text-sm text-slate-900 bg-transparent border-0 outline-none placeholder:text-slate-300 font-medium"
+                  className="flex-1 text-xs text-white bg-transparent border-0 outline-none placeholder:text-slate-600 font-medium"
                 />
               </div>
 
@@ -854,25 +1029,27 @@ export default function MailPage() {
                 value={composeBody}
                 onChange={(e) => setComposeBody(e.target.value)}
                 placeholder="Write your message here..."
-                className="flex-1 px-4 py-3 text-sm text-slate-800 bg-transparent border-0 outline-none resize-none placeholder:text-slate-300 leading-relaxed"
+                className="flex-1 px-4 py-3 text-sm text-slate-100 bg-[#0B0F19] border-0 outline-none resize-none placeholder:text-slate-600 leading-relaxed"
                 style={{ minHeight: '160px' }}
               />
 
               {/* Attached files preview chips */}
               {composeAttachments.length > 0 && (
-                <div className="px-4 py-2 border-t border-slate-100 bg-slate-50/70 flex flex-wrap gap-2 max-h-28 overflow-y-auto">
+                <div className="px-4 py-2.5 border-t border-white/[0.08] bg-[#070A11]/60 flex flex-wrap gap-2 max-h-28 overflow-y-auto">
                   {composeAttachments.map((file, idx) => (
                     <div
                       key={`${file.name}-${idx}`}
-                      className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700 max-w-[230px]"
+                      className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-white/[0.12] bg-[#111622] text-xs text-slate-200 max-w-[230px]"
                     >
                       {getFileIcon(file.name)}
                       <span className="truncate font-medium">{file.name}</span>
-                      <span className="text-[10px] text-slate-400 shrink-0">({formatFileSize(file.size)})</span>
+                      <span className="text-[10px] font-mono text-slate-500 shrink-0 tabular-nums">
+                        ({formatFileSize(file.size)})
+                      </span>
                       <button
                         type="button"
                         onClick={() => removeComposeAttachment(idx)}
-                        className="text-slate-400 hover:text-rose-600 cursor-pointer shrink-0"
+                        className="text-slate-500 hover:text-rose-400 cursor-pointer shrink-0"
                         title="Remove attachment"
                       >
                         <X className="w-3.5 h-3.5" />
@@ -893,21 +1070,24 @@ export default function MailPage() {
               />
 
               {/* Footer */}
-              <div className="px-4 py-3 border-t border-slate-100 flex items-center justify-between gap-3">
+              <div className="px-4 py-3 border-t border-white/[0.08] bg-[#070A11] flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 text-xs font-medium text-slate-600 hover:text-indigo-700 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.12] hover:bg-white/[0.06] text-xs font-medium text-slate-300 hover:text-white transition-colors cursor-pointer"
                     title="Attach PDF, image, or document (max 4 MB)"
                   >
                     <Paperclip className="w-3.5 h-3.5" />
-                    <span>Attach File / PDF</span>
+                    <span>Attach File</span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => { setComposeOpen(false); setComposeAttachments([]); }}
-                    className="text-xs text-slate-400 hover:text-slate-600 cursor-pointer px-2"
+                    onClick={() => {
+                      setComposeOpen(false);
+                      setComposeAttachments([]);
+                    }}
+                    className="text-xs text-slate-500 hover:text-slate-200 cursor-pointer px-2 transition-colors"
                   >
                     Discard
                   </button>
@@ -915,12 +1095,18 @@ export default function MailPage() {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-sm font-semibold transition-colors cursor-pointer shadow-sm"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-white hover:bg-slate-200 disabled:opacity-50 text-[#0B0F19] text-xs font-semibold transition-colors cursor-pointer"
                 >
                   {sending ? (
-                    <><Loader2 className="w-3.5 h-3.5 animate-spin" /><span>Sending...</span></>
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>Sending...</span>
+                    </>
                   ) : (
-                    <><Send className="w-3.5 h-3.5" /><span>Send</span></>
+                    <>
+                      <Send className="w-3.5 h-3.5" />
+                      <span>Send</span>
+                    </>
                   )}
                 </button>
               </div>

@@ -18,7 +18,7 @@ export default function FilterTabs({ active, setActive }: Props) {
   ];
 
   return (
-    <div className="inline-flex p-1 rounded-lg bg-slate-100 border border-slate-200">
+    <div className="inline-flex p-1 rounded-lg bg-[#070A11] border border-white/[0.08]">
       {tabs.map((t) => (
         <button
           key={t.key}
@@ -26,8 +26,8 @@ export default function FilterTabs({ active, setActive }: Props) {
           onClick={() => setActive(t.key)}
           className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
             active === t.key
-              ? 'bg-white text-slate-900 shadow-2xs'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white text-[#0B0F19]'
+              : 'text-slate-400 hover:text-white'
           }`}
         >
           {t.label}

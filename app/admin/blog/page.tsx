@@ -77,12 +77,12 @@ export default function AdminBlogDashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/[0.08]">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
             Blog Content Manager
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-400 mt-1">
             Publish and update SEO articles, exam photo guides, and tutorials
           </p>
         </div>
@@ -95,14 +95,14 @@ export default function AdminBlogDashboard() {
               fetchArticles();
             }}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-200 bg-[#111622] border border-white/[0.12] hover:bg-white/[0.06] rounded-lg transition-colors cursor-pointer disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-white' : 'text-slate-400'}`} />
             <span>Refresh</span>
           </button>
           <Link
             href="/admin/blog/edit/new"
-            className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 bg-white hover:bg-slate-200 text-[#0B0F19] px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>New Article</span>
@@ -111,15 +111,15 @@ export default function AdminBlogDashboard() {
       </div>
 
       {errorMsg && (
-        <div className="flex items-center justify-between p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+        <div className="flex items-center justify-between p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs">
           <span className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0" />
+            <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
             <span>{errorMsg}</span>
           </span>
           <button
             type="button"
             onClick={() => setErrorMsg(null)}
-            className="font-semibold underline cursor-pointer"
+            className="font-semibold underline cursor-pointer text-rose-200 hover:text-white"
           >
             Dismiss
           </button>
@@ -128,36 +128,36 @@ export default function AdminBlogDashboard() {
 
       {/* Metrics Strip */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white rounded-xl p-4 border border-slate-200">
-          <span className="text-xs font-medium text-slate-500">Published</span>
-          <div className="font-mono text-2xl font-bold text-slate-900 mt-1 tabular-nums">
+        <div className="bg-[#111622] rounded-xl p-5 border border-white/[0.08]">
+          <span className="text-xs font-medium text-slate-400">Published</span>
+          <div className="font-mono text-2xl font-bold text-white mt-1.5 tabular-nums">
             {stats.published}
           </div>
         </div>
-        <div className="bg-white rounded-xl p-4 border border-slate-200">
-          <span className="text-xs font-medium text-slate-500">Drafts</span>
-          <div className="font-mono text-2xl font-bold text-slate-900 mt-1 tabular-nums">
+        <div className="bg-[#111622] rounded-xl p-5 border border-white/[0.08]">
+          <span className="text-xs font-medium text-slate-400">Drafts</span>
+          <div className="font-mono text-2xl font-bold text-white mt-1.5 tabular-nums">
             {stats.drafts}
           </div>
         </div>
-        <div className="bg-white rounded-xl p-4 border border-slate-200">
-          <span className="text-xs font-medium text-slate-500">Scheduled</span>
-          <div className="font-mono text-2xl font-bold text-slate-900 mt-1 tabular-nums">
+        <div className="bg-[#111622] rounded-xl p-5 border border-white/[0.08]">
+          <span className="text-xs font-medium text-slate-400">Scheduled</span>
+          <div className="font-mono text-2xl font-bold text-white mt-1.5 tabular-nums">
             {stats.scheduled}
           </div>
         </div>
-        <div className="bg-white rounded-xl p-4 border border-slate-200">
-          <span className="text-xs font-medium text-slate-500">Needs Verification</span>
-          <div className="font-mono text-2xl font-bold text-amber-600 mt-1 tabular-nums">
+        <div className="bg-[#111622] rounded-xl p-5 border border-white/[0.08]">
+          <span className="text-xs font-medium text-slate-400">Needs Verification</span>
+          <div className="font-mono text-2xl font-bold text-amber-400 mt-1.5 tabular-nums">
             {stats.needsUpdate}
           </div>
         </div>
       </div>
 
       {/* Articles Table */}
-      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-        <div className="p-4 border-b border-slate-200 bg-slate-50/60">
-          <div className="inline-flex p-1 rounded-lg bg-slate-200/70">
+      <div className="bg-[#111622] rounded-xl border border-white/[0.08] overflow-hidden">
+        <div className="p-4 border-b border-white/[0.08] bg-[#070A11]/50">
+          <div className="inline-flex flex-wrap p-1 rounded-lg bg-[#0B0F19] border border-white/[0.08]">
             {(['ALL', 'PUBLISHED', 'DRAFT', 'SCHEDULED'] as const).map((status) => (
               <button
                 key={status}
@@ -165,8 +165,8 @@ export default function AdminBlogDashboard() {
                 onClick={() => setFilter(status)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                   filter === status
-                    ? 'bg-white text-slate-900 shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-[#0B0F19]'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
                 {status === 'ALL'
@@ -183,7 +183,7 @@ export default function AdminBlogDashboard() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200">
+                <tr className="bg-[#070A11]/60 text-slate-400 font-semibold border-b border-white/[0.08]">
                   <th className="px-5 py-3">Title &amp; Metadata</th>
                   <th className="px-4 py-3">Status</th>
                   <th className="px-4 py-3 hidden md:table-cell">Author</th>
@@ -191,19 +191,19 @@ export default function AdminBlogDashboard() {
                   <th className="px-5 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-white/[0.06]">
                 {filteredArticles.map((article) => (
-                  <tr key={article.id} className="hover:bg-slate-50/80 transition-colors">
+                  <tr key={article.id} className="hover:bg-white/[0.03] transition-colors">
                     <td className="px-5 py-3.5">
-                      <div className="font-semibold text-slate-900 truncate max-w-md">
+                      <div className="font-semibold text-white truncate max-w-md">
                         {article.title}
                       </div>
                       <div className="flex items-center gap-2 text-[11px] text-slate-500 mt-0.5">
-                        <span>{article.category}</span>
+                        <span className="font-mono">{article.category}</span>
                         {article.featured && (
                           <>
                             <span aria-hidden="true">·</span>
-                            <span className="text-amber-700 font-medium">Featured</span>
+                            <span className="text-amber-400 font-medium">Featured</span>
                           </>
                         )}
                       </div>
@@ -212,19 +212,19 @@ export default function AdminBlogDashboard() {
                       <span
                         className={
                           article.status === 'PUBLISHED'
-                            ? 'text-emerald-700'
+                            ? 'text-emerald-400'
                             : article.status === 'DRAFT'
-                            ? 'text-slate-500'
-                            : 'text-indigo-600'
+                            ? 'text-slate-400'
+                            : 'text-[#818CF8]'
                         }
                       >
                         {article.status.charAt(0) + article.status.slice(1).toLowerCase()}
                       </span>
                     </td>
-                    <td className="px-4 py-3.5 hidden md:table-cell text-slate-600">
+                    <td className="px-4 py-3.5 hidden md:table-cell text-slate-300">
                       {article.author.name}
                     </td>
-                    <td className="px-4 py-3.5 hidden lg:table-cell font-mono text-slate-500 tabular-nums">
+                    <td className="px-4 py-3.5 hidden lg:table-cell font-mono text-slate-400 tabular-nums">
                       {new Date(article.publishedAt || article.createdAt).toLocaleDateString('en-IN')}
                     </td>
                     <td className="px-5 py-3.5 text-right">
@@ -234,23 +234,23 @@ export default function AdminBlogDashboard() {
                             type="button"
                             disabled={deletingId === article.id}
                             onClick={() => handleDelete(article.id)}
-                            className="px-2.5 py-1 rounded bg-rose-600 text-white font-semibold text-[11px] hover:bg-rose-700 cursor-pointer"
+                            className="px-2.5 py-1 rounded-md bg-rose-500 text-white font-semibold text-[11px] hover:bg-rose-600 cursor-pointer disabled:opacity-50"
                           >
                             {deletingId === article.id ? 'Deleting...' : 'Confirm Delete'}
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
-                            className="px-2 py-1 rounded border border-slate-200 text-slate-600 text-[11px] hover:bg-slate-100 cursor-pointer"
+                            className="px-2.5 py-1 rounded-md border border-white/[0.12] text-slate-300 text-[11px] hover:bg-white/[0.06] cursor-pointer"
                           >
                             Cancel
                           </button>
                         </div>
                       ) : (
-                        <div className="inline-flex items-center justify-end gap-2">
+                        <div className="inline-flex items-center justify-end gap-1.5">
                           <Link
                             href={`/admin/blog/edit/${article.id}`}
-                            className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors"
+                            className="p-1.5 text-slate-400 hover:text-white hover:bg-white/[0.08] rounded-md transition-colors"
                             title="Edit Article"
                           >
                             <PenSquare className="w-4 h-4" />
@@ -259,7 +259,7 @@ export default function AdminBlogDashboard() {
                             <Link
                               href={`/blog/${article.slug}`}
                               target="_blank"
-                              className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors"
+                              className="p-1.5 text-slate-400 hover:text-white hover:bg-white/[0.08] rounded-md transition-colors"
                               title="View Live Article"
                             >
                               <ArrowUpRight className="w-4 h-4" />
@@ -268,7 +268,7 @@ export default function AdminBlogDashboard() {
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(article.id)}
-                            className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded transition-colors cursor-pointer"
+                            className="p-1.5 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 rounded-md transition-colors cursor-pointer"
                             title="Delete Article"
                           >
                             <Trash2 className="w-4 h-4" />

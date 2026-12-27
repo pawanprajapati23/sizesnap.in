@@ -254,14 +254,14 @@ export default function LiveActivityPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-5 border-b border-white/[0.08]">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
             Live Conversion Stream
           </h1>
-          <div className="flex items-center gap-2 text-xs text-slate-500 mt-1 tabular-nums">
+          <div className="flex items-center gap-2 text-xs text-slate-400 mt-1 tabular-nums">
             <span>Real-time document processing &amp; download drop-off diagnostics</span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" className="text-slate-600">·</span>
             <span>Synced {lastRefreshed.toLocaleTimeString()}</span>
           </div>
         </div>
@@ -281,9 +281,9 @@ export default function LiveActivityPage() {
               setLoading(true);
               loadData();
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-200 bg-[#111622] border border-white/[0.12] hover:bg-white/[0.06] rounded-lg transition-colors cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-white' : 'text-slate-400'}`} />
             <span>Refresh</span>
           </button>
 
@@ -292,8 +292,8 @@ export default function LiveActivityPage() {
             onClick={() => setAutoRefresh(!autoRefresh)}
             className={`px-3 py-2 text-xs font-semibold rounded-lg transition-colors border cursor-pointer whitespace-nowrap ${
               autoRefresh
-                ? 'bg-slate-900 text-white border-slate-900'
-                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                ? 'bg-white text-[#0B0F19] border-white hover:bg-slate-200'
+                : 'bg-[#111622] text-slate-300 border-white/[0.12] hover:bg-white/[0.06]'
             }`}
           >
             Auto-Poll (15s): {autoRefresh ? 'Active' : 'Paused'}
@@ -309,17 +309,17 @@ export default function LiveActivityPage() {
             setStatusFilter('all');
             setSelectedToolFilter(null);
           }}
-          className={`text-left p-5 rounded-xl border transition-colors cursor-pointer bg-white ${
+          className={`text-left p-5 rounded-xl border transition-colors cursor-pointer bg-[#111622] ${
             statusFilter === 'all' && !selectedToolFilter
-              ? 'border-slate-900 ring-1 ring-slate-900'
-              : 'border-slate-200 hover:border-slate-300'
+              ? 'border-white/50 bg-white/[0.06]'
+              : 'border-white/[0.08] hover:border-white/[0.18]'
           }`}
         >
-          <span className="text-xs font-medium text-slate-500">Total Processed</span>
-          <div className="font-mono text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5 tabular-nums">
+          <span className="text-xs font-medium text-slate-400">Total Processed</span>
+          <div className="font-mono text-2xl sm:text-3xl font-bold text-white mt-2 tabular-nums tracking-tight">
             {totalUses.toLocaleString()}
           </div>
-          <div className="text-xs text-slate-400 mt-1">All sessions in {activeRange}</div>
+          <div className="text-xs text-slate-500 mt-1">All sessions in {activeRange}</div>
         </button>
 
         <button
@@ -327,33 +327,33 @@ export default function LiveActivityPage() {
           onClick={() =>
             setStatusFilter(statusFilter === 'ready_to_download' ? 'all' : 'ready_to_download')
           }
-          className={`text-left p-5 rounded-xl border transition-colors cursor-pointer bg-white ${
+          className={`text-left p-5 rounded-xl border transition-colors cursor-pointer bg-[#111622] ${
             statusFilter === 'ready_to_download'
-              ? 'border-amber-600 ring-1 ring-amber-600'
-              : 'border-slate-200 hover:border-slate-300'
+              ? 'border-amber-400/60 bg-amber-500/[0.08]'
+              : 'border-white/[0.08] hover:border-white/[0.18]'
           }`}
         >
-          <span className="text-xs font-medium text-slate-500">Pending Download</span>
-          <div className="font-mono text-2xl sm:text-3xl font-bold text-amber-600 mt-1.5 tabular-nums">
+          <span className="text-xs font-medium text-slate-400">Pending Download</span>
+          <div className="font-mono text-2xl sm:text-3xl font-bold text-amber-400 mt-2 tabular-nums tracking-tight">
             {readyToDownloadCount.toLocaleString()}
           </div>
-          <div className="text-xs text-slate-400 mt-1">Processed but not saved yet</div>
+          <div className="text-xs text-slate-500 mt-1">Processed but not saved yet</div>
         </button>
 
         <button
           type="button"
           onClick={() => setStatusFilter(statusFilter === 'downloaded' ? 'all' : 'downloaded')}
-          className={`text-left p-5 rounded-xl border transition-colors cursor-pointer bg-white ${
+          className={`text-left p-5 rounded-xl border transition-colors cursor-pointer bg-[#111622] ${
             statusFilter === 'downloaded'
-              ? 'border-emerald-700 ring-1 ring-emerald-700'
-              : 'border-slate-200 hover:border-slate-300'
+              ? 'border-emerald-400/60 bg-emerald-500/[0.08]'
+              : 'border-white/[0.08] hover:border-white/[0.18]'
           }`}
         >
-          <span className="text-xs font-medium text-slate-500">Downloaded</span>
-          <div className="font-mono text-2xl sm:text-3xl font-bold text-emerald-700 mt-1.5 tabular-nums">
+          <span className="text-xs font-medium text-slate-400">Downloaded</span>
+          <div className="font-mono text-2xl sm:text-3xl font-bold text-emerald-400 mt-2 tabular-nums tracking-tight">
             {totalDownloads.toLocaleString()}
           </div>
-          <div className="text-xs text-slate-400 mt-1 tabular-nums">
+          <div className="text-xs text-slate-500 mt-1 tabular-nums">
             {downloadedSessionsCount} verified in live log
           </div>
         </button>
@@ -361,21 +361,21 @@ export default function LiveActivityPage() {
         <button
           type="button"
           onClick={() => setStatusFilter(statusFilter === 'error' ? 'all' : 'error')}
-          className={`text-left p-5 rounded-xl border transition-colors cursor-pointer bg-white ${
+          className={`text-left p-5 rounded-xl border transition-colors cursor-pointer bg-[#111622] ${
             statusFilter === 'error'
-              ? 'border-rose-600 ring-1 ring-rose-600'
-              : 'border-slate-200 hover:border-slate-300'
+              ? 'border-rose-400/60 bg-rose-500/[0.08]'
+              : 'border-white/[0.08] hover:border-white/[0.18]'
           }`}
         >
-          <span className="text-xs font-medium text-slate-500">Failed Runs</span>
+          <span className="text-xs font-medium text-slate-400">Failed Runs</span>
           <div
-            className={`font-mono text-2xl sm:text-3xl font-bold mt-1.5 tabular-nums ${
-              totalErrors > 0 ? 'text-rose-600' : 'text-slate-900'
+            className={`font-mono text-2xl sm:text-3xl font-bold mt-2 tabular-nums tracking-tight ${
+              totalErrors > 0 ? 'text-rose-400' : 'text-white'
             }`}
           >
             {totalErrors}
           </div>
-          <div className="text-xs text-slate-400 mt-1">
+          <div className="text-xs text-slate-500 mt-1">
             {totalErrors === 0 ? 'Zero client errors' : 'Click to inspect failures'}
           </div>
         </button>
@@ -383,12 +383,12 @@ export default function LiveActivityPage() {
 
       {/* Top 5 Tools Strip */}
       {topToolsData.length > 0 && (
-        <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-slate-900">
+        <div className="bg-[#111622] rounded-xl border border-white/[0.08] p-5 space-y-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-bold text-white">
               Highest Volume Tools ({activeRange})
             </h2>
-            <span className="text-xs text-slate-400">Click any tool to filter stream</span>
+            <span className="text-xs text-slate-500">Click any tool to filter stream</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -401,22 +401,32 @@ export default function LiveActivityPage() {
                   onClick={() => setSelectedToolFilter(isSelected ? null : tool.slug)}
                   className={`p-3.5 rounded-lg border text-left transition-colors cursor-pointer flex flex-col justify-between ${
                     isSelected
-                      ? 'border-slate-900 bg-slate-900 text-white'
-                      : 'border-slate-200 bg-slate-50/50 hover:bg-slate-50 text-slate-900'
+                      ? 'border-white bg-white text-[#0B0F19]'
+                      : 'border-white/[0.08] bg-[#0B0F19] hover:border-white/[0.2] text-white'
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between text-[11px] font-mono tabular-nums mb-1">
-                      <span className={isSelected ? 'text-slate-300' : 'text-slate-400'}>
+                    <div className="flex items-center justify-between text-[11px] font-mono tabular-nums mb-1.5">
+                      <span className={isSelected ? 'text-slate-500' : 'text-slate-500'}>
                         0{idx + 1}
                       </span>
-                      <span className={isSelected ? 'text-emerald-300' : 'text-emerald-700 font-semibold'}>
+                      <span
+                        className={
+                          isSelected
+                            ? 'text-emerald-700 font-semibold'
+                            : 'text-emerald-400 font-semibold'
+                        }
+                      >
                         {tool.conversion}% saved
                       </span>
                     </div>
                     <div className="text-xs font-semibold line-clamp-1">{tool.name}</div>
                   </div>
-                  <div className="mt-2.5 pt-2 border-t border-slate-200/40 flex items-center justify-between text-[11px] font-mono tabular-nums">
+                  <div
+                    className={`mt-2.5 pt-2 border-t flex items-center justify-between text-[11px] font-mono tabular-nums ${
+                      isSelected ? 'border-slate-200 text-slate-700' : 'border-white/[0.06] text-slate-400'
+                    }`}
+                  >
                     <span>{tool.uses.toLocaleString()} runs</span>
                     <span className="underline">{isSelected ? 'Reset' : 'Filter'}</span>
                   </div>
@@ -429,15 +439,15 @@ export default function LiveActivityPage() {
 
       {/* Drop-off Diagnostic Notice */}
       {dropOffAnalysis.worstTool && (
-        <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-amber-500/10 border border-amber-500/25 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="text-xs font-semibold text-amber-900 flex items-center gap-1.5">
-              <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+            <div className="text-xs font-semibold text-amber-300 flex items-center gap-1.5">
+              <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
               <span>Conversion Drop-Off Insight</span>
             </div>
-            <p className="text-xs text-slate-700">
-              <strong>{dropOffAnalysis.worstTool.toolName}</strong> has{' '}
-              <strong className="font-mono tabular-nums">
+            <p className="text-xs text-slate-300">
+              <strong className="text-white">{dropOffAnalysis.worstTool.toolName}</strong> has{' '}
+              <strong className="font-mono text-amber-300 tabular-nums">
                 {dropOffAnalysis.worstTool.readyCount}
               </strong>{' '}
               processed sessions where the user has not clicked Download yet.
@@ -451,14 +461,14 @@ export default function LiveActivityPage() {
                 setSelectedToolFilter(dropOffAnalysis.worstTool!.tool);
                 setStatusFilter('ready_to_download');
               }}
-              className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-700 hover:bg-amber-800 text-white transition-colors cursor-pointer whitespace-nowrap"
+              className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-400 hover:bg-amber-300 text-[#0B0F19] transition-colors cursor-pointer whitespace-nowrap"
             >
               Inspect Sessions
             </button>
             <Link
               href={`/tools/${dropOffAnalysis.worstTool.tool}`}
               target="_blank"
-              className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 transition-colors inline-flex items-center gap-1 whitespace-nowrap"
+              className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#0B0F19]/60 border border-amber-500/30 text-amber-200 hover:bg-amber-500/20 transition-colors inline-flex items-center gap-1 whitespace-nowrap"
             >
               <span>Open Tool</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -468,9 +478,9 @@ export default function LiveActivityPage() {
       )}
 
       {/* Live Document Sessions Table */}
-      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-        <div className="p-4 border-b border-slate-200 bg-slate-50/60 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="inline-flex p-1 rounded-lg bg-slate-200/70 self-start">
+      <div className="bg-[#111622] rounded-xl border border-white/[0.08] overflow-hidden">
+        <div className="p-4 border-b border-white/[0.08] bg-[#070A11]/50 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="inline-flex flex-wrap p-1 rounded-lg bg-[#0B0F19] border border-white/[0.08] self-start">
             {(
               [
                 { id: 'all', label: `All (${activityItems.length})` },
@@ -488,8 +498,8 @@ export default function LiveActivityPage() {
                 onClick={() => setStatusFilter(tab.id)}
                 className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   statusFilter === tab.id
-                    ? 'bg-white text-slate-900 shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-[#0B0F19]'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -502,7 +512,7 @@ export default function LiveActivityPage() {
               <button
                 type="button"
                 onClick={() => setSelectedToolFilter(null)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#0B0F19] whitespace-nowrap cursor-pointer"
               >
                 <span>{selectedToolFilter}</span>
                 <X className="w-3.5 h-3.5" />
@@ -510,13 +520,13 @@ export default function LiveActivityPage() {
             )}
 
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 placeholder="Search tool or file format..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-[#0B0F19] border border-white/[0.12] rounded-lg text-white placeholder:text-slate-500 focus:outline-none focus:border-white/30 focus:ring-2 focus:ring-white/10"
               />
             </div>
           </div>
@@ -530,7 +540,7 @@ export default function LiveActivityPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-slate-500 font-semibold">
+                <tr className="border-b border-white/[0.08] bg-[#070A11]/60 text-slate-400 font-semibold">
                   <th className="px-5 py-3">Tool &amp; Format</th>
                   <th className="px-4 py-3">Size Compression</th>
                   <th className="px-4 py-3">Process State</th>
@@ -538,7 +548,7 @@ export default function LiveActivityPage() {
                   <th className="px-5 py-3 text-right">Time</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-white/[0.06]">
                 {filteredItems.slice(0, displayLimit).map((item) => {
                   const isSuccess = item.status === 'success';
                   const hasReduction =
@@ -548,47 +558,47 @@ export default function LiveActivityPage() {
                     : 0;
 
                   return (
-                    <tr key={item.id} className="hover:bg-slate-50/80 transition-colors">
+                    <tr key={item.id} className="hover:bg-white/[0.03] transition-colors">
                       <td className="px-5 py-3">
                         <Link
                           href={`/tools/${item.tool}`}
                           target="_blank"
-                          className="font-semibold text-slate-900 hover:text-indigo-600 hover:underline"
+                          className="font-semibold text-white hover:text-[#818CF8] hover:underline transition-colors"
                         >
                           {item.toolName || item.tool}
                         </Link>
-                        <div className="text-[11px] text-slate-400 uppercase mt-0.5">
+                        <div className="text-[11px] font-mono text-slate-500 uppercase mt-0.5">
                           {item.fileType || 'file'}
                         </div>
                       </td>
 
-                      <td className="px-4 py-3 font-mono tabular-nums text-slate-600">
+                      <td className="px-4 py-3 font-mono tabular-nums text-slate-300">
                         {isSuccess && item.inputKb && item.outputKb ? (
                           <div className="flex items-center gap-1.5">
-                            <span className="text-slate-400">{formatSize(item.inputKb)}</span>
-                            <ArrowRight className="w-3 h-3 text-slate-400" />
-                            <span className="font-semibold text-slate-900">
+                            <span className="text-slate-500">{formatSize(item.inputKb)}</span>
+                            <ArrowRight className="w-3 h-3 text-slate-600" />
+                            <span className="font-semibold text-white">
                               {formatSize(item.outputKb)}
                             </span>
                             {reductionPct > 0 && (
-                              <span className="text-emerald-700 font-semibold">
+                              <span className="text-emerald-400 font-semibold">
                                 (-{reductionPct}%)
                               </span>
                             )}
                           </div>
                         ) : (
-                          <span className="text-slate-400">—</span>
+                          <span className="text-slate-600">—</span>
                         )}
                       </td>
 
                       <td className="px-4 py-3">
                         {isSuccess ? (
-                          <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
+                          <span className="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>Completed</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-rose-600 font-medium">
+                          <span className="inline-flex items-center gap-1.5 text-rose-400 font-medium">
                             <AlertTriangle className="w-3.5 h-3.5" />
                             <span>{item.errorMessage || 'Failed'}</span>
                           </span>
@@ -597,19 +607,19 @@ export default function LiveActivityPage() {
 
                       <td className="px-4 py-3">
                         {item.downloaded ? (
-                          <span className="inline-flex items-center gap-1 text-slate-900 font-semibold">
-                            <Download className="w-3.5 h-3.5 text-emerald-600" />
+                          <span className="inline-flex items-center gap-1.5 text-white font-semibold">
+                            <Download className="w-3.5 h-3.5 text-emerald-400" />
                             <span>Downloaded</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-amber-700 font-medium">
+                          <span className="inline-flex items-center gap-1.5 text-amber-400 font-medium">
                             <Clock className="w-3.5 h-3.5" />
                             <span>Ready to download</span>
                           </span>
                         )}
                       </td>
 
-                      <td className="px-5 py-3 text-right font-mono text-slate-400 tabular-nums whitespace-nowrap">
+                      <td className="px-5 py-3 text-right font-mono text-slate-500 tabular-nums whitespace-nowrap">
                         {formatTimeAgo(item.timestamp)}
                       </td>
                     </tr>
@@ -619,11 +629,11 @@ export default function LiveActivityPage() {
             </table>
 
             {filteredItems.length > displayLimit && (
-              <div className="p-4 text-center border-t border-slate-100">
+              <div className="p-4 text-center border-t border-white/[0.06]">
                 <button
                   type="button"
                   onClick={() => setDisplayLimit((prev) => prev + 100)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer tabular-nums"
+                  className="px-4 py-2 text-xs font-semibold text-slate-200 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] rounded-lg transition-colors cursor-pointer tabular-nums"
                 >
                   Load More ({filteredItems.length - displayLimit} remaining)
                 </button>

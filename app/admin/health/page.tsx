@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Play, CheckCircle2, AlertTriangle, Loader2 } from 'lucide-react';
+import { Play, CheckCircle2, AlertTriangle, Loader2, HeartPulse } from 'lucide-react';
 
 type HealthResult = {
   route: string;
@@ -38,12 +38,12 @@ export default function SiteHealthPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-5 border-b border-white/[0.08]">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
             Route Latency &amp; Health Probe
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-400 mt-1">
             On-demand HTTP HEAD verification across core hubs, sitemaps, and random canonical tools
           </p>
         </div>
@@ -52,7 +52,7 @@ export default function SiteHealthPage() {
           type="button"
           onClick={runHealthCheck}
           disabled={loading}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-slate-200 text-[#0B0F19] text-xs font-semibold rounded-lg disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
         >
           {loading ? (
             <>
@@ -69,55 +69,58 @@ export default function SiteHealthPage() {
       </div>
 
       {error && (
-        <div className="p-4 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-xs font-medium">
+        <div className="p-4 bg-rose-500/10 text-rose-300 border border-rose-500/25 rounded-xl text-xs font-medium">
           Error: {error}
         </div>
       )}
 
       {!data && !loading && !error && (
-        <div className="bg-white p-12 text-center border border-slate-200 rounded-xl space-y-2">
-          <p className="text-sm font-semibold text-slate-900">Ready to probe live routes</p>
-          <p className="text-xs text-slate-500 max-w-md mx-auto">
+        <div className="bg-[#111622] p-12 text-center border border-white/[0.08] rounded-xl space-y-3">
+          <div className="w-11 h-11 rounded-xl bg-white/[0.05] border border-white/[0.08] mx-auto flex items-center justify-center">
+            <HeartPulse className="w-5 h-5 text-slate-400" />
+          </div>
+          <p className="text-sm font-semibold text-white">Ready to probe live routes</p>
+          <p className="text-xs text-slate-400 max-w-md mx-auto">
             Click &ldquo;Run Health Probe&rdquo; above to measure HTTP status codes and response latency across key routes.
           </p>
         </div>
       )}
 
       {data && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div className="px-6 py-4 bg-slate-50/70 border-b border-slate-200 text-xs text-slate-600 flex justify-between items-center tabular-nums">
+        <div className="bg-[#111622] rounded-xl border border-white/[0.08] overflow-hidden">
+          <div className="px-6 py-4 bg-[#070A11]/50 border-b border-white/[0.08] text-xs text-slate-400 flex flex-wrap justify-between items-center gap-2 tabular-nums">
             <span>Probed at {new Date(data.timestamp).toLocaleTimeString('en-IN')}</span>
-            <span className="font-mono font-semibold text-slate-900">
+            <span className="font-mono font-semibold text-white">
               {data.results.filter((r) => r.healthy).length} / {data.results.length} Passing (200 OK)
             </span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-white border-b border-slate-200 text-slate-500 font-semibold">
+                <tr className="bg-[#070A11]/60 border-b border-white/[0.08] text-slate-400 font-semibold">
                   <th className="px-6 py-3">Route Path</th>
                   <th className="px-4 py-3">HTTP Status</th>
                   <th className="px-6 py-3 text-right">Latency</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-white/[0.06]">
                 {data.results.map((r, i) => (
-                  <tr key={i} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="px-6 py-3 font-mono font-medium text-slate-900">{r.route}</td>
-                    <td className="px-4 py-3">
+                  <tr key={i} className="hover:bg-white/[0.03] transition-colors">
+                    <td className="px-6 py-3.5 font-mono font-medium text-white">{r.route}</td>
+                    <td className="px-4 py-3.5">
                       {r.healthy ? (
-                        <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold font-mono tabular-nums">
+                        <span className="inline-flex items-center gap-1.5 text-emerald-400 font-semibold font-mono tabular-nums">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>{r.status} OK</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-rose-600 font-semibold font-mono tabular-nums">
+                        <span className="inline-flex items-center gap-1.5 text-rose-400 font-semibold font-mono tabular-nums">
                           <AlertTriangle className="w-3.5 h-3.5" />
                           <span>{r.status} Error</span>
                         </span>
                       )}
                     </td>
-                    <td className="px-6 py-3 text-slate-600 text-right font-mono tabular-nums">
+                    <td className="px-6 py-3.5 text-slate-300 text-right font-mono tabular-nums">
                       {r.ms} ms
                     </td>
                   </tr>

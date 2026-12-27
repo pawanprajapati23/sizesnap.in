@@ -5,15 +5,25 @@
    This keeps the admin panel always in light mode regardless of system theme. */
 @variant dark (&:where(.dark, .dark *));
 
-/* Admin panel: always render in light mode regardless of OS/browser dark mode */
+/* Admin panel: always render in obsidian dark mode regardless of OS/browser theme */
 #admin-root,
 #admin-root * {
-  color-scheme: light only;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  #admin-root {
-    background-color: #F8FAFC !important;
-    color: #0f172a !important;
-  }
+#admin-root {
+  background-color: #0B0F19;
+  color: #f1f5f9;
+}
+
+#admin-root select option {
+  background-color: #111622;
+  color: #f1f5f9;
+}
+
+/* Keep rendered HTML email previews readable inside isolated iframe */
+#admin-root iframe[title="Email content"] {
+  color-scheme: light;
+  background-color: #ffffff;
+  border-radius: 0.75rem;
 }

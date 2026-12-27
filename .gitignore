@@ -10,4 +10,7 @@ node_modules
 .next
 .aistudio/
 AGENTS.md
+.open-next/
+.wrangler/
+.dev.vars*
 

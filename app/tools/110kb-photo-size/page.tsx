@@ -67,20 +67,62 @@ export default function PhotoSize110kbPage() {
   ];
 
   const articleHtml = (
-    <>
-      <h2 className="text-lg font-bold text-gray-900 mb-3 border-b border-gray-100 pb-2">
-        Why 110KB Photo Size is Common for Recruitment Portals
-      </h2>
-      <p className="text-sm mb-4 leading-relaxed">
-        Many competitive examination portals enforce a specific upper file size limit for candidate photographs and certificate scans. When the application guideline specifies a 50KB to 120KB range, targeting <strong>110KB</strong> maximizes image clarity while guaranteeing successful validation without rejection.
-      </p>
-      <h2 className="text-lg font-bold text-gray-900 mb-3 border-b border-gray-100 pb-2">
-        How SizeSnap 110KB Image Resizer Works
-      </h2>
-      <p className="text-sm mb-4 leading-relaxed">
-        Our client-side compression algorithm tests multiple compression qualities via binary search to pinpoint the exact threshold that yields 110KB. Facial details, background contrast, and resolution are preserved so your document clears automated scrutiny during document verification (DV).
-      </p>
-    </>
+    <div className="space-y-6 text-sm text-gray-700 leading-relaxed">
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 mb-3 border-b border-gray-100 pb-2">
+          Why 110KB Photo Size is Common for Recruitment &amp; Document Portals
+        </h2>
+        <p className="mb-3">
+          When an application portal allows <strong>50KB to 150KB</strong> or <strong>up to 120KB</strong> for candidate photographs, handwritten declarations, or scanned ID cards, targeting <strong>110KB</strong> preserves maximum print-level sharpness while staying safely under the server rejection cap.
+        </p>
+        <p>
+          Our browser-side optimizer calibrates JPEG quantization locally via binary search so small text, seals, and facial features remain crisp for automated checks and manual Document Verification (DV).
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-base sm:text-lg font-bold text-gray-900 mb-3">
+          Best Uses for a 110KB JPG File
+        </h2>
+        <div className="overflow-x-auto border border-gray-200 rounded-md">
+          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr className="bg-gray-50 border-b border-gray-200">
+                <th className="py-2 px-3 font-semibold text-gray-800">Document Type</th>
+                <th className="py-2 px-3 font-semibold text-gray-800">Typical Allowed Cap</th>
+                <th className="py-2 px-3 font-semibold text-gray-800">Why 110KB Works Well</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">Handwritten Declaration</td>
+                <td className="py-2 px-3">50 KB – 120 KB</td>
+                <td className="py-2 px-3">Every word stays clear when reviewers zoom in</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">High-Clarity Portrait Photo</td>
+                <td className="py-2 px-3">Up to 150 KB / 200 KB</td>
+                <td className="py-2 px-3">Natural tones with zero JPEG blockiness</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">Scanned Marksheet / ID Front</td>
+                <td className="py-2 px-3">100 KB – 200 KB</td>
+                <td className="py-2 px-3">Balances legible serial numbers with fast upload</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="bg-gray-50 border border-gray-200 rounded-md p-4">
+        <h3 className="font-bold text-gray-900 mb-2">Before You Upload to Any Official Portal</h3>
+        <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+          <li><strong>Check the preview at 100% zoom:</strong> Make sure text, signature lines, or eyes are sharp and centered.</li>
+          <li><strong>Avoid screenshot-of-a-photo:</strong> Always compress the original camera JPG directly for better clarity at 110KB.</li>
+          <li><strong>Hindi tip:</strong> 110KB साइज उन फॉर्म्स के लिए सबसे अच्छा है जहाँ 100KB से थोड़ा ज़्यादा (जैसे 120KB–150KB तक) allowed होता है और डॉक्यूमेंट क्लियर दिखना ज़रूरी है।</li>
+        </ul>
+      </section>
+    </div>
   );
 
   return (

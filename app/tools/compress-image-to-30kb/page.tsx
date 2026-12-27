@@ -72,20 +72,66 @@ export default function CompressTo30kbPage() {
   ];
 
   const articleHtml = (
-    <>
-      <h2 className="text-lg font-bold text-gray-900 mb-3 border-b border-gray-100 pb-2">
-        Why 30KB is Crucial for PAN Card &amp; Bank Exams
-      </h2>
-      <p className="text-sm mb-4 leading-relaxed">
-        Online PAN card applications on Protean (formerly NSDL) and UTIITSL strictly require candidate signatures to be in JPEG format weighing <strong>under 30 KB</strong>. Similarly, banking exams (IBPS, SBI, RBI) specify strict 10KB to 30KB boundaries. SizeSnap automatically optimizes the byte distribution so your file is accepted with zero rejection errors.
-      </p>
-      <h2 className="text-lg font-bold text-gray-900 mb-3 border-b border-gray-100 pb-2">
-        How SizeSnap Keeps Signatures Crisp at 30KB
-      </h2>
-      <p className="text-sm mb-4 leading-relaxed">
-        SizeSnap removes heavy EXIF metadata (camera models, exposure tags) which usually take up 5KB to 8KB alone. By stripping this invisible data, 100% of the 30KB budget is allocated to ink sharpness and paper clarity.
-      </p>
-    </>
+    <div className="space-y-6 text-sm text-gray-700 leading-relaxed">
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 mb-3 border-b border-gray-100 pb-2">
+          Why 30KB is Crucial for PAN Card &amp; Bank Exams
+        </h2>
+        <p className="mb-3">
+          Online PAN card applications on Protean (formerly NSDL) and UTIITSL require candidate signatures in JPEG format weighing <strong>under 30 KB</strong>. Banking recruitment portals (IBPS, SBI, RBI), railway boards, and university admission sites also commonly specify 10KB–30KB limits for signatures and smaller passport photos.
+        </p>
+        <p>
+          SizeSnap removes heavy EXIF metadata (camera model, GPS, exposure tags — often 5KB–8KB by itself) so your entire 30KB budget goes strictly to facial detail or dark signature strokes.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-base sm:text-lg font-bold text-gray-900 mb-3">
+          Portals &amp; Document Types Suited for 30KB JPG
+        </h2>
+        <div className="overflow-x-auto border border-gray-200 rounded-md">
+          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr className="bg-gray-50 border-b border-gray-200">
+                <th className="py-2 px-3 font-semibold text-gray-800">Portal / Exam</th>
+                <th className="py-2 px-3 font-semibold text-gray-800">Document</th>
+                <th className="py-2 px-3 font-semibold text-gray-800">Typical KB Limit</th>
+                <th className="py-2 px-3 font-semibold text-gray-800">Note</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">NSDL / Protean PAN Card</td>
+                <td className="py-2 px-3">Photo &amp; Signature</td>
+                <td className="py-2 px-3">Under 50 KB / Under 30 KB</td>
+                <td className="py-2 px-3">Verify final pixel size (e.g. 200 DPI) on portal</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">UTIITSL PAN Card</td>
+                <td className="py-2 px-3">Photo &amp; Signature</td>
+                <td className="py-2 px-3">Under 30 KB</td>
+                <td className="py-2 px-3">213×213 px photo; 600 DPI recommended for sign</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">RRB Railway &amp; State Exams</td>
+                <td className="py-2 px-3">Signature</td>
+                <td className="py-2 px-3">10 KB – 40 KB</td>
+                <td className="py-2 px-3">30KB stays safely inside both bounds</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="bg-gray-50 border border-gray-200 rounded-md p-4">
+        <h3 className="font-bold text-gray-900 mb-2">Common Upload Errors &amp; Quick Fixes</h3>
+        <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+          <li><strong>&quot;Invalid file format&quot;:</strong> Ensure your downloaded file ends in <code>.jpg</code> (never rename a PDF or HEIC manually).</li>
+          <li><strong>Photo looks cropped on portal:</strong> Crop to the required passport ratio (3.5×4.5 cm or square) before compressing to 30KB.</li>
+          <li><strong>Always double-check official notice:</strong> Recruitment portals can update pixel/KB rules per cycle.</li>
+        </ul>
+      </section>
+    </div>
   );
 
   return (

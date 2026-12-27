@@ -374,6 +374,59 @@ export default function HomePage() {
             Unlike server-based websites, SizeSnap runs 100% locally inside your browser—your photos, signatures, and Aadhaar/ID documents never leave your device.
           </p>
 
+          <div className="mb-8">
+            <h3 className="text-lg font-bold text-gray-900 mb-3">
+              Quick Reference: Typical Photo, Signature &amp; PDF Limits
+            </h3>
+            <div className="overflow-x-auto border border-gray-200 rounded-md">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="bg-gray-50 border-b border-gray-200">
+                    <th className="py-2.5 px-3 font-semibold text-gray-800">Portal / Exam</th>
+                    <th className="py-2.5 px-3 font-semibold text-gray-800">Passport Photo</th>
+                    <th className="py-2.5 px-3 font-semibold text-gray-800">Signature</th>
+                    <th className="py-2.5 px-3 font-semibold text-gray-800">Recommended Tool</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100 text-gray-700">
+                  <tr>
+                    <td className="py-2.5 px-3 font-medium text-gray-900">SSC (CGL / CHSL / GD / MTS)</td>
+                    <td className="py-2.5 px-3">20 KB – 50 KB JPG</td>
+                    <td className="py-2.5 px-3">10 KB – 20 KB JPG</td>
+                    <td className="py-2.5 px-3"><Link href="/exams/ssc-photo-signature-resizer" className="text-[#414FA8] font-medium hover:underline">SSC Resizer</Link></td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 px-3 font-medium text-gray-900">UPSC (OTR / CSE / NDA)</td>
+                    <td className="py-2.5 px-3">20 KB – 300 KB JPG</td>
+                    <td className="py-2.5 px-3">20 KB – 300 KB JPG</td>
+                    <td className="py-2.5 px-3"><Link href="/exams/upsc-photo-signature-resizer" className="text-[#414FA8] font-medium hover:underline">UPSC Resizer</Link></td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 px-3 font-medium text-gray-900">NTA (NEET / JEE / CUET)</td>
+                    <td className="py-2.5 px-3">10 KB – 200 KB JPG</td>
+                    <td className="py-2.5 px-3">4 KB – 30 KB JPG</td>
+                    <td className="py-2.5 px-3"><Link href="/exams/neet-jee-photo-signature-resizer" className="text-[#414FA8] font-medium hover:underline">NEET / JEE Tool</Link></td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 px-3 font-medium text-gray-900">RRB Railway (NTPC / Group D)</td>
+                    <td className="py-2.5 px-3">30 KB – 70 KB JPG</td>
+                    <td className="py-2.5 px-3">30 KB – 70 KB JPG</td>
+                    <td className="py-2.5 px-3"><Link href="/exams/rrb-railway-photo-signature-resizer" className="text-[#414FA8] font-medium hover:underline">RRB Resizer</Link></td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 px-3 font-medium text-gray-900">PAN Card (NSDL / UTIITSL)</td>
+                    <td className="py-2.5 px-3">Under 50 KB / 30 KB</td>
+                    <td className="py-2.5 px-3">Under 30 KB JPG</td>
+                    <td className="py-2.5 px-3"><Link href="/exams/pan-card-nsdl-uti-photo-signature-resizer" className="text-[#414FA8] font-medium hover:underline">PAN Card Tool</Link></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-[11px] text-gray-500 mt-2">
+              Note: Specs are provided for convenience and can change between recruitment cycles. Always verify final rules on the official exam portal before submission. Read more in our <Link href="/disclaimer" className="text-[#414FA8] hover:underline">Disclaimer</Link>.
+            </p>
+          </div>
+
           <FAQSection />
           <script
             type="application/ld+json"
@@ -411,7 +464,7 @@ export default function HomePage() {
                     name: 'Is it safe for professional use?',
                     acceptedAnswer: {
                       '@type': 'Answer',
-                      text: 'Yes. The app is client-side only, contains no tracking pixels, and follows modern security practices. It can be used for business-critical PDF compression without data leakage.',
+                      text: 'Yes. All file compression, resizing, and PDF processing runs locally in your browser so your documents are never uploaded to our servers. Standard analytics and advertising cookies used to keep the site free are detailed in our Privacy Policy.',
                     },
                   },
                 ],

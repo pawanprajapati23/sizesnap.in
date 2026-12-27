@@ -67,20 +67,57 @@ export default function PhotoSize60kbPage() {
   ];
 
   const articleHtml = (
-    <>
-      <h2 className="text-lg font-bold text-gray-900 mb-3 border-b border-gray-100 pb-2">
-        Why Target 60KB for Competitive Exam &amp; Job Applications?
-      </h2>
-      <p className="text-sm mb-4 leading-relaxed">
-        Application servers for recruitment examinations frequently set strict file size ceilings such as 50KB to 70KB. Submitting a photo compressed to <strong>60KB</strong> provides maximum visual clarity while guaranteeing your file stays safely beneath server upload limits without triggering rejection warnings.
-      </p>
-      <h2 className="text-lg font-bold text-gray-900 mb-3 border-b border-gray-100 pb-2">
-        How SizeSnap Compresses to 60KB Without Distortion
-      </h2>
-      <p className="text-sm mb-4 leading-relaxed">
-        Instead of crude quality reduction that introduces blur or pixelation, SizeSnap uses a binary search algorithm to calibrate JPEG quantization curves in real time. Colors remain vibrant, skin tones natural, and text edges sharp.
-      </p>
-    </>
+    <div className="space-y-6 text-sm text-gray-700 leading-relaxed">
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 mb-3 border-b border-gray-100 pb-2">
+          Why Target 60KB for Competitive Exam &amp; Job Applications?
+        </h2>
+        <p className="mb-3">
+          Several state public service commissions, judicial services, high court clerk exams, and university admission portals enforce maximum upload sizes between <strong>50KB and 100KB</strong> (or specifically under 60KB–70KB). Compressing a photo to <strong>60KB</strong> preserves natural skin tones, clear facial details, and legible printed text while preventing upload timeouts.
+        </p>
+        <p>
+          Rather than aggressively blurring your image, SizeSnap runs binary-search JPEG optimization inside your browser so your file lands cleanly under 60KB with zero server uploads.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-base sm:text-lg font-bold text-gray-900 mb-3">
+          Where a 60KB Image Works Best
+        </h2>
+        <div className="overflow-x-auto border border-gray-200 rounded-md">
+          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr className="bg-gray-50 border-b border-gray-200">
+                <th className="py-2 px-3 font-semibold text-gray-800">Use Case</th>
+                <th className="py-2 px-3 font-semibold text-gray-800">Recommended Aspect Ratio</th>
+                <th className="py-2 px-3 font-semibold text-gray-800">Quality Outcome at 60KB</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">Passport Photo (State PSC / Court)</td>
+                <td className="py-2 px-3">3.5 × 4.5 cm (portrait)</td>
+                <td className="py-2 px-3">Very sharp facial features &amp; clean background</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">Left Thumb / Handwritten Declaration</td>
+                <td className="py-2 px-3">Wide landscape crop</td>
+                <td className="py-2 px-3">Easily readable lines and ink detail</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">College / Scholarship Portal Avatar</td>
+                <td className="py-2 px-3">Square (1:1) or 4:5</td>
+                <td className="py-2 px-3">Fast upload even on slow mobile networks</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="bg-indigo-50/50 border border-indigo-100 rounded-md p-4 text-xs sm:text-sm">
+        <strong>Hindi Quick Guide:</strong> अगर किसी फॉर्म में फोटो की लिमिट <strong>20KB–100KB</strong> या <strong>60KB से कम</strong> दी गई है, तो 60KB बेस्ट सेफ टारगेट है — इससे चेहरा बिल्कुल साफ रहता है और अपलोड एरर भी नहीं आता।
+      </section>
+    </div>
   );
 
   return (

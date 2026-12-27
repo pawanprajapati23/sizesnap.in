@@ -35,9 +35,10 @@ export const metadata: Metadata = {
 
 const RELATED_SLUGS = [
   'compress-pdf-140kb',
-  '12kb-photo-size',
-  '13kb-photo-size',
-  '20kb-photo-size',
+  'compress-image-to-12kb',
+  'compress-image-to-13kb',
+  'compress-image-to-15kb',
+  'compress-image-to-20kb',
   'passport-photo-maker',
   'pan-card-photo-resizer',
 ];
@@ -46,6 +47,10 @@ const FAQS = [
   {
     q: 'How to resize image to 14KB?',
     a: 'Upload your image on this page. SizeSnap will automatically adjust the quality and resolution to make the photo size exactly 14KB or just under it. Then, click download.',
+  },
+  {
+    q: 'Which exam forms accept a 14KB signature or thumb impression?',
+    a: 'Portals that ask for 10KB–20KB signatures or thumbprints—including SSC CGL/CHSL/MTS, IBPS/SBI banking exams, State PSC forms, and Police recruitments—accept a sharp 14KB JPG.',
   },
   {
     q: 'Is this 14KB photo size maker safe?',
@@ -61,20 +66,66 @@ export default function PhotoSize14kbPage() {
   ];
 
   const articleHtml = (
-    <>
-      <h2 className="text-lg font-bold text-gray-900 mb-3 border-b border-gray-100 pb-2">
-        Why do you need a 14KB Photo Size?
-      </h2>
-      <p className="text-sm mb-4 leading-relaxed">
-        Many online portals and government exam websites (such as certain SSC, UPSC, or State PSC forms) have extremely strict file size limitations for signature and thumb impression uploads. Often, the required size is between 10KB and 20KB, making <strong>14KB</strong> the perfect safe target.
-      </p>
-      <h2 className="text-lg font-bold text-gray-900 mb-3 border-b border-gray-100 pb-2">
-        How our 14KB Image Resizer Works
-      </h2>
-      <p className="text-sm mb-4 leading-relaxed">
-        Our tool uses an advanced compression algorithm that shrinks the file byte by byte until it hits exactly 14KB. It intelligently lowers the image resolution while retaining maximum clarity so that your signature or photo remains clearly visible and gets accepted by the portal.
-      </p>
-    </>
+    <div className="space-y-6 text-sm text-gray-700 leading-relaxed">
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 mb-3 border-b border-gray-100 pb-2">
+          Why 14KB is a Safe Midpoint for Exam Signatures &amp; Thumbprints
+        </h2>
+        <p className="mb-3">
+          Many Indian recruitment portals enforce strict upload windows such as <strong>10KB to 20KB</strong> for signatures, left thumb impressions, or small ID stamps. Choosing <strong>14KB</strong> keeps your file comfortably above the 10KB floor (avoiding &quot;file size too small&quot; errors) and well below the 20KB ceiling.
+        </p>
+        <p>
+          Our browser-based engine removes unnecessary camera EXIF metadata and optimizes JPEG quantization locally, preserving dark ink strokes against a clean white background.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-base sm:text-lg font-bold text-gray-900 mb-3">
+          Common Portals Accepting 14KB JPG Files
+        </h2>
+        <div className="overflow-x-auto border border-gray-200 rounded-md">
+          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr className="bg-gray-50 border-b border-gray-200">
+                <th className="py-2 px-3 font-semibold text-gray-800">Exam / Portal</th>
+                <th className="py-2 px-3 font-semibold text-gray-800">Document</th>
+                <th className="py-2 px-3 font-semibold text-gray-800">Allowed Limit</th>
+                <th className="py-2 px-3 font-semibold text-gray-800">Tip</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">SSC (CGL / CHSL / GD / MTS)</td>
+                <td className="py-2 px-3">Signature</td>
+                <td className="py-2 px-3">10 KB – 20 KB</td>
+                <td className="py-2 px-3">Use black or dark blue pen on plain white paper</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">IBPS / SBI / RRB Banking</td>
+                <td className="py-2 px-3">Signature</td>
+                <td className="py-2 px-3">10 KB – 20 KB</td>
+                <td className="py-2 px-3">Crop tight around ink before compressing</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-medium text-gray-900">State PSC &amp; Police Forms</td>
+                <td className="py-2 px-3">Signature / Thumbprint</td>
+                <td className="py-2 px-3">5 KB – 20 KB</td>
+                <td className="py-2 px-3">Shoot in daylight to avoid grey shadows</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="bg-gray-50 border border-gray-200 rounded-md p-4">
+        <h3 className="font-bold text-gray-900 mb-2">Quick Tips for Crisp 14KB Output</h3>
+        <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+          <li><strong>Avoid shadowed backgrounds:</strong> Gray paper shadows eat up KB budget that should go to crisp ink edges.</li>
+          <li><strong>Crop out empty margins:</strong> Tight cropping gives your signature larger visible text inside the same 14KB limit.</li>
+          <li><strong>Check format before uploading:</strong> Most exam portals only accept <code>.jpg</code> / <code>.jpeg</code> files, not PNG or WebP.</li>
+        </ul>
+      </section>
+    </div>
   );
 
   return (

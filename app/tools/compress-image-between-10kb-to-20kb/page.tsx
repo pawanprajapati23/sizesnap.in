@@ -73,19 +73,56 @@ export default function CompressImageBetween10KbTo20KbPage() {
       relatedSlugs={RELATED_SLUGS}
       faqs={FAQS}
       articleHtml={
-        <div className="space-y-4">
-          <h2 className="text-base sm:text-lg font-bold text-gray-900 border-b border-gray-100 pb-2">
-            Why 10KB to 20KB is the Golden Standard for Official Signatures
-          </h2>
-          <p>
-            When applying for government recruitment examinations, candidate signatures are subject to strict automated validation:
-            <strong className="text-blue-700">&quot;Uploaded signature must be between 10 KB and 20 KB in JPEG format&quot;</strong>.
-          </p>
-          <p>
-            Phone cameras capture high-resolution photos that are 2 MB to 5 MB. Cropping a signature and converting
-            it with generic compressors often results in either a blurry 6 KB smudge or a 24 KB file that gets rejected.
-            SizeSnap keeps signature pen strokes crisp, dark, and clear on pure white paper, locked right at 15 KB.
-          </p>
+        <div className="space-y-6 text-sm text-gray-700 leading-relaxed">
+          <section>
+            <h2 className="text-base sm:text-lg font-bold text-gray-900 border-b border-gray-100 pb-2 mb-3">
+              Why 10KB to 20KB is the Golden Standard for Official Signatures
+            </h2>
+            <p className="mb-3">
+              Across most Indian recruitment portals, uploaded signatures must land strictly between <strong>10 KB and 20 KB</strong>. A file at 9.8KB triggers &quot;file too small&quot;, while 20.4KB triggers &quot;file too large&quot;. Targeting <strong>15KB</strong> puts your file comfortably in the middle so browser rounding never causes a rejection.
+            </p>
+            <p>
+              SizeSnap strips camera EXIF tags locally inside your browser and tunes JPEG compression so dark ink strokes stay sharp on a clean white background.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-base sm:text-lg font-bold text-gray-900 mb-3">
+              Major Exams Using the 10KB – 20KB Signature Rule
+            </h2>
+            <div className="overflow-x-auto border border-gray-200 rounded-md">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="bg-gray-50 border-b border-gray-200">
+                    <th className="py-2 px-3 font-semibold text-gray-800">Exam / Board</th>
+                    <th className="py-2 px-3 font-semibold text-gray-800">Accepted Range</th>
+                    <th className="py-2 px-3 font-semibold text-gray-800">Ink / Paper Tip</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  <tr>
+                    <td className="py-2 px-3 font-medium text-gray-900">SSC (CGL / CHSL / MTS / GD)</td>
+                    <td className="py-2 px-3">10 KB – 20 KB JPG</td>
+                    <td className="py-2 px-3">Black or dark blue pen, horizontal sign</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 px-3 font-medium text-gray-900">IBPS / SBI / RBI Banking</td>
+                    <td className="py-2 px-3">10 KB – 20 KB JPG</td>
+                    <td className="py-2 px-3">No ALL-CAPS signatures allowed</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 px-3 font-medium text-gray-900">State PSC &amp; Police Portals</td>
+                    <td className="py-2 px-3">10 KB – 20 KB JPG</td>
+                    <td className="py-2 px-3">Plain unruled white paper, tight crop</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="bg-indigo-50/50 border border-indigo-100 rounded-md p-4 text-xs sm:text-sm">
+            <strong>Hindi Quick Tip (सिग्नेचर 10KB–20KB कैसे बनाएं):</strong> सादे सफेद कागज़ पर साफ साइन करें, क्रॉप करें और ऊपर अपलोड कर दें। यह टूल ऑटोमैटिकली <strong>15KB</strong> सेट करके रखता है ताकि &quot;too small&quot; या &quot;too large&quot; एरर बिल्कुल न आए।
+          </section>
         </div>
       }
     />

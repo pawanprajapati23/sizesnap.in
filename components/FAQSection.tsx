@@ -16,7 +16,7 @@ const FAQSection = () => {
     },
     {
       question: 'Is it safe for professional use?',
-      answer: 'Yes. The app is client‑side only, contains no tracking pixels, and is built with modern security practices. You can also use it for business‑critical PDF compression without risking data leakage.'
+      answer: 'Yes. All file compression, resizing, and PDF processing runs locally in your browser so your documents are never uploaded to our servers. Standard analytics and advertising cookies used to keep SizeSnap free are explained in our Privacy Policy.'
     }
   ];
 

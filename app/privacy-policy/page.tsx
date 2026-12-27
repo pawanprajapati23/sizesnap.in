@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
             <Shield className="h-6 w-6 text-[#414FA8]" />
             <h1 className="text-2xl font-bold text-gray-900">Privacy Policy</h1>
           </div>
-          <p className="text-xs text-gray-500 mb-6">Last updated: April 2026</p>
+          <p className="text-xs text-gray-500 mb-6">Last updated: December 2026</p>
 
           <section className="space-y-6 text-xs sm:text-sm text-gray-700 leading-relaxed">
             <div>
@@ -49,9 +49,12 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div>
-              <h2 className="text-base font-bold text-gray-900 mb-2">3. Log Data &amp; Privacy-Respecting Analytics</h2>
+              <h2 className="text-base font-bold text-gray-900 mb-2">3. Log Data, Analytics &amp; Voluntary Feedback</h2>
+              <p className="mb-2">
+                Like most websites, SizeSnap may collect non-personally identifiable diagnostic and traffic metrics (such as page views, device type, browser type, and aggregate tool usage) through Google Analytics, Vercel Analytics, Vercel Speed Insights, and Firebase analytics counters strictly to improve site speed, fix bugs, and understand which tools help users most.
+              </p>
               <p>
-                Like most websites, SizeSnap may collect non-personally identifiable diagnostic and traffic metrics (such as page views, device type, browser type, and aggregate tool usage) through Google Analytics and hosting performance telemetry strictly to improve site speed, fix bugs, and understand which tools help users most.
+                If you voluntarily submit a message, rating, or optional email address through our Contact page or feedback widget, we store only the message content, rating, tool page URL, and timestamp you chose to send so we can respond or improve that tool. Processed images and PDFs are never attached or stored.
               </p>
             </div>
 

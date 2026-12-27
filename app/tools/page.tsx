@@ -49,6 +49,46 @@ export default function ToolsDirectoryPage() {
 
           <ToolDirectory hideHeroHeading />
 
+          <section className="max-w-7xl mx-auto mt-10 bg-white p-5 sm:p-8 rounded-[4px] border border-gray-200 shadow-xs space-y-6">
+            <div>
+              <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-2">
+                How SizeSnap Tools Are Organized
+              </h2>
+              <p className="text-xs sm:text-sm text-gray-700 leading-relaxed max-w-4xl">
+                Every utility listed above runs locally inside your browser—there is no signup, watermark, or backend upload queue. To help you finish tasks faster, tools are grouped by real-world workflow rather than generic file extensions.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+              <div className="p-4 rounded border border-gray-200 bg-gray-50/70 space-y-1.5">
+                <h3 className="font-bold text-gray-900">Govt Exam &amp; ID Formatting</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  Exact-KB photo &amp; signature compressors (5KB–200KB), passport templates, and name/date overlays built for Indian recruitment portals.
+                </p>
+                <Link href="/exams" className="inline-block text-[#414FA8] font-semibold hover:underline pt-1">
+                  Open Exam Presets →
+                </Link>
+              </div>
+              <div className="p-4 rounded border border-gray-200 bg-gray-50/70 space-y-1.5">
+                <h3 className="font-bold text-gray-900">PDF &amp; Academic Utilities</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  Compress marksheets under 100KB–140KB, merge or unlock Aadhaar/bank PDFs safely, and calculate CGPA, SGPA, percentages, and 75% attendance.
+                </p>
+                <Link href="/pdf-tools" className="inline-block text-[#414FA8] font-semibold hover:underline pt-1">
+                  Browse PDF Tools →
+                </Link>
+              </div>
+              <div className="p-4 rounded border border-gray-200 bg-gray-50/70 space-y-1.5">
+                <h3 className="font-bold text-gray-900">Daily Business &amp; Device Tools</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  Generate GST invoices, rent receipts, salary slips, UPI QR codes, Indian tax estimates, and quick browser-based display or speed checks.
+                </p>
+                <Link href="/blog" className="inline-block text-[#414FA8] font-semibold hover:underline pt-1">
+                  Read How-To Guides →
+                </Link>
+              </div>
+            </div>
+          </section>
+
         </main>
 
         <Footer />

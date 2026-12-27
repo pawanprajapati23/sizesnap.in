@@ -73,19 +73,56 @@ export default function CompressImageTo5KbPage() {
       relatedSlugs={RELATED_SLUGS}
       faqs={FAQS}
       articleHtml={
-        <div className="space-y-4">
-          <h2 className="text-base sm:text-lg font-bold text-gray-900 border-b border-gray-100 pb-2">
-            How to Compress Signatures Down to 5KB Without Blurriness
-          </h2>
-          <p>
-            Certain state recruitment portals, judicial court services, and scholarship boards enforce strict
-            file limits of <strong className="text-blue-700">Max 5 KB or 10 KB</strong> for signatures and thumbprints.
-          </p>
-          <p>
-            When reducing an image down to 5 KB, standard compression tools often cause severe artifacting.
-            SizeSnap balances resolution scaling and high-contrast quantization so that candidate signatures remain
-            sharp, crisp, and verifiable.
-          </p>
+        <div className="space-y-6 text-sm text-gray-700 leading-relaxed">
+          <section>
+            <h2 className="text-base sm:text-lg font-bold text-gray-900 border-b border-gray-100 pb-2 mb-3">
+              How to Compress Signatures Down to 5KB Without Blurriness
+            </h2>
+            <p className="mb-3">
+              Certain state recruitment portals, judicial court services, high court clerk forms, and scholarship boards enforce ultra-strict upload caps of <strong>Max 5 KB to 10 KB</strong> for signatures, initials, and rubber stamps.
+            </p>
+            <p>
+              When shrinking a smartphone photo (2MB–5MB) down to 5KB, naive compressors smear black ink into grey blocks. SizeSnap strips invisible EXIF metadata first and carefully balances resolution and JPEG quality inside your browser so strokes remain dark, readable, and compliant.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-base sm:text-lg font-bold text-gray-900 mb-3">
+              Recommended Setup Before Compressing to 5KB
+            </h2>
+            <div className="overflow-x-auto border border-gray-200 rounded-md">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="bg-gray-50 border-b border-gray-200">
+                    <th className="py-2 px-3 font-semibold text-gray-800">Step</th>
+                    <th className="py-2 px-3 font-semibold text-gray-800">Best Practice</th>
+                    <th className="py-2 px-3 font-semibold text-gray-800">Why It Matters at 5KB</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  <tr>
+                    <td className="py-2 px-3 font-medium text-gray-900">1. Paper &amp; Ink</td>
+                    <td className="py-2 px-3">Plain unruled white paper, thick black pen</td>
+                    <td className="py-2 px-3">Ruled lines and faint ink waste scarce JPEG bytes</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 px-3 font-medium text-gray-900">2. Tight Crop</td>
+                    <td className="py-2 px-3">Leave only 3–5 mm margin around ink</td>
+                    <td className="py-2 px-3">Prevents blurry tiny signatures after resizing</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 px-3 font-medium text-gray-900">3. Bright Light</td>
+                    <td className="py-2 px-3">Capture near a window without flash glare</td>
+                    <td className="py-2 px-3">Clean white backgrounds compress much smaller</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="bg-indigo-50/50 border border-indigo-100 rounded-md p-4 text-xs sm:text-sm">
+            <strong>Hindi Quick Tip (सिग्नेचर को 5KB कैसे बनाएं):</strong> सादे सफेद कागज़ पर मोटे काले पेन से साइन करके अच्छी रोशनी में फोटो लें और चारों तरफ से क्रॉप कर लें। ऊपर अपलोड करने पर SizeSnap बिना सर्वर पर भेजे आपका साइन 5KB से नीचे साफ JPG में तैयार कर देगा।
+          </section>
         </div>
       }
     />

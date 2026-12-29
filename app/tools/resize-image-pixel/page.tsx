@@ -5,6 +5,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { Sidebar } from '@/components/Sidebar';
 import { PixelResizer } from '@/components/tool-ui/PixelResizer';
+import { ExactPixelLinks } from '@/components/tool-ui/ExactPixelLinks';
 import { ALL_TOOLS } from '@/data/tools';
 import { ToolButton } from '@/components/ToolButton';
 import { ChevronRight, HelpCircle, Lock, Zap, Shield } from 'lucide-react';
@@ -117,6 +118,9 @@ export default function ResizeImagePixelPage() {
 
             {/* Interactive Pixel Resizer Engine */}
             <PixelResizer />
+
+            {/* 1-Click Exact-Pixel Exam Presets */}
+            <ExactPixelLinks />
 
             {/* Quick Links to Sister Tools */}
             <div className="bg-white p-4 rounded-[4px] border border-gray-200">

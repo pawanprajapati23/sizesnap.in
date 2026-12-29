@@ -78,7 +78,7 @@ export const BUILTIN_ARTICLES: Article[] = [
     readingTime: 6,
     publishedAt: 1773000000000,
     createdAt: 1773000000000,
-    seoTitle: 'SSC CGL 2026 Photo Size (3.5x4.5 cm), Name & Date Format, 20KB-50KB Guide',
+    seoTitle: 'SSC CGL 2026–27 Photo Size (3.5x4.5 cm), Name & Date Format, 20KB-50KB Guide',
     seoDescription: 'Complete official guide for SSC CGL 2026 photo requirements. Learn exact 3.5×4.5 cm dimensions, 20KB–50KB file size limits, Name & Date (DOP) rules, and avoid form rejection.',
     canonicalUrl: 'https://www.sizesnap.in/blog/ssc-cgl-photo-size-name-date-guidelines-2026',
     relatedTools: ['passport-photo-maker', 'reduce-image-size-in-kb', 'generate-signature'],
@@ -182,7 +182,7 @@ export const BUILTIN_ARTICLES: Article[] = [
     readingTime: 7,
     publishedAt: 1773100000000,
     createdAt: 1773100000000,
-    seoTitle: 'UPSC Photo & Signature Size 2026: OTR Dimensions (350x350 px), Name & Date, 20KB-300KB Guide',
+    seoTitle: 'UPSC Photo & Signature Size 2026–27: OTR Dimensions, Name & Date, 20KB-300KB Guide',
     seoDescription: 'Complete official UPSC 2026 photo and signature specifications. Exact dimensions (350x350 to 1000x1000 px), 20KB-300KB file size limits, Name & Date rules, and free online resizing tools.',
     canonicalUrl: 'https://www.sizesnap.in/blog/upsc-photo-signature-size-otr-guidelines-2026',
     relatedTools: ['passport-photo-maker', 'generate-signature', 'reduce-image-size-in-kb'],
@@ -518,7 +518,7 @@ export const BUILTIN_ARTICLES: Article[] = [
     seoTitle: 'AKTU CGPA to Percentage Formula 2026: Official Circular & Conversion Guide',
     seoDescription: 'Convert AKTU CGPA to percentage with official university formulas. Complete guide for B.Tech, MBA, MCA students with division classification, examples, and free online calculator.',
     canonicalUrl: 'https://www.sizesnap.in/blog/aktu-cgpa-to-percentage-formula-conversion-guide',
-    relatedTools: ['cgpa-to-percentage', 'marks-percentage-calculator', 'attendance-calculator'],
+    relatedTools: ['cgpa-calculator', 'marks-percentage-calculator', 'attendance-calculator'],
     relatedArticles: ['cbse-cgpa-to-percentage-formula-conversion-guide', 'college-attendance-calculator-75-percent-rule-guide'],
     content: `
 <h2>The Official AKTU CGPA to Percentage Formula Explained</h2>
@@ -620,7 +620,7 @@ export const BUILTIN_ARTICLES: Article[] = [
     readingTime: 7,
     publishedAt: 1773180000000,
     createdAt: 1773180000000,
-    seoTitle: 'IBPS & SBI Photo, Signature, Thumb & Declaration Size Guide 2026',
+    seoTitle: 'IBPS & SBI Photo, Signature, Thumb & Declaration Size Guide 2026–27',
     seoDescription: 'Official document upload specifications for IBPS and SBI exams. Exact KB limits, dimensions, verbatim handwritten declaration text, and free instant resizing tools.',
     canonicalUrl: 'https://www.sizesnap.in/blog/ibps-sbi-photo-signature-thumb-declaration-guidelines',
     relatedTools: ['generate-signature', 'passport-photo-maker', 'compress-image-to-50kb'],
@@ -723,7 +723,7 @@ export const BUILTIN_ARTICLES: Article[] = [
     readingTime: 7,
     publishedAt: 1773200000000,
     createdAt: 1773200000000,
-    seoTitle: 'NEET UG 2026 Photo Size: 4x6 Postcard, Passport, Thumb Impression Guide',
+    seoTitle: 'NEET UG 2026–27 Photo Size: 4x6 Postcard, Passport, Thumb Impression Guide',
     seoDescription: 'Official NTA NEET 2026 photo specifications: 4x6 inch Postcard photo (10KB-200KB), Passport photo with Name & Date, Fingerprints & Signature rules explained.',
     canonicalUrl: 'https://www.sizesnap.in/blog/neet-ug-photo-size-postcard-passport-thumb-guidelines-2026',
     relatedTools: ['passport-photo-maker', 'compress-image-to-100kb', 'compress-image-to-200kb'],
@@ -822,7 +822,7 @@ export const BUILTIN_ARTICLES: Article[] = [
     readingTime: 6,
     publishedAt: 1773220000000,
     createdAt: 1773220000000,
-    seoTitle: 'UP Police Photo & Signature Size 2026: 20KB-50KB UPPRPB Guidelines',
+    seoTitle: 'UP Police Photo & Signature Size 2026–27: 20KB-50KB UPPRPB Guidelines',
     seoDescription: 'Complete guide for UP Police Constable & SI document upload. Photo size (20KB-50KB, 35x45mm), Signature (5KB-20KB), background specifications, and instant resizer tools.',
     canonicalUrl: 'https://www.sizesnap.in/blog/up-police-photo-signature-size-guidelines-2026',
     relatedTools: ['passport-photo-maker', 'generate-signature', 'compress-image-to-20kb'],
@@ -897,7 +897,7 @@ export const BUILTIN_ARTICLES: Article[] = [
     readingTime: 6,
     publishedAt: 1773240000000,
     createdAt: 1773240000000,
-    seoTitle: 'Delhi Police Photo & Signature Size 2026: SSC Portal Upload Guidelines',
+    seoTitle: 'Delhi Police Photo & Signature Size 2026–27: SSC Portal Upload Guidelines',
     seoDescription: 'Official photo and signature specifications for Delhi Police Constable and Head Constable recruitment. Exact dimensions (3.5x4.5 cm), 20KB-50KB limits, and rejection fixes.',
     canonicalUrl: 'https://www.sizesnap.in/blog/delhi-police-photo-signature-size-guidelines-2026',
     relatedTools: ['passport-photo-maker', 'generate-signature', 'compress-image-to-50kb'],
@@ -979,7 +979,7 @@ export const BUILTIN_ARTICLES: Article[] = [
     seoTitle: 'CBSE CGPA to Percentage Formula (Why 9.5?): Conversion Guide 2026',
     seoDescription: 'How to convert CBSE CGPA to percentage using official 9.5 multiplier. Examples for Class 10 & 12, subject-wise GP calculation, and free instant calculator.',
     canonicalUrl: 'https://www.sizesnap.in/blog/cbse-cgpa-to-percentage-formula-conversion-guide',
-    relatedTools: ['cgpa-to-percentage', 'marks-percentage-calculator', 'percentage-calculator'],
+    relatedTools: ['cgpa-calculator', 'marks-percentage-calculator', 'percentage-calculator'],
     relatedArticles: ['aktu-cgpa-to-percentage-formula-conversion-guide', 'college-attendance-calculator-75-percent-rule-guide'],
     content: `
 <h2>The Official CBSE CGPA to Percentage Conversion Formula</h2>
@@ -1293,7 +1293,7 @@ You must attend the next <strong>25 classes in a row</strong> to climb back to 7
     readingTime: 7,
     publishedAt: 1773340000000,
     createdAt: 1773340000000,
-    seoTitle: 'GATE 2026 Photo & Signature Size: GOAPS Dimensions, 5KB-200KB Rules',
+    seoTitle: 'GATE 2026–27 Photo & Signature Size: GOAPS Dimensions, 5KB-200KB Rules',
     seoDescription: 'Official GATE 2026 photograph and signature specifications for GOAPS. Exact pixel dimensions (240x320 to 480x640), 5KB-200KB file sizes, aspect ratios, and free online resizing.',
     canonicalUrl: 'https://www.sizesnap.in/blog/gate-exam-photo-signature-dimensions-guidelines-2026',
     relatedTools: ['passport-photo-maker', 'generate-signature', 'reduce-image-size-in-kb'],
@@ -1477,7 +1477,7 @@ You must attend the next <strong>25 classes in a row</strong> to climb back to 7
     readingTime: 6,
     publishedAt: 1773380000000,
     createdAt: 1773380000000,
-    seoTitle: 'RRB Railway Photo & Signature Size 2026: ALP, NTPC 30KB-70KB Guide',
+    seoTitle: 'RRB Railway Photo & Signature Size 2026–27: ALP, NTPC 30KB-70KB Guide',
     seoDescription: 'Official RRB Railway photo and signature upload rules for ALP, Technician, and NTPC. Exact 35x45mm dimensions, 30KB-70KB limits, white background rules, and free tools.',
     canonicalUrl: 'https://www.sizesnap.in/blog/rrb-railway-photo-signature-size-guidelines-2026',
     relatedTools: ['passport-photo-maker', 'generate-signature', 'compress-image-to-50kb'],
@@ -2620,7 +2620,7 @@ Yes, religious headgear (such as a turban or hijab) is permitted, provided it do
     seoTitle: "How to Resize Photo & Signature to 14KB / 15KB Online Free (Exact Size in KB)",
     seoDescription: "Resize any photo or signature to exact 14KB, 12KB, or 15KB online for government job applications (SSC, UPPSC, BPSC, IBPS). 100% free, sharp quality, zero privacy risk.",
     canonicalUrl: "https://www.sizesnap.in/blog/how-to-resize-photo-signature-to-14kb-15kb-online",
-    relatedTools: ["14kb-photo-size", "12kb-photo-size", "13kb-photo-size", "compress-image-between-10kb-to-20kb", "compress-image-to-20kb"],
+    relatedTools: ["14kb-photo-size", "compress-image-to-12kb", "compress-image-to-13kb", "compress-image-between-10kb-to-20kb", "compress-image-to-20kb"],
     relatedArticles: ["how-to-resize-signature-to-10kb-20kb-online", "ssc-live-photo-capture-signature-upload-error-fix-2026", "how-to-reduce-image-size-in-kb-without-losing-quality"],
     content: `<h2>The 10KB–20KB Dilemma: Why Portals Reject 9.9KB and 20.1KB</h2>
 <p>If you have ever applied for an Indian government examination—such as SSC CGL, CHSL, MTS, UPPSC, BPSC, IBPS Bank PO/Clerk, DSSSB, or Railway RRB—you have likely encountered the infamous error message: <em>&quot;Uploaded file size must be between 10 KB and 20 KB&quot;</em>.</p>
@@ -3591,5 +3591,729 @@ Yes, religious headgear (such as a turban or hijab) is permitted, provided it do
 
 <h2>3. Create Your Free Watermark-Free Biodata PDF in 2 Minutes</h2>
 <p>Build a traditional Royal Maroon, Peacock Navy, or Classic Ivory marriage biodata with optional photo upload and zero watermarks using our <a href="/tools/marriage-biodata-maker">Free Indian Marriage Biodata Maker PDF</a>. Everything stays 100% private inside your browser. Looking for a job CV instead? Try our <a href="/tools/resume-biodata-maker">ATS Resume &amp; Biodata PDF Maker</a>.</p>`,
+  },
+  {
+    id: 'hssc-cet-haryana-photo-signature-size-guidelines-2027',
+    title: 'HSSC CET Haryana 2027: Photo (200×230 px, 20–50KB) & Signature (140×60 px) Guide',
+    slug: 'hssc-cet-haryana-photo-signature-size-guidelines-2027',
+    excerpt:
+      'Official HSSC CET Group C, Group D & Haryana Police 2027 photo (200×230 px, 20–50 KB) and signature (140×60 px, 10–20 KB) upload rules with free exact-size converter links.',
+    category: 'exam-guides',
+    tags: ['HSSC CET 2027', 'Haryana Police', '200x230 Photo', '140x60 Signature', 'Govt Exam'],
+    status: 'PUBLISHED',
+    featured: true,
+    priority: 10,
+    author: {
+      name: 'SizeSnap Exam Research Team',
+      role: 'Govt Exam Documentation Specialist',
+    },
+    readingTime: 5,
+    publishedAt: 1798416000000,
+    createdAt: 1798416000000,
+    updatedAt: 1798416000000,
+    lastVerifiedAt: 1798416000000,
+    examYear: '2027',
+    examName: 'HSSC CET Group C, Group D & Haryana Police',
+    seoTitle: 'HSSC CET Haryana 2027 Photo (200×230, 20–50KB) & Signature (140×60, 10–20KB) Guide',
+    seoDescription:
+      'Resize photo to exact 200×230 px (20–50 KB JPG) and signature to 140×60 px (10–20 KB JPG) for HSSC CET Haryana 2027 Group C/D and Police forms. Instant free tools.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/hssc-cet-haryana-photo-signature-size-guidelines-2027',
+    officialSources: [{ name: 'Haryana Staff Selection Commission (hssc.gov.in)', url: 'https://hssc.gov.in/' }],
+    relatedTools: [
+      'resize-image-200x230-pixels',
+      'resize-image-140x60-pixels',
+      'signature-resizer-10kb-to-20kb',
+      'compress-image-between-20kb-to-50kb',
+    ],
+    relatedArticles: [
+      'file-size-between-20kb-and-50kb-upload-error-fix',
+      'signature-blur-upload-error-fix-10kb-20kb-guide',
+      'up-police-photo-signature-size-guidelines-2026',
+    ],
+    content: `
+<h2>HSSC CET Haryana 2027 Photo &amp; Signature Official Specifications</h2>
+<p>Haryana Staff Selection Commission (HSSC) CET Group D, Group C, aur Haryana Police ke online forms bharte waqt sabse zyada candidates ka upload sirf galat pixel dimension ya file size limit ki wajah se reject hota hai. Neeche verified table check karein aur seedha exact-size JPG banayein:</p>
+
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; border: 1px solid #E5E7EB;">
+  <thead>
+    <tr style="background-color: #F3F4F6; text-align: left;">
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Document</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Pixel Size</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">File Size Limit</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Format</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Passport Photograph</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>200 × 230 px</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">20 KB – 50 KB</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">JPG / JPEG only</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Signature</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>140 × 60 px</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">10 KB – 20 KB</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">JPG / JPEG only</td>
+    </tr>
+  </tbody>
+</table>
+
+<div style="background-color: #EEF1FB; border-left: 4px solid #414FA8; padding: 16px; margin: 24px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: bold; color: #414FA8;">⚡ 1-Click HSSC CET 2027 Resizer:</p>
+  <p style="margin: 6px 0 0 0; color: #1F2937;">Seedha apna photo aur signature exact HSSC format me convert karein: <a href="/exams/hssc-cet-haryana-photo-signature-resizer" style="color: #414FA8; text-decoration: underline; font-weight: bold;">HSSC CET Haryana Photo &amp; Signature Resizer</a> ya alag-alag use karein <a href="/tools/resize-image-200x230-pixels" style="color: #414FA8; text-decoration: underline; font-weight: bold;">200×230 px Photo Converter</a> aur <a href="/tools/resize-image-140x60-pixels" style="color: #414FA8; text-decoration: underline; font-weight: bold;">140×60 px Signature Converter</a>.</p>
+</div>
+
+<h2>Step-by-Step: Mobile Se HSSC Photo Aur Sign Kaise Banayein</h2>
+<ol>
+  <li><strong>Plain White Background Photo:</strong> Daylight me seedhe khade hokar photo lein, dono kaan visible hon aur sunglasses/cap na pehnein. Agar background dark ya coloured hai to pehle <a href="/tools/white-background-passport-photo">White Background Passport Photo tool</a> se clean karein.</li>
+  <li><strong>Exact 200×230 px Set Karein:</strong> <a href="/tools/resize-image-200x230-pixels">200×230 Pixel Resizer</a> open karke photo upload karein — output automatic <strong>35–40 KB</strong> ke beech lock ho jayega jo 20–50 KB aur 10–40 KB dono notices me safe hai.</li>
+  <li><strong>Signature 140×60 px Banayein:</strong> Safed unruled paper par black ink pen se running hand signature karein (CAPITAL LETTERS reject ho sakte hain) aur <a href="/tools/resize-image-140x60-pixels">140×60 Pixel Resizer</a> se <strong>15 KB JPG</strong> save karein.</li>
+</ol>
+
+<h2>Common HSSC Upload Errors &amp; Quick Fix</h2>
+<ul>
+  <li><strong>Invalid File Type:</strong> WhatsApp screenshot ya PNG/WebP ko rename karke <code>.jpg</code> mat banayein. Hamesha SizeSnap se true JPEG export download karein.</li>
+  <li><strong>File Size Too Small (e.g., 12 KB photo):</strong> Agar portal minimum 20 KB maang raha hai to <a href="/tools/compress-image-between-20kb-to-50kb">20KB–50KB Smart Compressor</a> use karein — ye bina blur kiye size ko safe range me la deta hai.</li>
+</ul>`,
+  },
+  {
+    id: 'kerala-psc-thulasi-photo-name-date-signature-size-2027',
+    title: 'Kerala PSC Thulasi 2027: Photo (150×200 px, Name & Date) & Signature (150×100 px)',
+    slug: 'kerala-psc-thulasi-photo-name-date-signature-size-2027',
+    excerpt:
+      'Complete Kerala PSC Thulasi OTR 2027 guide: exact 150×200 px photo (max 30 KB) with mandatory bottom Name & Date strip and 150×100 px signature (max 30 KB).',
+    category: 'exam-guides',
+    tags: ['Kerala PSC', 'Thulasi OTR', '150x200 Photo', 'Name and Date', 'Signature 150x100'],
+    status: 'PUBLISHED',
+    featured: false,
+    priority: 10,
+    author: {
+      name: 'SizeSnap Exam Research Team',
+      role: 'Govt Exam Documentation Specialist',
+    },
+    readingTime: 5,
+    publishedAt: 1798415400000,
+    createdAt: 1798415400000,
+    updatedAt: 1798415400000,
+    lastVerifiedAt: 1798415400000,
+    examYear: '2027',
+    examName: 'Kerala PSC Thulasi OTR (LDC, LGS, Degree Level)',
+    seoTitle: 'Kerala PSC Thulasi Photo (150×200 px, 30KB, Name & Date) & Sign (150×100 px)',
+    seoDescription:
+      'Create Kerala PSC Thulasi OTR compliant 150×200 px photo (under 30 KB) with mandatory Name & Date strip and 150×100 px signature instantly online.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/kerala-psc-thulasi-photo-name-date-signature-size-2027',
+    officialSources: [{ name: 'Kerala PSC Thulasi Portal', url: 'https://thulasi.psc.kerala.gov.in/' }],
+    relatedTools: [
+      'add-name-and-date-on-photo',
+      'compress-image-to-30kb',
+      'resize-image-pixel',
+      'white-background-passport-photo',
+    ],
+    relatedArticles: [
+      'tnpsc-photo-signature-size-name-date-guidelines-2027',
+      'passport-photo-white-background-kaise-kare-mobile-se',
+    ],
+    content: `
+<h2>Kerala PSC Thulasi Official Photo &amp; Signature Rules (2027)</h2>
+<p>Kerala Public Service Commission (Thulasi OTR) strictly rejects any uploaded passport photograph missing the <strong>Candidate Name</strong> and <strong>Date of Photo</strong> white strip at the bottom. Use the exact verified specifications below for LDC, LGS, Secretariat Assistant, Kerala Police, and Degree Level exams:</p>
+
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; border: 1px solid #E5E7EB;">
+  <thead>
+    <tr style="background-color: #F3F4F6; text-align: left;">
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Upload Field</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Exact Dimensions</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Max File Size</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Special Rule</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>OTR Photograph</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>150 × 200 px</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">10 KB – 30 KB (JPG)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Mandatory Name &amp; Date strip at bottom</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Signature</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>150 × 100 px</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">10 KB – 30 KB (JPG)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Black or dark blue ink on plain white paper</td>
+    </tr>
+  </tbody>
+</table>
+
+<div style="background-color: #EEF1FB; border-left: 4px solid #414FA8; padding: 16px; margin: 24px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: bold; color: #414FA8;">⚡ Ready-Made Kerala PSC Thulasi Tool:</p>
+  <p style="margin: 6px 0 0 0; color: #1F2937;">Auto-add your Name &amp; Date strip and lock exact 150×200 / 150×100 pixels under 30 KB with <a href="/exams/kerala-psc-thulasi-photo-signature-resizer" style="color: #414FA8; text-decoration: underline; font-weight: bold;">Kerala PSC Thulasi Photo &amp; Signature Resizer</a>. Need only the DOP strip? Use <a href="/tools/add-name-and-date-on-photo" style="color: #414FA8; text-decoration: underline; font-weight: bold;">Add Name &amp; Date on Photo Tool</a>.</p>
+</div>
+
+<h2>Important Rules to Avoid Thulasi Profile Rejection</h2>
+<ul>
+  <li><strong>Photo Recency:</strong> Photograph must be taken within the last <strong>6 months</strong>, with a plain white or light-colored background.</li>
+  <li><strong>Legible Bottom Strip:</strong> Because 150×200 px is compact, use uppercase letters and keep your name short or initials-first so the text stays crisp inside the 30 KB JPEG.</li>
+  <li><strong>No Spectacle Glare:</strong> Remove glasses if there is any reflection, and keep both ears clearly visible.</li>
+  <li><strong>Exact Signature Ratio:</strong> Crop extra empty white margins before exporting to 150 × 100 px using our <a href="/tools/compress-image-to-30kb">30KB Image Compressor</a>.</li>
+</ul>`,
+  },
+  {
+    id: 'wbpsc-wbp-police-photo-signature-size-guidelines-2027',
+    title: 'WBPSC & WB Police (WBP) 2027: Photo (138×177 px, 20–100KB) & Signature Guide',
+    slug: 'wbpsc-wbp-police-photo-signature-size-guidelines-2027',
+    excerpt:
+      'Exact WBPSC (WBCS, Clerkship, Food SI) and West Bengal Police (WBP / WBPRB Constable, SI, Jail Warder) photo and signature pixel & KB rules for 2027.',
+    category: 'exam-guides',
+    tags: ['WBPSC', 'WBP Police', 'WBPRB', '138x177 Photo', 'West Bengal Exams 2027'],
+    status: 'PUBLISHED',
+    featured: false,
+    priority: 9,
+    author: {
+      name: 'SizeSnap Exam Research Team',
+      role: 'Govt Exam Documentation Specialist',
+    },
+    readingTime: 5,
+    publishedAt: 1798414800000,
+    createdAt: 1798414800000,
+    updatedAt: 1798414800000,
+    lastVerifiedAt: 1798414800000,
+    examYear: '2027',
+    examName: 'WBPSC WBCS / Clerkship & WBPRB Police',
+    seoTitle: 'WBPSC & WBP Police 2027 Photo (138×177 px, 20–100KB) & Sign (10–20KB) Guide',
+    seoDescription:
+      'Format photo (138×177 px, 20–100 KB) and signature (138×59 px, 10–20 KB) for WBPSC WBCS, Clerkship, Food SI, WBP Constable & Jail Warder 2027.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/wbpsc-wbp-police-photo-signature-size-guidelines-2027',
+    officialSources: [
+      { name: 'WBPSC Official Portal (psc.wb.gov.in)', url: 'https://psc.wb.gov.in/' },
+      { name: 'WBPRB Police Portal (prb.wb.gov.in)', url: 'https://prb.wb.gov.in/' },
+    ],
+    relatedTools: [
+      'compress-image-to-50kb',
+      'signature-resizer-10kb-to-20kb',
+      'resize-image-pixel',
+      'white-background-passport-photo',
+    ],
+    relatedArticles: [
+      'file-size-between-20kb-and-50kb-upload-error-fix',
+      'signature-blur-upload-error-fix-10kb-20kb-guide',
+    ],
+    content: `
+<h2>WBPSC &amp; West Bengal Police (WBPRB) Photo &amp; Signature Specs 2027</h2>
+<p>Applying for WBCS, Clerkship, Miscellaneous, Food SI on <strong>psc.wb.gov.in</strong> or WBP Constable / SI / Jail Warder on <strong>prb.wb.gov.in</strong>? Both portals reject oversized JPGs or renamed PNG screenshots. Check this quick-reference chart:</p>
+
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; border: 1px solid #E5E7EB;">
+  <thead>
+    <tr style="background-color: #F3F4F6; text-align: left;">
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Exam Board</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Photo Size</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Signature Size</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>WBPSC (WBCS / Clerkship)</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">138 × 177 px • 20 KB – 100 KB (JPG)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">138 × 59 px • 10 KB – 20 KB (JPG)</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>WBP Police / Jail Warder</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">10 KB – 50 KB • White Background (JPG)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">10 KB – 30 KB • Black/Blue Ink (JPG)</td>
+    </tr>
+  </tbody>
+</table>
+
+<div style="background-color: #EEF1FB; border-left: 4px solid #414FA8; padding: 16px; margin: 24px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: bold; color: #414FA8;">⚡ Instant West Bengal Exam Resizer:</p>
+  <p style="margin: 6px 0 0 0; color: #1F2937;">Resize once for both portals (sweet spot <strong>42 KB photo</strong> &amp; <strong>15 KB signature</strong>): <a href="/exams/wbpsc-wbp-photo-signature-resizer" style="color: #414FA8; text-decoration: underline; font-weight: bold;">WBPSC &amp; WBP Police Photo &amp; Signature Resizer</a>. Need custom 200×240 px? Open <a href="/tools/resize-image-pixel" style="color: #414FA8; text-decoration: underline; font-weight: bold;">Custom Pixel Resizer</a>.</p>
+</div>
+
+<h2>3 Golden Tips for Fast WBPSC / WBPRB Approval</h2>
+<ol>
+  <li><strong>Keep Photos Between 25 KB – 48 KB:</strong> That single file works smoothly across WBPSC (20–100 KB) and WBP Police (10–50 KB) portals without re-resizing.</li>
+  <li><strong>Strict Plain White Background:</strong> WBP notifications explicitly emphasize a white background — fix home wall photos free with our <a href="/tools/white-background-passport-photo">White Background Passport Photo tool</a>.</li>
+  <li><strong>Clean Tight Signature Crop:</strong> Remove gray edges around your signature before compressing with our <a href="/tools/signature-resizer-10kb-to-20kb">10–20 KB Signature Resizer</a>.</li>
+</ol>`,
+  },
+  {
+    id: 'mpsc-maharashtra-photo-signature-size-guidelines-2027',
+    title: 'MPSC Maharashtra 2027: Photo (275×354 px, 20–50KB) & Signature (275×118 px) Guide',
+    slug: 'mpsc-maharashtra-photo-signature-size-guidelines-2027',
+    excerpt:
+      'Complete mpsconline.gov.in upload guide for MPSC Rajyaseva, Combine Group B & C, PSI/STI/ASO: exact 275×354 px photo (20–50 KB) and 275×118 px signature (10–20 KB).',
+    category: 'exam-guides',
+    tags: ['MPSC 2027', 'MPSC Rajyaseva', 'Combine Group B C', '275x354 Photo', 'Maharashtra Exam'],
+    status: 'PUBLISHED',
+    featured: false,
+    priority: 9,
+    author: {
+      name: 'SizeSnap Exam Research Team',
+      role: 'Govt Exam Documentation Specialist',
+    },
+    readingTime: 4,
+    publishedAt: 1798414200000,
+    createdAt: 1798414200000,
+    updatedAt: 1798414200000,
+    lastVerifiedAt: 1798414200000,
+    examYear: '2027',
+    examName: 'MPSC Rajyaseva & Combined Group B/C',
+    seoTitle: 'MPSC 2027 Photo (275×354 px, 20–50KB) & Signature (275×118 px, 10–20KB) Guide',
+    seoDescription:
+      'Official MPSC Maharashtra photo and signature specifications for mpsconline.gov.in. Resize to 275×354 px (20–50 KB) & 275×118 px (10–20 KB) in 1 click.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/mpsc-maharashtra-photo-signature-size-guidelines-2027',
+    officialSources: [{ name: 'MPSC Online Portal (mpsconline.gov.in)', url: 'https://mpsconline.gov.in/' }],
+    relatedTools: [
+      'compress-image-between-20kb-to-50kb',
+      'signature-resizer-10kb-to-20kb',
+      'resize-image-3-5cm-4-5cm',
+      'compress-pdf-200kb',
+    ],
+    relatedArticles: [
+      'file-size-between-20kb-and-50kb-upload-error-fix',
+      'upsc-photo-signature-size-otr-guidelines-2026',
+    ],
+    content: `
+<h2>Official MPSC Maharashtra Upload Specifications (2027)</h2>
+<p>Maharashtra Public Service Commission (MPSC) Rajyaseva, Combine Group B &amp; C, PSI/STI/ASO, and Technical Service forms on <strong>mpsconline.gov.in</strong> enforce tight pixel and filename rules:</p>
+
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; border: 1px solid #E5E7EB;">
+  <thead>
+    <tr style="background-color: #F3F4F6; text-align: left;">
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Document</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Exact Size</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">File Limit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Passport Photo</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">275 × 354 px (3.5 × 4.5 cm)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">20 KB – 50 KB (JPG)</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Signature</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">275 × 118 px (3.5 × 1.5 cm)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">10 KB – 20 KB (JPG)</td>
+    </tr>
+  </tbody>
+</table>
+
+<div style="background-color: #EEF1FB; border-left: 4px solid #414FA8; padding: 16px; margin: 24px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: bold; color: #414FA8;">⚡ 1-Click MPSC Resizer:</p>
+  <p style="margin: 6px 0 0 0; color: #1F2937;">Resize both files accurately in seconds with <a href="/exams/mpsc-photo-signature-resizer" style="color: #414FA8; text-decoration: underline; font-weight: bold;">MPSC Maharashtra Photo &amp; Signature Resizer</a>. Need to shrink marksheets too? Use <a href="/tools/compress-pdf-200kb" style="color: #414FA8; text-decoration: underline; font-weight: bold;">Compress PDF to 200KB</a>.</p>
+</div>
+
+<h2>Why mpsconline.gov.in Sometimes Rejects Valid Photos</h2>
+<ul>
+  <li><strong>Long Filenames or Spaces:</strong> Always rename your exported files briefly as <code>photo.jpg</code> and <code>sign.jpg</code> before uploading.</li>
+  <li><strong>Exceeding 50 KB / 20 KB by Even 1 KB:</strong> Use our <a href="/tools/compress-image-between-20kb-to-50kb">20KB–50KB Compressor</a> (target 38 KB) and <a href="/tools/signature-resizer-10kb-to-20kb">10KB–20KB Signature Resizer</a> (target 15 KB) for guaranteed acceptance.</li>
+</ul>`,
+  },
+  {
+    id: 'tnpsc-photo-signature-size-name-date-guidelines-2027',
+    title: 'TNPSC 2027: Photo (276×354 px, Name & Date) & Signature (230×75 px) Guide',
+    slug: 'tnpsc-photo-signature-size-name-date-guidelines-2027',
+    excerpt:
+      'TNPSC Group 1, 2, 2A, 4 & VAO official photo upload guide: mandatory Name & Date strip (276×354 px, 20–50 KB) and 6×2 cm signature (230×75 px, 10–20 KB).',
+    category: 'exam-guides',
+    tags: ['TNPSC 2027', 'TNPSC Group 4', 'Name and Date', '276x354 Photo', 'Tamil Nadu Exam'],
+    status: 'PUBLISHED',
+    featured: false,
+    priority: 9,
+    author: {
+      name: 'SizeSnap Exam Research Team',
+      role: 'Govt Exam Documentation Specialist',
+    },
+    readingTime: 4,
+    publishedAt: 1798413600000,
+    createdAt: 1798413600000,
+    updatedAt: 1798413600000,
+    lastVerifiedAt: 1798413600000,
+    examYear: '2027',
+    examName: 'TNPSC Group 1, 2, 2A, 4 & OTR',
+    seoTitle: 'TNPSC 2027 Photo (Name & Date, 20–50KB) & Signature (230×75 px, 10–20KB)',
+    seoDescription:
+      'Add mandatory Name & Date strip on your TNPSC passport photo (276×354 px, 20–50 KB) and resize signature to 230×75 px (10–20 KB) free online.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/tnpsc-photo-signature-size-name-date-guidelines-2027',
+    officialSources: [{ name: 'TNPSC Official Portal (tnpsc.gov.in)', url: 'https://www.tnpsc.gov.in/' }],
+    relatedTools: [
+      'add-name-and-date-on-photo',
+      'compress-image-between-20kb-to-50kb',
+      'signature-resizer-10kb-to-20kb',
+      'white-background-passport-photo',
+    ],
+    relatedArticles: [
+      'kerala-psc-thulasi-photo-name-date-signature-size-2027',
+      'passport-photo-white-background-kaise-kare-mobile-se',
+    ],
+    content: `
+<h2>TNPSC Group 1, 2, 4 &amp; OTR Photo/Signature Rules (2027)</h2>
+<p>Tamil Nadu Public Service Commission (TNPSC) strictly requires a <strong>white bottom banner displaying your Candidate Name &amp; Date of Photography</strong> on your passport photo. Missing this strip is the #1 reason for TNPSC OTR rejection.</p>
+
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; border: 1px solid #E5E7EB;">
+  <thead>
+    <tr style="background-color: #F3F4F6; text-align: left;">
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Item</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Dimensions</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">File Size</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Photo + Name &amp; Date</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">276 × 354 px (3.5 × 4.5 cm)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">20 KB – 50 KB (JPG)</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>Signature</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">230 × 75 px (6 × 2 cm)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">10 KB – 20 KB (JPG)</td>
+    </tr>
+  </tbody>
+</table>
+
+<div style="background-color: #EEF1FB; border-left: 4px solid #414FA8; padding: 16px; margin: 24px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: bold; color: #414FA8;">⚡ Free TNPSC Auto-DOP Tool:</p>
+  <p style="margin: 6px 0 0 0; color: #1F2937;">Create your exact 276×354 px white-background photo with crisp Name &amp; Date strip plus 230×75 px signature in 10 seconds: <a href="/exams/tnpsc-photo-signature-resizer" style="color: #414FA8; text-decoration: underline; font-weight: bold;">TNPSC Photo &amp; Signature Resizer</a> or <a href="/tools/add-name-and-date-on-photo" style="color: #414FA8; text-decoration: underline; font-weight: bold;">Name &amp; Date on Photo Tool</a>.</p>
+</div>
+
+<h2>Checklist Before Submitting Your TNPSC Form</h2>
+<ul>
+  <li>Plain white background only — fix colored walls instantly via <a href="/tools/white-background-passport-photo">White Background Passport Photo</a>.</li>
+  <li>Draw a neat 6 × 2 cm box on white unruled paper, sign in black or dark blue ink (no block capitals), and export to 15 KB using our <a href="/tools/signature-resizer-10kb-to-20kb">10–20 KB Signature Resizer</a>.</li>
+</ul>`,
+  },
+  {
+    id: 'afcat-nda-cds-defence-photo-signature-size-2027',
+    title: 'AFCAT, NDA & CDS 2027: High-Res Photo, Triple Signature & Thumb Size Guide',
+    slug: 'afcat-nda-cds-defence-photo-signature-size-2027',
+    excerpt:
+      'Complete Indian Defence exam upload rules for 2027: AFCAT (100–200KB photo, 80–150KB sign, 50–100KB thumb) and UPSC NDA/CDS (550×550 px photo & vertical triple signature).',
+    category: 'exam-guides',
+    tags: ['AFCAT 2027', 'NDA 2027', 'CDS 2027', 'Triple Signature', 'Defence Exams'],
+    status: 'PUBLISHED',
+    featured: false,
+    priority: 9,
+    author: {
+      name: 'SizeSnap Exam Research Team',
+      role: 'Govt Exam Documentation Specialist',
+    },
+    readingTime: 5,
+    publishedAt: 1798413000000,
+    createdAt: 1798413000000,
+    updatedAt: 1798413000000,
+    lastVerifiedAt: 1798413000000,
+    examYear: '2027',
+    examName: 'AFCAT (C-DAC) & UPSC NDA / CDS',
+    seoTitle: 'AFCAT, NDA & CDS 2027 Photo, Triple Signature & Thumb Impression Size Guide',
+    seoDescription:
+      'Exact upload limits for AFCAT (100–200KB photo, 80–150KB sign, 50–100KB thumb) and UPSC NDA/CDS 2027 (triple signature 20–100KB). Free instant resizers.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/afcat-nda-cds-defence-photo-signature-size-2027',
+    officialSources: [
+      { name: 'AFCAT C-DAC Portal', url: 'https://afcat.cdac.in/' },
+      { name: 'UPSC Online Portal', url: 'https://upsconline.nic.in/' },
+    ],
+    relatedTools: [
+      'compress-image-to-150kb',
+      'compress-image-to-100kb',
+      'compress-image-to-50kb',
+      'resize-image-pixel',
+    ],
+    relatedArticles: [
+      'upsc-photo-signature-size-otr-guidelines-2026',
+      'passport-photo-white-background-kaise-kare-mobile-se',
+    ],
+    content: `
+<h2>Why Defence Exam Portals Reject Standard 20–50 KB SSC Photos</h2>
+<p>Many defence aspirants mistakenly upload their 25 KB SSC photo to <strong>afcat.cdac.in</strong> and get instant errors. AFCAT requires <strong>much larger high-resolution JPEGs</strong>, while UPSC NDA &amp; CDS require a <strong>vertical triple signature</strong>:</p>
+
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; border: 1px solid #E5E7EB;">
+  <thead>
+    <tr style="background-color: #F3F4F6; text-align: left;">
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Exam</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Photo Limit</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Signature / Thumb Limit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>AFCAT 2027 (IAF / C-DAC)</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">100 KB – 200 KB (JPG)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Sign: 80–150 KB • Thumb: 50–100 KB</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;"><strong>UPSC NDA &amp; CDS 2027</strong></td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">550×550 px • 20 KB – 200 KB</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Triple Sign: 350–500 px • 20–100 KB</td>
+    </tr>
+  </tbody>
+</table>
+
+<div style="background-color: #EEF1FB; border-left: 4px solid #414FA8; padding: 16px; margin: 24px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: bold; color: #414FA8;">⚡ Dedicated Defence Exam Tools:</p>
+  <p style="margin: 6px 0 0 0; color: #1F2937;">Open <a href="/exams/afcat-air-force-photo-signature-resizer" style="color: #414FA8; text-decoration: underline; font-weight: bold;">AFCAT Photo, Sign &amp; Thumb Resizer</a> (hits 100–200 KB automatically) or <a href="/exams/nda-cds-upsc-defence-photo-signature-resizer" style="color: #414FA8; text-decoration: underline; font-weight: bold;">NDA &amp; CDS Photo + Triple Signature Resizer</a>.</p>
+</div>
+
+<h2>Key Rules for AFCAT Thumb &amp; UPSC Triple Signature</h2>
+<ul>
+  <li><strong>AFCAT Thumb Impression:</strong> Male candidates must upload their <strong>Left Thumb</strong> impression; female candidates must upload their <strong>Right Thumb</strong> impression on white paper (50–100 KB JPG).</li>
+  <li><strong>UPSC NDA/CDS Triple Signature:</strong> Sign your name <strong>3 times vertically</strong> (one below another) in black ink on white paper, scan as a single square image (350–500 px, 20–100 KB), and rename strictly to <code>signature.jpg</code>.</li>
+  <li><strong>Quick Single-File Tools:</strong> Need just one size fast? Try <a href="/tools/compress-image-to-150kb">150KB Image Compressor</a> or <a href="/tools/compress-image-to-100kb">100KB Image Compressor</a>.</li>
+</ul>`,
+  },
+  {
+    id: 'voter-id-form-6-nvsp-photo-size-guidelines-2027',
+    title: 'Voter ID Form 6 & Form 8 (NVSP / ECI) 2027: Photo Size & Proof Merge Guide',
+    slug: 'voter-id-form-6-nvsp-photo-size-guidelines-2027',
+    excerpt:
+      'Step-by-step guide to upload a crisp 413×531 px white-background photo (20–100 KB) and merged Aadhaar front-back proof for Voter ID Form 6 / Form 8 on voters.eci.gov.in.',
+    category: 'how-to',
+    tags: ['Voter ID Form 6', 'NVSP', 'voters.eci.gov.in', '413x531 Photo', 'Aadhaar Merge'],
+    status: 'PUBLISHED',
+    featured: false,
+    priority: 9,
+    author: {
+      name: 'SizeSnap Editorial Team',
+      role: 'Document & Portal Specialist',
+    },
+    readingTime: 4,
+    publishedAt: 1798412400000,
+    createdAt: 1798412400000,
+    updatedAt: 1798412400000,
+    lastVerifiedAt: 1798412400000,
+    examYear: '2027',
+    examName: 'Voter ID Form 6 / Form 8 (ECI)',
+    seoTitle: 'Voter ID Form 6 Photo Size (413×531 px, White Bg) & Aadhaar Proof Guide 2027',
+    seoDescription:
+      'Prepare your plain white background 3.5×4.5 cm (413×531 px) Voter ID Form 6 photo under 100 KB and combine Aadhaar front & back proof for voters.eci.gov.in.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/voter-id-form-6-nvsp-photo-size-guidelines-2027',
+    officialSources: [{ name: 'Election Commission Voters Portal', url: 'https://voters.eci.gov.in/' }],
+    relatedTools: [
+      'resize-image-413x531-pixels',
+      'white-background-passport-photo',
+      'id-card-front-back-merger',
+      'compress-pdf-200kb',
+    ],
+    relatedArticles: [
+      'passport-photo-white-background-kaise-kare-mobile-se',
+      'pan-card-photo-signature-size-nsdl-utiitsl-guidelines',
+    ],
+    content: `
+<h2>Voter ID Form 6 &amp; Form 8 Photo Specifications (voters.eci.gov.in)</h2>
+<p>Applying for a new Voter ID card (Form 6) or updating your photo/address (Form 8)? Large 5 MB phone photos often time out on the Election Commission portal or look stretched on the printed EPIC card. Use these clean studio dimensions:</p>
+
+<ul>
+  <li><strong>Dimensions:</strong> 3.5 × 4.5 cm (<strong>413 × 531 pixels</strong> at 300 DPI)</li>
+  <li><strong>File Size:</strong> 20 KB – 100 KB (JPG/JPEG)</li>
+  <li><strong>Background:</strong> Plain white only — <strong>no Name/Date text or border</strong></li>
+</ul>
+
+<div style="background-color: #EEF1FB; border-left: 4px solid #414FA8; padding: 16px; margin: 24px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: bold; color: #414FA8;">⚡ Ready Tools for Form 6 &amp; Form 8:</p>
+  <p style="margin: 6px 0 0 0; color: #1F2937;">Resize photo cleanly with <a href="/exams/voter-id-form-6-nvsp-photo-resizer" style="color: #414FA8; text-decoration: underline; font-weight: bold;">Voter ID Form 6 Photo Resizer</a> or <a href="/tools/resize-image-413x531-pixels" style="color: #414FA8; text-decoration: underline; font-weight: bold;">413×531 px Converter</a>. Combine Aadhaar front &amp; back on one sheet using our <a href="/tools/id-card-front-back-merger" style="color: #414FA8; text-decoration: underline; font-weight: bold;">ID Card Front &amp; Back Merger</a>.</p>
+</div>
+
+<h2>Avoid BLO Verification Rejection</h2>
+<ol>
+  <li>Remove busy room backgrounds using <a href="/tools/white-background-passport-photo">White Background Passport Photo</a>.</li>
+  <li>Combine both sides of your address proof (Aadhaar/Passport) into one crisp PDF/image via <a href="/tools/id-card-front-back-merger">ID Card A4 Merger &amp; Print Maker</a>.</li>
+  <li>Compress large PDFs quickly with <a href="/tools/compress-pdf-200kb">Compress PDF to 200KB</a> so uploads finish instantly even on 4G.</li>
+</ol>`,
+  },
+  {
+    id: 'file-size-between-20kb-and-50kb-upload-error-fix',
+    title: 'Fix "File Size Must Be Between 20KB and 50KB" Upload Error (2027 Guide)',
+    slug: 'file-size-between-20kb-and-50kb-upload-error-fix',
+    excerpt:
+      'Portal showing "File size should be between 20KB and 50KB" or "Photo size too small (12KB)"? Learn why it happens and fix it in 5 seconds without losing clarity.',
+    category: 'how-to',
+    tags: ['20KB to 50KB Error', 'Photo Upload Error Fix', 'Exam Form Error', 'KB Compressor'],
+    status: 'PUBLISHED',
+    featured: true,
+    priority: 10,
+    author: {
+      name: 'SizeSnap Editorial Team',
+      role: 'Document Compression Specialist',
+    },
+    readingTime: 4,
+    publishedAt: 1798411800000,
+    createdAt: 1798411800000,
+    updatedAt: 1798411800000,
+    lastVerifiedAt: 1798411800000,
+    examYear: '2027',
+    examName: 'SSC / IBPS / HSSC / State PSC Portals',
+    seoTitle: 'File Size Must Be Between 20KB and 50KB Error Fix (Both Too Big & Too Small)',
+    seoDescription:
+      'Getting "file size should be between 20KB and 50KB" error on SSC, IBPS, Police or State PSC forms? Fix both oversized MB photos and undersized 12KB WhatsApp photos instantly.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/file-size-between-20kb-and-50kb-upload-error-fix',
+    relatedTools: [
+      'compress-image-between-20kb-to-50kb',
+      'compress-image-to-30kb',
+      'resize-image-200x230-pixels',
+      'compress-image-to-20kb',
+    ],
+    relatedArticles: [
+      'hssc-cet-haryana-photo-signature-size-guidelines-2027',
+      'signature-blur-upload-error-fix-10kb-20kb-guide',
+      'how-to-reduce-image-size-in-kb-without-losing-quality',
+    ],
+    content: `
+<h2>Why Govt Form Portals Reject Your Photo (Even When It Looks Right)</h2>
+<p>Agar form bharte waqt screen par red error aa raha hai — <em>"File size must be between 20KB and 50KB"</em> ya <em>"Invalid image size"</em> — to iske peeche sirf 4 common reasons hote hain:</p>
+
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0; border: 1px solid #E5E7EB;">
+  <thead>
+    <tr style="background-color: #F3F4F6; text-align: left;">
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Error Message</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">Asli Wajah</th>
+      <th style="padding: 10px; border: 1px solid #E5E7EB;">5-Second Solution</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">File too large (2 MB / 52 KB)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">50 KB se 1–2 KB bhi upar file reject hoti hai</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Target <strong>35 KB</strong> par compress karein</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">File too small (9 KB / 14 KB)</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">WhatsApp photo pehle hi heavy compress ho chuki hai</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Smart Byte Padding se <strong>28–35 KB</strong> banayein</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Invalid format / MIME type</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">PNG / HEIC / WebP screenshot ko rename karke <code>.jpg</code> banaya</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">True JPEG export download karein</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Dimension mismatch</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">Size 35 KB hai par pixel 4000×3000 px hai</td>
+      <td style="padding: 10px; border: 1px solid #E5E7EB;">200×230 px ya 3.5×4.5 cm set karein</td>
+    </tr>
+  </tbody>
+</table>
+
+<div style="background-color: #EEF1FB; border-left: 4px solid #414FA8; padding: 16px; margin: 24px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: bold; color: #414FA8;">⚡ Guaranteed 20KB–50KB Fix (Auto Byte Padding):</p>
+  <p style="margin: 6px 0 0 0; color: #1F2937;">Upload karke 1 click me <strong>exact 35 KB true JPG</strong> paayein (chhoti 10 KB photo ko bhi bina quality kharab kiye 20–50 KB ke beech lock karta hai): <a href="/tools/compress-image-between-20kb-to-50kb" style="color: #414FA8; text-decoration: underline; font-weight: bold;">Compress Image Between 20KB to 50KB</a>.</p>
+</div>
+
+<h2>Best Safe Sweet-Spot Targets</h2>
+<ul>
+  <li><strong>20 KB – 50 KB rule ke liye:</strong> Hamesha <strong>32 KB – 38 KB</strong> target rakhein (<a href="/tools/compress-image-to-30kb">30KB Tool</a>).</li>
+  <li><strong>IBPS / HSSC / GDS pixel error ke liye:</strong> Seedha <a href="/tools/resize-image-200x230-pixels">200×230 px Converter</a> use karein.</li>
+  <li><strong>KiB vs KB confusion:</strong> Windows File Explorer me dikhne wala size aur website ka limit 1–2 KB differ kar sakta hai — isliye border values (20 KB ya 50 KB) se door beech ka size (35 KB) rakhein.</li>
+</ul>`,
+  },
+  {
+    id: 'passport-photo-white-background-kaise-kare-mobile-se',
+    title: 'Photo Ka Background White Kaise Kare Mobile Se (Free, No Watermark, 2027)',
+    slug: 'passport-photo-white-background-kaise-kare-mobile-se',
+    excerpt:
+      'Ghar ki colored diwar ya shadow wali selfie ko 1 click me plain white background passport photo banayein aur SSC/UPSC/PAN ke liye exact KB me download karein.',
+    category: 'how-to',
+    tags: ['White Background Photo', 'Mobile Passport Photo', 'Remove Background Free', 'No Watermark'],
+    status: 'PUBLISHED',
+    featured: false,
+    priority: 10,
+    author: {
+      name: 'SizeSnap Editorial Team',
+      role: 'Image Editing Specialist',
+    },
+    readingTime: 4,
+    publishedAt: 1798411200000,
+    createdAt: 1798411200000,
+    updatedAt: 1798411200000,
+    lastVerifiedAt: 1798411200000,
+    examYear: '2027',
+    seoTitle: 'Photo Ka Background White Kaise Kare Mobile Se (Free Studio Passport Photo)',
+    seoDescription:
+      'Change passport photo background to plain white free on mobile without watermark. Instant browser tool ready for SSC, UPSC, NEET, PAN Card & Voter ID forms.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/passport-photo-white-background-kaise-kare-mobile-se',
+    relatedTools: [
+      'white-background-passport-photo',
+      'remove-background',
+      'passport-photo-maker',
+      'resize-image-413x531-pixels',
+    ],
+    relatedArticles: [
+      'voter-id-form-6-nvsp-photo-size-guidelines-2027',
+      'kerala-psc-thulasi-photo-name-date-signature-size-2027',
+      'passport-size-photo-35x45-cm-white-background-mobile-guide',
+    ],
+    content: `
+<h2>Ghar Par Studio Jaisi White Background Photo Banane Ka Sabse Aasan Tareeka</h2>
+<p>Ab har exam form, PAN card, ya Voter ID ke liye photo studio jaane ki zaroorat nahi hai. Apne phone se normal wall ke aage seedhi photo lein — SizeSnap 100% aapke browser ke andar bina watermark aur bina server upload ke background ko crisp <strong>plain white</strong> bana deta hai.</p>
+
+<div style="background-color: #EEF1FB; border-left: 4px solid #414FA8; padding: 16px; margin: 24px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: bold; color: #414FA8;">⚡ Free White Background Maker:</p>
+  <p style="margin: 6px 0 0 0; color: #1F2937;">Abhi 1 click me background white karein: <a href="/tools/white-background-passport-photo" style="color: #414FA8; text-decoration: underline; font-weight: bold;">White Background Passport Photo Tool</a>. Sirf transparent PNG cutout chahiye? Open <a href="/tools/remove-background" style="color: #414FA8; text-decoration: underline; font-weight: bold;">Background Remover Free</a>.</p>
+</div>
+
+<h2>4 Simple Steps (Mobile Browser Me)</h2>
+<ol>
+  <li><strong>Clean Front Photo Khichein:</strong> Khidki ya tube light ke samne seedhe khade hon, selfie ki jagah back camera use karein aur chashma/cap hata dein.</li>
+  <li><strong>Upload Karein:</strong> <a href="/tools/white-background-passport-photo">White Background Passport Photo Tool</a> open karke apni gallery se photo select karein.</li>
+  <li><strong>Solid White Choose Karein:</strong> Tool aapka background clean white karke edges smooth kar deta hai (koi blue/red cast nahi).</li>
+  <li><strong>Exam Size Me Download Karein:</strong> Agle step me <a href="/tools/passport-photo-maker">Passport Photo Maker</a> ya <a href="/tools/resize-image-413x531-pixels">413×531 px (3.5×4.5 cm) Converter</a> se exact 20–50 KB JPG save karein.</li>
+</ol>
+
+<h2>White Clothes Pehne Hon To Kya Karein?</h2>
+<p>Agar aapne pure white shirt pehni hai to white background me shoulders blend ho sakte hain — better result ke liye photo lete waqt dark/blue/maroon shirt pehnein taaki clean contrast aaye aur form kabhi scrutiny me reject na ho.</p>`,
+  },
+  {
+    id: 'signature-blur-upload-error-fix-10kb-20kb-guide',
+    title: 'Signature Blur Ya Reject Ho Raha Hai? 10KB–20KB (140×60 px) Crystal Clear Fix',
+    slug: 'signature-blur-upload-error-fix-10kb-20kb-guide',
+    excerpt:
+      'IBPS, SSC, RRB, HSSC aur WBPSC forms me signature blur, grey shadow, ya 10KB–20KB error fix karein. Black ink sharp contrast + exact 140×60 px JPEG guide.',
+    category: 'how-to',
+    tags: ['Signature Blur Fix', '10KB to 20KB Signature', '140x60 Signature', 'IBPS SSC Sign'],
+    status: 'PUBLISHED',
+    featured: false,
+    priority: 10,
+    author: {
+      name: 'SizeSnap Editorial Team',
+      role: 'Exam Signature Specialist',
+    },
+    readingTime: 4,
+    publishedAt: 1798410600000,
+    createdAt: 1798410600000,
+    updatedAt: 1798410600000,
+    lastVerifiedAt: 1798410600000,
+    examYear: '2027',
+    seoTitle: 'Signature Blur Error Fix — Crystal Clear 10KB–20KB (140×60 px) JPG Guide',
+    seoDescription:
+      'Fix blurry or rejected exam signatures! Learn how to scan black-ink signature on white paper, remove shadows, and export sharp 140×60 px JPG between 10KB and 20KB.',
+    canonicalUrl: 'https://www.sizesnap.in/blog/signature-blur-upload-error-fix-10kb-20kb-guide',
+    relatedTools: [
+      'signature-resizer-10kb-to-20kb',
+      'resize-image-140x60-pixels',
+      'compress-image-between-10kb-to-20kb',
+      'generate-signature',
+    ],
+    relatedArticles: [
+      'how-to-resize-signature-to-10kb-20kb-online',
+      'hssc-cet-haryana-photo-signature-size-guidelines-2027',
+      'file-size-between-20kb-and-50kb-upload-error-fix',
+    ],
+    content: `
+<h2>Signature 10KB–20KB Banane Par Blur Kyu Ho Jata Hai?</h2>
+<p>Phone camera se li hui signature photo me kaagaz grey dikhta hai aur aas-paas bahut khaali jagah hoti hai. Jab bina crop kiye use 10KB–20KB par dabaya jata hai, to pen ke strokes toot jaate hain aur portal signature ko <em>"Not Clear / Blurred"</em> mark karke reject kar deta hai.</p>
+
+<div style="background-color: #EEF1FB; border-left: 4px solid #414FA8; padding: 16px; margin: 24px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: bold; color: #414FA8;">⚡ Sharp Signature Resizer (10KB–20KB):</p>
+  <p style="margin: 6px 0 0 0; color: #1F2937;">Abhi apna crisp signature banayein: <a href="/tools/signature-resizer-10kb-to-20kb" style="color: #414FA8; text-decoration: underline; font-weight: bold;">Signature Resizer (10KB to 20KB)</a> ya exact pixels ke liye <a href="/tools/resize-image-140x60-pixels" style="color: #414FA8; text-decoration: underline; font-weight: bold;">140×60 px Converter</a>.</p>
+</div>
+
+<h2>5 Pro Tips for Rejection-Proof Exam Signatures</h2>
+<ol>
+  <li><strong>Black Ink Gel/Ball Pen Use Karein:</strong> Blue pen compress hone par halka dikhta hai; black ink high contrast deta hai.</li>
+  <li><strong>Unruled White Paper Only:</strong> Lined copy/register page par sign karne se automatic scrutiny fail hoti hai.</li>
+  <li><strong>Phone Flash Band Rakhein:</strong> Natural window light me straight upar se photo lein taaki phone ka shadow paper par na pade.</li>
+  <li><strong>Tight Crop Before Resize:</strong> Sirf signature ke aas-paas 5% white margin rakhein, baaki extra table/paper hata dein.</li>
+  <li><strong>Never Sign in CAPITAL Letters:</strong> SSC, IBPS, RRB aur HSSC running-hand signature hi accept karte hain. Agar signature size 8 KB reh jaye to <a href="/tools/compress-image-between-10kb-to-20kb">10KB–20KB Smart Compressor</a> use karein — ye safely 15 KB par lock kar dega.</li>
+</ol>
+
+<p>Digital white-background signature draw karke export karna hai? Try <a href="/tools/generate-signature">Online Signature Generator</a>.</p>`,
   },
 ];

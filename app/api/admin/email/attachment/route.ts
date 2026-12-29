@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getResendClient, isResendConfigured } from '@/lib/resend';
+import { verifyAdminRequest } from '@/lib/admin-auth';
 
 export async function GET(req: NextRequest) {
+  const authResult = await verifyAdminRequest(req);
+  if ('response' in authResult) return authResult.response;
+
   try {
     if (!isResendConfigured()) {
       return NextResponse.json(
@@ -61,23 +65,45 @@ export async function GET(req: NextRequest) {
       );
     }
 
+    // Validate upstream download URL scheme before fetching/redirecting
+    try {
+      const parsed = new URL(downloadUrl);
+      if (parsed.protocol !== 'https:') {
+        return NextResponse.json(
+          { success: false, error: 'Invalid attachment download URL.' },
+          { status: 400 }
+        );
+      }
+    } catch {
+      return NextResponse.json(
+        { success: false, error: 'Invalid attachment download URL.' },
+        { status: 400 }
+      );
+    }
+
     // Fetch the binary buffer from Resend CDN and stream with proper preview headers
     try {
       const upstreamRes = await fetch(downloadUrl);
       if (!upstreamRes.ok) {
-        // If streaming fails, redirect to the CDN signed URL directly
         return NextResponse.redirect(downloadUrl);
       }
 
       const buffer = await upstreamRes.arrayBuffer();
       const headers = new Headers();
-      headers.set('Content-Type', contentType);
+      const lowerType = contentType.toLowerCase();
+      const isActiveMarkup =
+        lowerType.includes('text/html') ||
+        lowerType.includes('image/svg') ||
+        lowerType.includes('javascript') ||
+        lowerType.includes('xml');
+      headers.set('Content-Type', isActiveMarkup ? 'application/octet-stream' : contentType);
       headers.set('Content-Length', buffer.byteLength.toString());
+      headers.set('X-Content-Type-Options', 'nosniff');
 
-      // If download=1, force file save; otherwise inline preview (e.g. PDF viewer)
-      const dispositionType = download ? 'attachment' : 'inline';
+      // Force download for HTML/SVG/scripts so attachments can never execute inside the origin
+      const dispositionType = download || isActiveMarkup ? 'attachment' : 'inline';
       headers.set('Content-Disposition', `${dispositionType}; filename="${encodeURIComponent(filename)}"`);
-      headers.set('Cache-Control', 'public, max-age=3600');
+      headers.set('Cache-Control', 'private, max-age=300');
 
       return new NextResponse(buffer, {
         status: 200,

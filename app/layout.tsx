@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 
 const FeedbackWidget = dynamic(() => import('@/components/FeedbackWidget'));
 const AnalyticsTracker = dynamic(() => import('@/components/AnalyticsTracker'));
+import { MonetagAds } from '@/components/MonetagAds';
 
 import './globals.css';
 
@@ -247,6 +248,7 @@ export default function RootLayout({
         />
 
         <AnalyticsTracker />
+        <MonetagAds />
         <FeedbackWidget />
         {children}
       </body>

@@ -7,7 +7,9 @@ import { getPublishedArticles } from '@/lib/blog';
 import { EXAM_PRESETS } from '@/data/exam-presets';
 import { GUIDES_LIST } from '@/data/guides';
 
-const BUILD_LASTMOD = new Date();
+// Stable real content update timestamp so Googlebot trusts lastmod signals
+// instead of seeing every URL reset to "now" on each hourly revalidation.
+const BUILD_LASTMOD = new Date('2026-12-28T00:00:00.000Z');
 
 // Static tool slugs that are 301/308 redirect sources in next.config.ts
 const REDIRECTED_TOOL_SLUGS = new Set<string>([

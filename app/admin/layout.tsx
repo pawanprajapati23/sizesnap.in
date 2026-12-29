@@ -72,6 +72,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     const cleanupAds = () => {
       const adSelectors = [
         'script[src*="quge5.com"]',
+        'script[src*="nap5k.com"]',
+        'script[src*="n6wxm.com"]',
         'script[src*="monetag"]',
         '[id^="zone-"]',
         '.ad-container',

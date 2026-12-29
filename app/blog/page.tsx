@@ -11,10 +11,25 @@ import { Metadata } from 'next';
 import { getOptimizedCloudinaryUrl } from '@/lib/cloudinary';
 
 export const metadata: Metadata = {
-  title: 'SizeSnap Blog - Guides, Tips & Requirements for Exams',
-  description: 'Practical guides, exam document requirements, student tools, image and PDF tips, and useful resources to help you get your documents ready.',
+  title: 'SizeSnap Blog — Exam Photo, Signature & PDF Guides (2026–27)',
+  description:
+    'Step-by-step guides on SSC, UPSC, NEET, UPSSSC, UGC NET photo & signature sizes, exact-KB compression, PDF resizing, and Indian exam form fixes.',
   alternates: {
     canonical: 'https://www.sizesnap.in/blog',
+  },
+  openGraph: {
+    title: 'SizeSnap Blog — Exam Photo, Signature & PDF Guides (2026–27)',
+    description:
+      'Step-by-step guides on SSC, UPSC, NEET, UPSSSC, UGC NET photo & signature sizes, exact-KB compression, and PDF resizing.',
+    url: 'https://www.sizesnap.in/blog',
+    siteName: 'SizeSnap',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SizeSnap Blog — Exam Photo & PDF Guides (2026–27)',
+    description:
+      'Verified photo & signature KB requirements and practical document guides for Indian exams.',
   },
 };
 
@@ -30,8 +45,32 @@ export default async function BlogPage() {
   // Display all published articles in the feed
   const popularArticles = remainingArticles;
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: 'SizeSnap Blog — Exam Photo, Signature & PDF Guides',
+        url: 'https://www.sizesnap.in/blog',
+        description:
+          'Step-by-step guides on Indian government exam photo sizes, signature rules, PDF compression, and student utilities.',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.sizesnap.in/' },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.sizesnap.in/blog' },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F5F7]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Navbar />
       <div className="flex-1">
       {/* Blog Hero section with Theme Gradient */}
@@ -88,7 +127,7 @@ export default async function BlogPage() {
                 <div className="md:w-[55%] relative h-72 md:h-auto bg-gray-100 overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={getOptimizedCloudinaryUrl(featuredArticle.coverImage, { width: 1000, height: 500, crop: 'fill' }) || 'https://picsum.photos/800/400'}
+                    src={getOptimizedCloudinaryUrl(featuredArticle.coverImage, { width: 1000, height: 500, crop: 'fill' }) || '/opengraph-image'}
                     alt={featuredArticle.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />

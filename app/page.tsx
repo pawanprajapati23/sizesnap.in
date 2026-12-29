@@ -5,12 +5,13 @@ import { Award, BookOpen, ArrowRight, FileText, Smartphone, Landmark, Briefcase 
 import { Navbar } from '@/components/Navbar';
 import { HeroQuickDropzone } from '@/components/HeroQuickDropzone';
 import { ToolDirectory } from '@/components/ToolDirectory';
+import { ExactPixelLinks } from '@/components/tool-ui/ExactPixelLinks';
 import { Sidebar } from '@/components/Sidebar';
 import { Footer } from '@/components/Footer';
 import FAQSection from '@/components/FAQSection';
 import { EXAM_PRESETS } from '@/data/exam-presets';
 import { GUIDES_LIST } from '@/data/guides';
-import { BUILTIN_ARTICLES } from '@/data/blog';
+import { getPublishedArticles } from '@/lib/blog';
 
 export const revalidate = 3600;
 
@@ -30,6 +31,18 @@ const FEATURED_EXAM_SLUGS = [
   'sarathi-parivahan-driving-licence-photo-signature-resizer',
   'rrb-railway-photo-signature-resizer',
   'neet-jee-photo-signature-resizer',
+  'upsssc-pet-vdo-photo-signature-resizer',
+  'ugc-net-csir-net-photo-signature-resizer',
+  'cat-xat-mba-photo-signature-resizer',
+  'clat-ailet-law-photo-signature-resizer',
+  'mpsc-photo-signature-resizer',
+  'tnpsc-photo-signature-resizer',
+  'afcat-air-force-photo-signature-resizer',
+  'nda-cds-upsc-defence-photo-signature-resizer',
+  'voter-id-form-6-nvsp-photo-resizer',
+  'kerala-psc-thulasi-photo-signature-resizer',
+  'hssc-cet-haryana-photo-signature-resizer',
+  'wbpsc-wbp-photo-signature-resizer',
   'pan-card-nsdl-uti-photo-signature-resizer',
 ];
 
@@ -73,17 +86,19 @@ const BUSINESS_EXAM_HEALTH_TOOLS = [
   { name: 'Kruti Dev ↔ Mangal Unicode', desc: 'Instant 2-Way Hindi Converter', href: '/tools/kruti-dev-to-unicode', badge: 'Hindi Font' },
   { name: 'Gold Jewellery + 3% GST Bill', desc: '22K (916) Making Charges Check', href: '/tools/gold-jewellery-price-calculator', badge: 'Gold Bill' },
   { name: 'BMI & Daily Calorie (TDEE)', desc: 'Ideal Weight, Protein & Water', href: '/tools/bmi-calculator', badge: 'Health' },
+  { name: 'ID Card A4 Print & Merger', desc: 'Aadhaar, PAN, Voter ID (1–4 Copies)', href: '/tools/id-card-front-back-merger', badge: 'Cyber Cafe' },
   { name: 'WhatsApp Direct Chat + QR', desc: 'Message Without Saving Number', href: '/tools/whatsapp-direct-chat', badge: 'Daily Use' },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
   const featuredExams = FEATURED_EXAM_SLUGS.map((slug) =>
     EXAM_PRESETS.find((e) => e.slug === slug)
   ).filter((e): e is (typeof EXAM_PRESETS)[number] => Boolean(e));
 
   const featuredGuides = GUIDES_LIST.slice(0, 4);
-  const featuredArticles = [...BUILTIN_ARTICLES]
-    .filter((a) => a.status === 'PUBLISHED')
+  const allPublished = await getPublishedArticles();
+  const featuredArticles = allPublished
+    .filter((a) => !a.noIndex)
     .sort((a, b) => (b.publishedAt || b.createdAt) - (a.publishedAt || a.createdAt))
     .slice(0, 6);
 
@@ -109,6 +124,7 @@ export default function HomePage() {
 
             <HeroQuickDropzone />
             <ToolDirectory hideHeroHeading />
+            <ExactPixelLinks />
 
             {/* Showcase Hub 1: Trending Daily Utilities & Device Tools */}
             <section className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">

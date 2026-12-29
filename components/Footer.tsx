@@ -92,6 +92,8 @@ export function Footer() {
               <li><Link prefetch={false} href="/blog" className="hover:text-[#6366F1] transition-colors">SizeSnap Guides &amp; Blog</Link></li>
               <li><Link prefetch={false} href="/image-tools" className="hover:text-[#6366F1] transition-colors">Image Compression Tools</Link></li>
               <li><Link prefetch={false} href="/pdf-tools" className="hover:text-[#6366F1] transition-colors">PDF Security &amp; Compression</Link></li>
+              <li><Link prefetch={false} href="/student-tools" className="hover:text-[#6366F1] transition-colors">Student Tools Hub</Link></li>
+              <li><Link prefetch={false} href="/student-calculators" className="hover:text-[#6366F1] transition-colors">Student Calculators (CGPA, Marks)</Link></li>
               <li><Link prefetch={false} href="/finance-calculators" className="hover:text-[#6366F1] transition-colors">Finance &amp; Tax Calculators</Link></li>
               <li><Link prefetch={false} href="/business-tools" className="hover:text-[#6366F1] transition-colors">Business &amp; GST PDF Makers</Link></li>
               <li><Link prefetch={false} href="/device-tools" className="hover:text-[#6366F1] transition-colors">Device &amp; Sensor Tests</Link></li>

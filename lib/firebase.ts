@@ -12,6 +12,7 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+export const FIREBASE_WEB_API_KEY = firebaseConfig.apiKey;
 
 let _dbInstance: ReturnType<typeof getDatabase> | null = null;
 export const db = new Proxy({} as ReturnType<typeof getDatabase>, {

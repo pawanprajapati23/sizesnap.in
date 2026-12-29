@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getResendClient, isResendConfigured, RESEND_FROM_EMAIL } from '@/lib/resend';
+import { verifyAdminRequest, escapeHtml } from '@/lib/admin-auth';
 
 let cachedInboxId: string | null = null;
 
@@ -24,6 +25,9 @@ async function getTargetInboxId(): Promise<string> {
 }
 
 export async function GET(req: NextRequest) {
+  const authResult = await verifyAdminRequest(req);
+  if ('response' in authResult) return authResult.response;
+
   try {
     if (!isResendConfigured()) {
       return NextResponse.json(
@@ -91,7 +95,7 @@ export async function GET(req: NextRequest) {
                 to: toList,
                 subject: email.subject || '(No Subject)',
                 text: email.text || '',
-                html: email.html || (email.text ? `<p style="white-space: pre-wrap;">${email.text}</p>` : ''),
+                html: email.html || (email.text ? `<p style="white-space: pre-wrap;">${escapeHtml(email.text)}</p>` : ''),
                 received_at: email.created_at,
                 message_id: email.message_id,
                 attachments: sentAttachments,
@@ -183,6 +187,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const authResult = await verifyAdminRequest(req);
+  if ('response' in authResult) return authResult.response;
+
   try {
     if (!isResendConfigured()) {
       return NextResponse.json(

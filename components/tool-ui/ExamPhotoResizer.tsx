@@ -6,6 +6,7 @@ import type { ExamPreset, ExamDocumentSpec } from '@/data/exam-presets';
 import { formatBytes, consumeCachedHeroImage } from '@/lib/format-utils';
 import { padJpegBlob } from '@/lib/image-padding';
 import { trackProcessingSuccess, trackProcessingError, trackDownload } from '@/lib/firebase';
+import { WhatsAppShareButton } from '@/components/WhatsAppShareButton';
 import {
   Upload,
   CheckCircle2,
@@ -21,8 +22,8 @@ import {
   Sliders,
   Eye,
   FileCheck,
-  Info,
   Loader2,
+  ArrowRight,
 } from 'lucide-react';
 
 interface ExamPhotoResizerProps {
@@ -86,6 +87,7 @@ export function ExamPhotoResizer({ exam, initialDocId }: ExamPhotoResizerProps) 
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [result, setResult] = useState<ProcessedExamImage | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [downloadedDocIds, setDownloadedDocIds] = useState<string[]>([]);
 
   // White Background AI State
   const [useWhiteBg, setUseWhiteBg] = useState<boolean>(false);
@@ -404,7 +406,16 @@ export function ExamPhotoResizer({ exam, initialDocId }: ExamPhotoResizerProps) 
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+
+    setDownloadedDocIds((prev) => (prev.includes(activeDoc.id) ? prev : [...prev, activeDoc.id]));
   };
+
+  const nextDoc = useMemo(() => {
+    const remaining = exam.documents.find(
+      (d) => d.id !== activeDoc.id && !downloadedDocIds.includes(d.id)
+    );
+    return remaining || exam.documents.find((d) => d.id !== activeDoc.id) || null;
+  }, [exam.documents, activeDoc.id, downloadedDocIds]);
 
   const handleReset = () => {
     cleanupUrls();
@@ -821,6 +832,59 @@ export function ExamPhotoResizer({ exam, initialDocId }: ExamPhotoResizerProps) 
                   <span>Download {activeDoc.title} ({result ? formatBytes(result.size) : ''})</span>
                 </button>
               </div>
+
+              {/* Post-Download Smart Next Step + WhatsApp Share Flow */}
+              {downloadedDocIds.includes(activeDoc.id) && (
+                <div className="bg-emerald-50/90 border border-emerald-200 rounded-[4px] p-3.5 space-y-3">
+                  <div className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <div className="text-xs text-emerald-950">
+                      <span className="font-bold">{activeDoc.title} downloaded!</span>{' '}
+                      <span className="text-emerald-800">Ready for the next step of your {exam.shortTitle} form?</span>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {nextDoc && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedDocId(nextDoc.id);
+                          setUserTargetKb(null);
+                          setUserNameDateToggle(null);
+                          setSourceImage(null);
+                          setResult(null);
+                          setCutoutUrl(null);
+                          setUseWhiteBg(false);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#414FA8] hover:bg-[#343f88] text-white text-xs font-semibold rounded-[4px] transition-colors cursor-pointer"
+                      >
+                        <span>Next: Resize {nextDoc.title} ({nextDoc.minKb}–{nextDoc.maxKb} KB)</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                    <Link
+                      href="/tools/id-card-front-back-merger"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-gray-300 hover:border-[#414FA8] text-gray-800 hover:text-[#414FA8] text-xs font-semibold rounded-[4px] transition-colors"
+                    >
+                      <span>Aadhaar/PAN 1-Page Print</span>
+                    </Link>
+                    <Link
+                      href="/tools/compress-pdf-140kb"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-gray-300 hover:border-[#414FA8] text-gray-800 hover:text-[#414FA8] text-xs font-semibold rounded-[4px] transition-colors"
+                    >
+                      <span>Compress Marksheet PDF</span>
+                    </Link>
+                  </div>
+                  <div className="pt-1 border-t border-emerald-200/70">
+                    <WhatsAppShareButton
+                      url={`https://www.sizesnap.in/exams/${exam.slug}`}
+                      title={exam.name}
+                      message={`Maine ${exam.shortTitle} ke liye exact KB ${activeDoc.title} 10 second me bana liya. Tum bhi yahan se free & safe bana lo:`}
+                      showCopyLink
+                    />
+                  </div>
+                </div>
+              )}
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100 text-[11px] text-gray-500">
                 <span className="flex items-center gap-1">

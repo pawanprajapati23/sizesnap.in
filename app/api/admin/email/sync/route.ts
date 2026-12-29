@@ -1,8 +1,12 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { getResendClient, isResendConfigured, RESEND_FROM_EMAIL } from '@/lib/resend';
 import { saveEmailMessage } from '@/lib/firebase';
+import { verifyAdminRequest } from '@/lib/admin-auth';
 
-export async function POST() {
+export async function POST(req: NextRequest) {
+  const authResult = await verifyAdminRequest(req);
+  if ('response' in authResult) return authResult.response;
+
   if (!isResendConfigured()) {
     return NextResponse.json(
       {

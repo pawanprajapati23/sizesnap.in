@@ -2,9 +2,48 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getResendClient, isResendConfigured, RESEND_FROM_EMAIL } from '@/lib/resend';
 import { saveEmailMessage } from '@/lib/firebase';
 
+async function verifySvixSignature(req: NextRequest, rawBody: string, secret: string): Promise<boolean> {
+  const svixId = req.headers.get('svix-id');
+  const svixTimestamp = req.headers.get('svix-timestamp');
+  const svixSignature = req.headers.get('svix-signature');
+  if (!svixId || !svixTimestamp || !svixSignature) return false;
+
+  const tsNum = Number(svixTimestamp);
+  if (!Number.isFinite(tsNum) || Math.abs(Date.now() / 1000 - tsNum) > 300) return false;
+
+  const keyBase64 = secret.startsWith('whsec_') ? secret.slice(6) : secret;
+  const keyBytes = Uint8Array.from(atob(keyBase64), (c) => c.charCodeAt(0));
+  const cryptoKey = await crypto.subtle.importKey(
+    'raw',
+    keyBytes,
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+
+  const signedPayload = `${svixId}.${svixTimestamp}.${rawBody}`;
+  const sigBuf = await crypto.subtle.sign('HMAC', cryptoKey, new TextEncoder().encode(signedPayload));
+  const expected = btoa(String.fromCharCode(...new Uint8Array(sigBuf)));
+
+  return svixSignature
+    .split(' ')
+    .map((part) => part.split(',')[1])
+    .filter(Boolean)
+    .some((candidate) => candidate === expected);
+}
+
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
+    const rawBody = await req.text();
+    const webhookSecret = process.env.RESEND_WEBHOOK_SECRET?.trim();
+    if (webhookSecret) {
+      const valid = await verifySvixSignature(req, rawBody, webhookSecret);
+      if (!valid) {
+        return NextResponse.json({ success: false, error: 'Invalid webhook signature' }, { status: 401 });
+      }
+    }
+
+    const body = JSON.parse(rawBody);
 
     const eventType = body?.type;
     const eventData = body?.data || {};

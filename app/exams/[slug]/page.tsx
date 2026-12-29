@@ -17,9 +17,46 @@ import {
   Award,
   ArrowRight,
   BookOpen,
+  ExternalLink,
 } from 'lucide-react';
 import { HindiExamGuide } from '@/components/HindiExamGuides';
 import { WhatsAppShareButton } from '@/components/WhatsAppShareButton';
+
+const LAST_VERIFIED_LABEL = 'December 2026';
+
+const EXAM_OFFICIAL_SOURCES: Record<string, { label: string; url: string }> = {
+  ssc: { label: 'ssc.gov.in', url: 'https://ssc.gov.in/' },
+  upsc: { label: 'upsc.gov.in', url: 'https://upsconline.nic.in/' },
+  'delhi-police': { label: 'delhipolice.gov.in', url: 'https://delhipolice.gov.in/' },
+  'up-police': { label: 'uppbpb.gov.in', url: 'https://uppbpb.gov.in/' },
+  'ibps-bank': { label: 'ibps.in', url: 'https://www.ibps.in/' },
+  'rrb-railway': { label: 'rrbapply.gov.in', url: 'https://www.rrbapply.gov.in/' },
+  'neet-jee': { label: 'exams.nta.ac.in', url: 'https://exams.nta.ac.in/' },
+  'ctet-kvs': { label: 'ctet.nic.in', url: 'https://ctet.nic.in/' },
+  'bihar-bpsc': { label: 'bpsc.bihar.gov.in', url: 'https://www.bpsc.bihar.gov.in/' },
+  'rajasthan-rsmssb': { label: 'rssb.rajasthan.gov.in', url: 'https://rssb.rajasthan.gov.in/' },
+  'mpesb-vyapam': { label: 'esb.mp.gov.in', url: 'https://esb.mp.gov.in/' },
+  'india-post-gds': { label: 'indiapostgdsonline.gov.in', url: 'https://indiapostgdsonline.gov.in/' },
+  'gate-jam': { label: 'gate2026.iitg.ac.in', url: 'https://gate2026.iitg.ac.in/' },
+  'pan-card-nsdl': { label: 'onlineservices.nsdl.com', url: 'https://www.onlineservices.nsdl.com/paam/endUserRegisterContact.html' },
+  cuet: { label: 'cuet.nta.nic.in', url: 'https://cuet.nta.nic.in/' },
+  agniveer: { label: 'joinindianarmy.nic.in', url: 'https://joinindianarmy.nic.in/' },
+  'sarathi-dl': { label: 'parivahan.gov.in', url: 'https://parivahan.gov.in/' },
+  'passport-visa': { label: 'passportindia.gov.in', url: 'https://www.passportindia.gov.in/' },
+  'epfo-nsp': { label: 'epfindia.gov.in', url: 'https://unifiedportal-mem.epfindia.gov.in/' },
+  'upsssc-pet': { label: 'upsssc.gov.in', url: 'https://upsssc.gov.in/' },
+  'ugc-net': { label: 'ugcnet.nta.nic.in', url: 'https://ugcnet.nta.nic.in/' },
+  'cat-mba': { label: 'iimcat.ac.in', url: 'https://iimcat.ac.in/' },
+  'clat-law': { label: 'consortiumofnlus.ac.in', url: 'https://consortiumofnlus.ac.in/' },
+  mpsc: { label: 'mpsconline.gov.in', url: 'https://mpsconline.gov.in/' },
+  tnpsc: { label: 'tnpsc.gov.in', url: 'https://www.tnpsc.gov.in/' },
+  afcat: { label: 'afcat.cdac.in', url: 'https://afcat.cdac.in/' },
+  'nda-cds': { label: 'upsconline.nic.in', url: 'https://upsconline.nic.in/' },
+  'voter-id-nvsp': { label: 'voters.eci.gov.in', url: 'https://voters.eci.gov.in/' },
+  'kerala-psc': { label: 'thulasi.psc.kerala.gov.in', url: 'https://thulasi.psc.kerala.gov.in/' },
+  'hssc-cet': { label: 'hssc.gov.in', url: 'https://hssc.gov.in/' },
+  'wbpsc-wbp': { label: 'psc.wb.gov.in', url: 'https://psc.wb.gov.in/' },
+};
 
 const EXAM_BLOG_GUIDES: Record<string, { title: string; href: string }> = {
   ssc: {
@@ -97,6 +134,54 @@ const EXAM_BLOG_GUIDES: Record<string, { title: string; href: string }> = {
   'epfo-nsp': {
     title: 'EPFO Cheque (100–500KB) & NSP Scholarship Upload Guide (2026)',
     href: '/blog/epfo-pf-cheque-passbook-photo-size-nsp-scholarship-pdf-guide-2026',
+  },
+  'upsssc-pet': {
+    title: 'UPSSSC PET Hindi + English Signature & Photo Size Guide (2026)',
+    href: '/guides/upsssc-pet-hindi-english-signature-size-guide',
+  },
+  'ugc-net': {
+    title: 'NTA UGC NET & CSIR NET Photo & Signature Guidelines',
+    href: '/blog/nta-ugc-net-csir-net-photo-signature-guidelines-2026',
+  },
+  'cat-mba': {
+    title: 'How to Reduce Image Size in KB Without Losing Quality',
+    href: '/blog/how-to-reduce-image-size-in-kb-without-losing-quality',
+  },
+  'clat-law': {
+    title: 'Mobile Se Photo Ka Size 20KB–50KB Kaise Kare Guide',
+    href: '/guides/photo-ka-size-20kb-kaise-kare-mobile-se',
+  },
+  mpsc: {
+    title: 'MPSC Maharashtra 2027: Photo (275×354 px) & Signature Guide',
+    href: '/blog/mpsc-maharashtra-photo-signature-size-guidelines-2027',
+  },
+  tnpsc: {
+    title: 'TNPSC 2027: Photo (Name & Date) & Signature Size Guide',
+    href: '/blog/tnpsc-photo-signature-size-name-date-guidelines-2027',
+  },
+  afcat: {
+    title: 'AFCAT, NDA & CDS 2027: Photo, Sign & Thumb Size Guide',
+    href: '/blog/afcat-nda-cds-defence-photo-signature-size-2027',
+  },
+  'nda-cds': {
+    title: 'AFCAT, NDA & CDS 2027: Triple Signature & Photo Guide',
+    href: '/blog/afcat-nda-cds-defence-photo-signature-size-2027',
+  },
+  'voter-id-nvsp': {
+    title: 'Voter ID Form 6 (NVSP) 2027: Photo Size & Aadhaar Merge Guide',
+    href: '/blog/voter-id-form-6-nvsp-photo-size-guidelines-2027',
+  },
+  'kerala-psc': {
+    title: 'Kerala PSC Thulasi 2027: 150×200 Photo (DOP) & Signature Guide',
+    href: '/blog/kerala-psc-thulasi-photo-name-date-signature-size-2027',
+  },
+  'hssc-cet': {
+    title: 'HSSC CET Haryana 2027: 200×230 Photo & 140×60 Sign Guide',
+    href: '/blog/hssc-cet-haryana-photo-signature-size-guidelines-2027',
+  },
+  'wbpsc-wbp': {
+    title: 'WBPSC & WB Police 2027: 138×177 Photo & Signature Guide',
+    href: '/blog/wbpsc-wbp-police-photo-signature-size-guidelines-2027',
   },
 };
 
@@ -237,6 +322,7 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
   };
 
   const otherExams = EXAM_PRESETS.filter((e) => e.slug !== exam.slug);
+  const officialSource = EXAM_OFFICIAL_SOURCES[exam.id];
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F5F7]">
@@ -285,7 +371,27 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
                 {exam.summary}
               </p>
 
-              <div className="pt-2">
+              {/* E-E-A-T Verification & Official Portal Source Strip */}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 pb-1 text-[11px] text-gray-600 border-t border-gray-100 mt-2">
+                <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                  <span>Last Verified: {LAST_VERIFIED_LABEL}</span>
+                </span>
+                {officialSource && (
+                  <a
+                    href={officialSource.url}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="inline-flex items-center gap-1 font-semibold text-[#414FA8] hover:underline"
+                  >
+                    <span>Official Portal: {officialSource.label}</span>
+                    <ExternalLink className="h-3 w-3 shrink-0" />
+                  </a>
+                )}
+                <span className="text-gray-400">Always double-check live notification before final submit.</span>
+              </div>
+
+              <div className="pt-1">
                 <WhatsAppShareButton
                   url={`https://www.sizesnap.in/exams/${exam.slug}`}
                   title={exam.name}

@@ -121,21 +121,50 @@ function pixelsToUnit(px: number, unit: DimensionUnit, dpi: number): number {
   return Math.round(px);
 }
 
-export function PixelResizer({ customTitle }: { customTitle?: string; showSeoContent?: boolean }) {
+export interface PixelResizerProps {
+  customTitle?: string;
+  showSeoContent?: boolean;
+  defaultUnit?: DimensionUnit;
+  defaultWidth?: number;
+  defaultHeight?: number;
+  defaultDpi?: number;
+  defaultTargetKb?: number;
+  defaultLockKb?: boolean;
+  defaultLockAspectRatio?: boolean;
+}
+
+export function PixelResizer({
+  customTitle,
+  defaultUnit = 'px',
+  defaultWidth = 800,
+  defaultHeight = 600,
+  defaultDpi = 200,
+  defaultTargetKb = 50,
+  defaultLockKb = false,
+  defaultLockAspectRatio = true,
+}: PixelResizerProps) {
+  const hasExplicitPreset =
+    defaultWidth !== 800 || defaultHeight !== 600 || defaultLockKb;
   const [selectedImage, setSelectedImage] = useState<ImageMetadata | null>(null);
-  const [unit, setUnit] = useState<DimensionUnit>('px');
-  const [dpi, setDpi] = useState<number>(200);
-  const [widthInput, setWidthInput] = useState<number>(800);
-  const [heightInput, setHeightInput] = useState<number>(600);
-  const [targetWidth, setTargetWidth] = useState<number>(800);
-  const [targetHeight, setTargetHeight] = useState<number>(600);
-  const [lockAspectRatio, setLockAspectRatio] = useState<boolean>(true);
+  const [unit, setUnit] = useState<DimensionUnit>(defaultUnit);
+  const [dpi, setDpi] = useState<number>(defaultDpi);
+  const [widthInput, setWidthInput] = useState<number>(defaultWidth);
+  const [heightInput, setHeightInput] = useState<number>(defaultHeight);
+  const [targetWidth, setTargetWidth] = useState<number>(
+    unitToPixels(defaultWidth, defaultUnit, defaultDpi)
+  );
+  const [targetHeight, setTargetHeight] = useState<number>(
+    unitToPixels(defaultHeight, defaultUnit, defaultDpi)
+  );
+  const [lockAspectRatio, setLockAspectRatio] = useState<boolean>(
+    hasExplicitPreset ? defaultLockAspectRatio : true
+  );
   const [aspectRatio, setAspectRatio] = useState<number>(1);
   const [allowUpscale, setAllowUpscale] = useState<boolean>(true);
   const [outputFormat, setOutputFormat] = useState<'original' | 'image/jpeg' | 'image/png' | 'image/webp'>('image/jpeg');
   const [quality, setQuality] = useState<number>(88);
-  const [enableTargetKb, setEnableTargetKb] = useState<boolean>(false);
-  const [targetKb, setTargetKb] = useState<number>(50);
+  const [enableTargetKb, setEnableTargetKb] = useState<boolean>(defaultLockKb);
+  const [targetKb, setTargetKb] = useState<number>(defaultTargetKb);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [result, setResult] = useState<ResizeResult | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -185,11 +214,13 @@ export function PixelResizer({ customTitle }: { customTitle?: string; showSeoCon
       });
 
       setAspectRatio(ratio);
-      setUnit('px');
-      setWidthInput(origW);
-      setHeightInput(origH);
-      setTargetWidth(origW);
-      setTargetHeight(origH);
+      if (!hasExplicitPreset) {
+        setUnit('px');
+        setWidthInput(origW);
+        setHeightInput(origH);
+        setTargetWidth(origW);
+        setTargetHeight(origH);
+      }
     };
 
     img.onerror = () => {
@@ -197,7 +228,7 @@ export function PixelResizer({ customTitle }: { customTitle?: string; showSeoCon
     };
 
     img.src = url;
-  }, [registerUrl]);
+  }, [registerUrl, hasExplicitPreset]);
 
   // Consume cached image from homepage quick dropzone if available
   useEffect(() => {

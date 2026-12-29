@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { ALL_TOOLS } from '@/data/tools';
 import { TOOL_REDIRECT_MAP } from '@/data/tool-redirects';
+import { verifyAdminRequest } from '@/lib/admin-auth';
 
 const IMPORTANT_ROUTES = [
   '/',
@@ -21,6 +22,9 @@ const CANONICAL_TOOLS = ALL_TOOLS.filter(
 );
 
 export async function GET(request: Request) {
+  const authResult = await verifyAdminRequest(request);
+  if ('response' in authResult) return authResult.response;
+
   const url = new URL(request.url);
   const baseUrl = url.origin;
 

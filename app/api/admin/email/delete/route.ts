@@ -4,8 +4,12 @@ import {
   deleteEmailPermanently,
   restoreEmailFromTrash,
 } from '@/lib/firebase';
+import { verifyAdminRequest } from '@/lib/admin-auth';
 
 export async function POST(req: NextRequest) {
+  const authResult = await verifyAdminRequest(req);
+  if ('response' in authResult) return authResult.response;
+
   try {
     const body = await req.json();
     const { id, folder = 'inbox', permanent = false, restore = false } = body;

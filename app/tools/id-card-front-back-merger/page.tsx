@@ -10,25 +10,34 @@ import { ToolButton } from '@/components/ToolButton';
 import { ChevronRight, HelpCircle, ShieldCheck, CreditCard, FileText, Printer } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Aadhaar & ID Card Front and Back Merger on 1 Page (JPG / PDF <100KB) | SizeSnap',
+  title: 'ID Card A4 Print Maker & Front-Back Merger (Aadhaar, PAN, Voter ID 300 DPI) | SizeSnap',
   description:
-    'Combine Aadhaar Card, PAN Card, Voter ID, or Driving License Front and Back side photos onto a single A4 page or compact JPG/PDF under 50KB, 100KB, or 200KB. 100% private in-browser tool.',
+    'Print Aadhaar, PAN, Voter ID, Ayushman & e-Shram Front + Back on 1 A4 sheet (1 to 4 copies at exact CR80 85.6×54mm, 300 DPI) or merge to JPG/PDF under 50KB, 100KB, or 200KB. 100% private in-browser tool.',
   keywords: [
     'aadhaar card front and back merge on one page',
-    'id card front back joiner online',
+    'aadhaar card a4 print 4 copy',
+    'id card a4 print maker online',
+    'pan card front back a4 sheet print',
     'combine front and back image of aadhar card in one pdf under 100kb',
     'voter id front and back merger',
-    'pan card front back joiner',
+    'ayushman card a4 print maker',
     'aadhar card both side on single page a4 print',
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/id-card-front-back-merger',
   },
   openGraph: {
-    title: 'Aadhaar & ID Card Front and Back Merger on Single Page | SizeSnap',
+    title: 'ID Card A4 Print Maker & Front-Back Merger (300 DPI) | SizeSnap',
     description:
-      'Merge Front and Back photos of Aadhaar, PAN, or Voter ID into one JPG or PDF under 100KB/200KB locally in your browser.',
+      'Auto-align Aadhaar, PAN, Voter ID, or Ayushman Front & Back (1–4 CR80 copies) on A4 PDF/PNG or merge under 100KB/200KB privately in your browser.',
     url: 'https://www.sizesnap.in/tools/id-card-front-back-merger',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ID Card A4 Print Maker & Front-Back Merger | SizeSnap',
+    description:
+      'Print 1–4 Aadhaar/PAN/Voter ID copies at exact 85.6×54mm on A4 or merge to JPG/PDF under 100KB — 100% private.',
   },
 };
 
@@ -55,8 +64,12 @@ const FAQS = [
     a: 'Most Indian government recruitment and KYC portals require both sides of your identity card combined into a single JPG (between 20KB and 100KB) or a single-page PDF (under 150KB or 200KB). You can lock 50 KB, 100 KB, 150 KB, or 200 KB with one click.',
   },
   {
-    q: 'Can cyber cafes print both sides of an Aadhaar card on a single A4 paper?',
-    a: 'Yes! Select the "A4 Page (True ID Size for Xerox/Print)" layout option and click the "Print A4 Sheet" button to print both Front and Back at standard CR80 ID card dimensions on a single sheet.',
+    q: 'Can cyber cafes print 2, 3, or 4 Aadhaar/PAN ID cards on a single A4 paper at exact size?',
+    a: 'Yes! Select the "A4 Print Sheet (300 DPI • 1–4 Copies)" layout, choose 1, 2, 3, or 4 copies, enable dashed scissor cut lines (and optional B&W Xerox mode), then download a print-ready 300 DPI A4 PDF/PNG or click "Print A4 Directly" at 100% scale.',
+  },
+  {
+    q: 'What is the exact printed size of each card on the A4 sheet?',
+    a: 'Every card uses the international CR80 ID card standard: 85.6 × 54 mm (1011 × 638 px at 300 DPI) — the exact same size as PVC Aadhaar, PAN, Voter ID, Ayushman Bharat, and Driving Licence cards.',
   },
 ];
 
@@ -68,7 +81,7 @@ export default function IdCardFrontBackMergerPage() {
     '@graph': [
       {
         '@type': 'SoftwareApplication',
-        name: 'Aadhaar & ID Card Front and Back Merger Online',
+        name: 'ID Card A4 Print Maker & Front-Back Merger Online',
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'Web',
         url: 'https://www.sizesnap.in/tools/id-card-front-back-merger',
@@ -77,6 +90,24 @@ export default function IdCardFrontBackMergerPage() {
           price: '0',
           priceCurrency: 'INR',
         },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.sizesnap.in/' },
+          { '@type': 'ListItem', position: 2, name: 'Exam & ID Tools', item: 'https://www.sizesnap.in/exam-tools' },
+          { '@type': 'ListItem', position: 3, name: 'ID Card A4 Print & Merger', item: 'https://www.sizesnap.in/tools/id-card-front-back-merger' },
+        ],
+      },
+      {
+        '@type': 'HowTo',
+        name: 'How to Print Aadhaar, PAN or Voter ID Front & Back on 1 A4 Sheet',
+        step: [
+          { '@type': 'HowToStep', position: 1, name: 'Upload Front & Back Side', text: 'Upload Front image in Box 1 and Back image in Box 2. Rotate 90° if sideways.' },
+          { '@type': 'HowToStep', position: 2, name: 'Select A4 Print Sheet or Compact KB Mode', text: 'Pick 1–4 CR80 copies on a 300 DPI A4 sheet for printing, or pick ≤100KB/200KB for online forms.' },
+          { '@type': 'HowToStep', position: 3, name: 'Adjust Clarity & Cut Lines', text: 'Optionally enable B&W Xerox mode, brightness/contrast boost, and dashed scissor cutting borders.' },
+          { '@type': 'HowToStep', position: 4, name: 'Download PDF/PNG or Print', text: 'Download your 300 DPI PDF/PNG and print at 100% (Actual Size) scale.' },
+        ],
       },
       {
         '@type': 'FAQPage',
@@ -124,10 +155,10 @@ export default function IdCardFrontBackMergerPage() {
                   </span>
                 </div>
                 <h1 className="text-xl sm:text-2xl font-bold text-[#333333] tracking-tight mb-1.5">
-                  Aadhaar &amp; ID Card Front and Back Merger on Single Page
+                  ID Card A4 Print Maker &amp; Front-Back Merger (Aadhaar, PAN, Voter ID)
                 </h1>
                 <p className="text-xs sm:text-sm text-gray-600 leading-normal">
-                  Combine <strong>Front and Back side photos</strong> of your Aadhaar Card, PAN Card, Voter ID, or Driving License onto a single page. Export as a crisp <strong>JPG or PDF under 50KB, 100KB, or 200KB</strong> for government forms, bank KYC, or A4 cyber-cafe printing.
+                  Print <strong>1 to 4 Front &amp; Back copies</strong> of Aadhaar, PAN, Voter ID, Ayushman Bharat, or e-Shram cards on a single <strong>300 DPI A4 sheet at exact CR80 (85.6 × 54 mm)</strong> size — with B&amp;W Xerox mode, cut borders &amp; brightness boost. Or lock to <strong>JPG/PDF under 50KB, 100KB, or 200KB</strong> for online forms.
                 </p>
               </div>
 

@@ -312,10 +312,55 @@ export default async function ArticlePage({ params }: Props) {
           </div>
 
 
-          <article
-            className="prose prose-lg max-w-none prose-headings:font-bold prose-headings:text-gray-900 prose-a:text-[#414FA8] prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl prose-img:shadow-sm"
-            dangerouslySetInnerHTML={{ __html: cleanContent }}
-          />
+          {/* Top Quick-Launch Tool Bar for instant Blog -> Tool conversion */}
+          {article.relatedTools && article.relatedTools.length > 0 && (
+            <div className="mb-8 rounded-xl border border-[#9AA3C8]/60 bg-[#EEF1FB] p-4 sm:p-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#414FA8] mb-2">
+                Direct Free Tools for This Guide
+              </p>
+              <RelatedToolsCTA toolSlugs={article.relatedTools.slice(0, 2)} />
+            </div>
+          )}
+
+          {(() => {
+            const h2Matches = [...cleanContent.matchAll(/<h2\b/gi)];
+            const splitIdx = h2Matches.length >= 2 ? h2Matches[1].index : undefined;
+            const hasMidTools =
+              Boolean(article.relatedTools && article.relatedTools.length > 2) &&
+              typeof splitIdx === 'number' &&
+              splitIdx > 0;
+
+            if (!hasMidTools) {
+              return (
+                <article
+                  className="prose prose-lg max-w-none prose-headings:font-bold prose-headings:text-gray-900 prose-a:text-[#414FA8] prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl prose-img:shadow-sm"
+                  dangerouslySetInnerHTML={{ __html: cleanContent }}
+                />
+              );
+            }
+
+            const firstPart = cleanContent.slice(0, splitIdx);
+            const secondPart = cleanContent.slice(splitIdx);
+
+            return (
+              <>
+                <article
+                  className="prose prose-lg max-w-none prose-headings:font-bold prose-headings:text-gray-900 prose-a:text-[#414FA8] prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl prose-img:shadow-sm"
+                  dangerouslySetInnerHTML={{ __html: firstPart }}
+                />
+                <div className="my-10 rounded-xl border border-gray-200 bg-white p-5 shadow-xs">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#414FA8] mb-3">
+                    Try Matching SizeSnap Tools (100% Free &amp; Private)
+                  </p>
+                  <RelatedToolsCTA toolSlugs={article.relatedTools!.slice(2, 4)} />
+                </div>
+                <article
+                  className="prose prose-lg max-w-none prose-headings:font-bold prose-headings:text-gray-900 prose-a:text-[#414FA8] prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl prose-img:shadow-sm"
+                  dangerouslySetInnerHTML={{ __html: secondPart }}
+                />
+              </>
+            );
+          })()}
 
           {article.tags && article.tags.length > 0 && (
             <div className="mt-12 pt-8 border-t border-gray-200 flex flex-wrap gap-2">

@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getResendClient, isResendConfigured, DEFAULT_FROM_ADDRESS, RESEND_FROM_EMAIL } from '@/lib/resend';
 import { saveEmailMessage } from '@/lib/firebase';
+import { verifyAdminRequest, escapeHtml } from '@/lib/admin-auth';
 
 const MAX_TOTAL_ATTACHMENT_BYTES = 4 * 1024 * 1024; // 4 MB safe limit for serverless body
 
 export async function POST(req: NextRequest) {
+  const authResult = await verifyAdminRequest(req);
+  if ('response' in authResult) return authResult.response;
+
   try {
     if (!isResendConfigured()) {
       return NextResponse.json(
@@ -108,7 +112,7 @@ export async function POST(req: NextRequest) {
       to: typeof to === 'string' ? to.split(',').map((e) => e.trim()) : to,
       replyTo: RESEND_FROM_EMAIL,
       subject: subject.trim(),
-      html: html || `<p style="white-space: pre-wrap; font-family: sans-serif;">${text}</p>`,
+      html: html || `<p style="white-space: pre-wrap; font-family: sans-serif;">${escapeHtml(text)}</p>`,
       text: text || '',
     };
 

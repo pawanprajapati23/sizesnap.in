@@ -445,6 +445,187 @@ export const GUIDES_LIST: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: 'upsssc-pet-hindi-english-signature-size-guide',
+    title: 'UPSSSC PET / VDO Hindi + English Signature & Photo Size Guide (2026)',
+    hindiTitle: 'UPSSSC PET Me Hindi Aur English Dono Signature Ek Sath Kaise Banaye?',
+    badge: 'UP Govt 2026',
+    category: 'Exam Photo & Sign',
+    readTime: '4 min read',
+    metaTitle: 'UPSSSC PET Hindi + English Signature Size (30–50 KB) Guide | SizeSnap',
+    metaDescription:
+      'Step-by-step Hindi & English guide for UPSSSC PET, VDO, and Lekhpal photo (50–100 KB) and combined Hindi + English signature (30–50 KB, 3.5×1.5 cm) without rejection.',
+    summary:
+      'UPSSSC PET, VDO, Junior Assistant, aur Lekhpal forms me sabse zyada galti combined signature box me hoti hai—jahan upar English aur neeche Hindi me naam likhna compulsory hota hai. Is guide me exact pixel, cm, aur KB target samjhein.',
+    primaryToolHref: '/exams/upsssc-pet-vdo-photo-signature-resizer',
+    primaryToolLabel: 'Open UPSSSC PET Resizer',
+    secondaryTools: [
+      { label: 'Photo & Signature Joiner', href: '/tools/photo-and-signature-joiner' },
+      { label: 'Compress Image to 50KB', href: '/tools/compress-image-to-50kb' },
+      { label: 'UP Police Photo & Sign Resizer', href: '/exams/up-police-photo-resizer' },
+      { label: 'Signature Resizer 10KB–20KB', href: '/tools/signature-resizer-10kb-to-20kb' },
+    ],
+    specTable: {
+      caption: 'UPSSSC PET / VDO / Lekhpal Official Upload Specifications (2026)',
+      headers: ['Document', 'Exact Dimensions', 'File Size Limit', 'Format & Rule'],
+      rows: [
+        ['Passport Photo', '3.5 cm × 4.5 cm (~413 × 531 px)', '50 KB – 100 KB (Safe: 65 KB)', 'JPEG/JPG, plain white/light background'],
+        ['Combined Signature', '3.5 cm × 1.5 cm (~413 × 177 px)', '30 KB – 50 KB (Safe: 40 KB)', 'Top: Running English Sign, Bottom: Full Hindi Name'],
+      ],
+    },
+    sections: [
+      {
+        heading: '1. UPSSSC PET Combined Signature Box Kaise Banayein?',
+        body: 'Ek saaf safed kagaz par lagbhag 3.5 cm choda aur 1.5 cm uncha box draw karein (ya scale se andaza lein). Black ya dark blue pen se upar apna normal English signature karein aur theek neeche apna poora naam Hindi (Devanagari) me likhein. Capital / Block letters me English sign bilkul mat karein.',
+      },
+      {
+        heading: '2. Signature 30 KB Se Kam Hone Par Kya Karein?',
+        body: 'Aksar mobile scan se signature sirf 10–18 KB ka banta hai, jise UPSSSC portal reject kar deta hai ("File size should be between 30KB and 50KB"). SizeSnap ka UPSSSC PET Resizer automatically exact pixel ratio (3.5×1.5 cm) set karta hai aur safe 38–42 KB range me JPG export karta hai.',
+      },
+      {
+        heading: '3. Passport Photo Guidelines (50 KB – 100 KB)',
+        body: 'Photo 6 mahine se purani na ho, seedha camera ki taraf dekhte hue khinchi ho, aur dono kaan saaf dikhein. Sunglasses, cap, ya dark shadow wall avoid karein. Photo me white background laane ke liye aap tool ke andar 1-Click White Background button use kar sakte hain.',
+      },
+    ],
+    howToSteps: [
+      'White paper par upar English signature aur neeche Hindi me poora naam saaf black pen se likhein.',
+      'Acchi daylight me shadow bachakar phone se seedhi photo khinchein.',
+      'SizeSnap UPSSSC PET Resizer open karein aur Photo ya Combined Signature tab select karein.',
+      'Green compliant badge aur safe KB check karke JPEG download aur portal par upload karein.',
+    ],
+    faqs: [
+      {
+        q: 'Kya UPSSSC PET signature me Hindi naam likhna zaroori hai?',
+        a: 'Haan! UPSSSC notification ke mutabik signature image ke andar upar aapka normal signature (English ya Hindi) aur theek neeche aapka poora naam Hindi (Devanagari) me hona mandatory hai.',
+      },
+      {
+        q: 'UPSSSC photo aur signature ka safe KB target kya rakhein?',
+        a: 'Passport photo ke liye 60–75 KB aur combined signature ke liye 38–42 KB sabse safe target hota hai, jisse size validation error bilkul nahi aata.',
+      },
+    ],
+  },
+  {
+    slug: 'aadhaar-pan-voter-id-card-a4-print-kaise-kare',
+    title: 'Aadhaar, PAN & Voter ID Card A4 Page Par Front & Back Print Kaise Kare?',
+    hindiTitle: 'Aadhaar Card, PAN Card, Ayushman Aur Voter ID 1 A4 Sheet Par 1–4 Copy Print Guide',
+    badge: 'Cyber Cafe Guide',
+    category: 'ID Card & Portal',
+    readTime: '3 min read',
+    metaTitle: 'Aadhaar, PAN, Voter ID A4 Print Kaise Kare (1–4 Copy 300 DPI) | SizeSnap',
+    metaDescription:
+      'Step-by-step Hinglish guide to align Aadhaar, PAN, Voter ID, Ayushman & e-Shram Front + Back at exact CR80 size (85.6×54mm) on a single 300 DPI A4 sheet or under 100KB PDF.',
+    summary:
+      'Ab Photoshop ya MS Word me card size naapne ki zaroorat nahi! Sirf mobile se Front aur Back photo upload karein aur 10 second me exact CR80 (85.6 × 54 mm) size me 1 se 4 copy A4 print sheet (300 DPI PDF/PNG) ya 100KB/200KB KYC upload file banayein.',
+    primaryToolHref: '/tools/id-card-front-back-merger',
+    primaryToolLabel: 'Open ID Card A4 Print Maker',
+    secondaryTools: [
+      { label: 'Unlock Password-Protected Aadhaar PDF', href: '/tools/unlock-pdf' },
+      { label: 'Cyber Cafe Passport Photo 4×6 Sheet', href: '/tools/cyber-cafe-passport-photo-maker' },
+      { label: 'Remove Shadow from Document Scan', href: '/tools/remove-shadow-from-document' },
+      { label: 'Compress PDF Under 140KB', href: '/tools/compress-pdf-140kb' },
+    ],
+    specTable: {
+      caption: 'Exact ID Card Dimensions & Best Export Settings',
+      headers: ['Card / Use Case', 'Recommended Mode', 'Exact Size / Limit', 'Printer / Portal Tip'],
+      rows: [
+        ['Aadhaar / PAN / Voter ID Print', 'A4 Print Sheet (300 DPI)', '85.6 × 54 mm (CR80)', 'Print PDF at 100% / Actual Size scale'],
+        ['Family / Bulk Cafe Print', 'A4 Print Sheet (2–4 Copies)', 'Up to 4 sets on 1 A4', 'Enable Dashed Scissor Cut Lines'],
+        ['Bank KYC / Govt Form Upload', 'Top & Bottom Compact', 'JPG/PDF ≤ 100 KB or 200 KB', 'Turn on Clean Brightness + Contrast'],
+        ['Black & White Xerox Shop', 'A4 Print Sheet + B&W Mode', 'Grayscale 300 DPI', 'Saves color ink & sharpens small text'],
+      ],
+    },
+    sections: [
+      {
+        heading: '1. Real PVC / Lamination Size (CR80) Ka Faayda Kya Hai?',
+        body: 'Agar aap photo ko Word ya WhatsApp se seedha print karte hain to card bada ya chhota nikalta hai aur lamination pouch me fit nahi hota. SizeSnap har card ko international CR80 standard (85.6 × 54 mm = 1011 × 638 px at 300 DPI) par auto-lock karta hai.',
+      },
+      {
+        heading: '2. Privacy Guarantee: Aadhaar / PAN Server Par Upload Nahi Hota',
+        body: 'Aadhaar aur PAN jaise sensitive documents kisi unknown server par upload karna risky hota hai. SizeSnap ka ID Card Print Maker 100% aapke browser (HTML5 Canvas & local jsPDF) me chalta hai — zero server upload, zero storage.',
+      },
+      {
+        heading: '3. Xerox Shop Ke Liye Pro Tip (Actual Size Print)',
+        body: 'PDF download karne ke baad print dialogue me "Fit to Page" ki jagah "Actual Size" ya "100% Scale" choose karein. Isse card bilkul millimeter-accurate size me niklega aur dashed cut lines ke saath 5 second me cut ho jayega.',
+      },
+    ],
+    howToSteps: [
+      'Agar aapke paas password-locked e-Aadhaar PDF hai, to pehle Unlock PDF tool se password hatayein aur Front/Back screenshot crop karein.',
+      'ID Card A4 Print Maker open karke Box 1 me Front Side aur Box 2 me Back Side photo upload karein.',
+      'A4 Print Sheet (300 DPI) mode chun kar 1, 2, 3, ya 4 copies select karein aur zaroorat ho to B&W Xerox Mode ON karein.',
+      'Dashed cut border ON karke Print-Ready PDF download karein aur 100% Actual Size scale par print nikal lein.',
+    ],
+    faqs: [
+      {
+        q: 'Ek A4 page par kitne Aadhaar ya PAN card print ho sakte hain?',
+        a: 'Ek single A4 portrait sheet par 1, 2, 3, ya 4 Front + Back sets (exact 85.6 × 54 mm CR80 size me) saaf margin aur dashed cutting lines ke saath fit ho jaate hain.',
+      },
+      {
+        q: 'Kya SizeSnap par Aadhaar ya PAN card upload karna safe hai?',
+        a: '100% safe hai. Saari processing seedha aapke phone ya computer browser ke andar offline hoti hai—koi bhi image kisi server par upload ya store nahi ki jaati.',
+      },
+    ],
+  },
+  {
+    slug: 'exact-pixel-photo-signature-sizes-200x230-140x60-240x240-800x400',
+    title: 'Exact Pixel Sizes for Indian Exams 2027: 200×230, 140×60, 240×240, 800×400 & 213×213',
+    hindiTitle: 'IBPS, SBI, PAN, SSC, Kerala PSC & HSSC Exact Pixel Size Cheatsheet (2027)',
+    badge: '2027 Cheatsheet',
+    category: 'Exam Photo & Sign',
+    readTime: '4 min read',
+    metaTitle: '200×230, 140×60, 240×240, 800×400 & 213×213 px Converter Guide | SizeSnap',
+    metaDescription:
+      'One-page 2027 cheatsheet with 1-click tools for 200×230 px photo, 140×60 px signature, 240×240 px thumb impression, 800×400 px declaration, 213×213 px PAN & 413×531 px passport.',
+    summary:
+      'Alag-alag exams me alag pixel size mangte hain — agar aap galat pixel ya DPI upload karte hain to portal error aa jata hai. Is 2027 cheatsheet se apna exact 1-click pixel converter kholein aur bina blur image ready karein.',
+    primaryToolHref: '/tools/resize-image-200x230-pixels',
+    primaryToolLabel: 'Open 200×230 px Converter',
+    secondaryTools: [
+      { label: '140×60 px Signature (10–20 KB)', href: '/tools/resize-image-140x60-pixels' },
+      { label: '240×240 px Thumb Impression', href: '/tools/resize-image-240x240-pixels' },
+      { label: '800×400 px Declaration (50–100 KB)', href: '/tools/resize-image-800x400-pixels' },
+      { label: '213×213 px PAN Photo (300 DPI)', href: '/tools/resize-image-213x213-pixels' },
+      { label: '413×531 px HD Passport (3.5×4.5 cm)', href: '/tools/resize-image-413x531-pixels' },
+    ],
+    specTable: {
+      caption: 'Most-Searched Exact Pixel Specifications for Indian Portals (2027)',
+      headers: ['Exact Pixel Size', 'DPI / Physical', 'Safe KB Limit', 'Used In'],
+      rows: [
+        ['200 × 230 px', '200 DPI', '20–50 KB (Safe: 40 KB)', 'IBPS PO/Clerk, SBI, RBI, HSSC CET Photo'],
+        ['140 × 60 px', '200 DPI', '10–20 KB (Safe: 15 KB)', 'IBPS, SBI, India Post GDS, HSSC Signature'],
+        ['240 × 240 px', '200 DPI', '20–50 KB (Safe: 35 KB)', 'IBPS / SBI Left Thumb Impression'],
+        ['800 × 400 px', '200 DPI', '50–100 KB (Safe: 75 KB)', 'IBPS / SBI Handwritten Declaration'],
+        ['213 × 213 px', '300 DPI', 'Under 30 KB (Safe: 26 KB)', 'UTIITSL / NSDL PAN Card Photo'],
+        ['413 × 531 px', '300 DPI (3.5×4.5 cm)', 'Under 50 KB', 'Passport, Visa, Voter ID Form 6, HD Print'],
+        ['150 × 200 px', 'Standard JPG', '10–30 KB', 'Kerala PSC Thulasi OTR Photo (+ Name & Date)'],
+      ],
+    },
+    sections: [
+      {
+        heading: '1. Pehle Pixels Set Karein Ya KB? Sahi Order Kya Hai?',
+        body: 'Hamesha pehle photo ko crop karein, fir exact pixel dimensions (jaise 200×230 ya 140×60) aur DPI (200 DPI exams / 300 DPI PAN & print) lagayein, aur last me Target KB lock karein. SizeSnap ke 1-click exact-pixel tools ye teeno step ek sath karte hain.',
+      },
+      {
+        heading: '2. 140×60 px Signature 10 KB Se Kam Kyun Ho Jata Hai?',
+        body: 'Chhote pixels ki wajah se standard JPEG sirf 3–6 KB ka banta hai, jise bank/SSC portal reject kar deta hai. SizeSnap safe JPEG padding ke saath file ko exact 14–16 KB par lock kar deta hai bina text kharab kiye.',
+      },
+    ],
+    howToSteps: [
+      'Upar diye table me apne exam ka exact pixel dimension dekhein aur uska 1-click converter kholein.',
+      'Apna cropped photo, signature, ya thumb impression upload karein.',
+      'DPI aur Target KB pehle se pre-set milenge — seedha Resize / Generate par click karein.',
+      'Download karke direct apne exam portal par bina error upload karein.',
+    ],
+    faqs: [
+      {
+        q: 'IBPS PO/Clerk ke chaaron uploads ka exact pixel size kya hai?',
+        a: 'Photo: 200×230 px (20–50 KB), Signature: 140×60 px (10–20 KB), Left Thumb Impression: 240×240 px (20–50 KB), aur Handwritten Declaration: 800×400 px (50–100 KB).',
+      },
+      {
+        q: 'Kya 3.5×4.5 cm aur 413×531 px same cheez hai?',
+        a: 'Haan! 300 DPI resolution par 3.5×4.5 cm bilkul 413×531 pixels hota hai (aur 200 DPI par 276×354 pixels).',
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {

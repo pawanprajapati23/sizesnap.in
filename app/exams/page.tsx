@@ -17,25 +17,25 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Govt Exam Photo & Signature Resizer (SSC, UPSC, CUET) | SizeSnap',
+  title: 'Govt Exam Photo & Signature Resizer (SSC, UPSC, MPSC, TNPSC, AFCAT) | SizeSnap',
   description:
-    'Free 1-click photo & signature resizer for SSC, UPSC, CUET, Agniveer, Police, Railway, Bank & Driving Licence portals. Exact KB & DOP stamp in browser.',
+    'Free 1-click photo & signature resizer for SSC, UPSC, NDA/CDS, AFCAT, MPSC, TNPSC, UPSSSC PET, UGC NET, CAT, CLAT, CUET, Police, Railway, Bank, PAN & Voter ID Form 6.',
   alternates: {
     canonical: 'https://www.sizesnap.in/exams',
   },
   openGraph: {
-    title: 'Govt Exam Photo & Signature Resizer Hub (2026) | SizeSnap',
+    title: 'Govt Exam Photo & Signature Resizer Hub (2026–27) | SizeSnap',
     description:
-      'Official dimension presets for SSC, UPSC, CUET, Agniveer, Police, Bank & Parivahan portals. 100% free & private in browser.',
+      'Official presets for SSC, UPSC, NDA/CDS, AFCAT, MPSC, TNPSC, UPSSSC PET, UGC NET, CAT, CLAT, CUET, Police, Bank, PAN & Voter ID Form 6. 100% free & private.',
     url: 'https://www.sizesnap.in/exams',
     siteName: 'SizeSnap',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Govt Exam Photo & Signature Resizer Hub | SizeSnap',
+    title: 'Govt Exam Photo & Signature Resizer Hub (2026–27) | SizeSnap',
     description:
-      '1-click official photo & signature presets for SSC, UPSC, CUET, Agniveer, Railway & PAN portals.',
+      '1-click presets for SSC, UPSC, NDA/CDS, AFCAT, MPSC, TNPSC, UPSSSC PET, Railway, PAN & Voter ID Form 6.',
   },
 };
 
@@ -48,7 +48,7 @@ export default function ExamsHubPage() {
         name: 'Indian Govt Exam Photo & Signature Resizer Hub',
         url: 'https://www.sizesnap.in/exams',
         description:
-          'Official 2026 dimension and KB presets for SSC, UPSC, CUET, Agniveer, Railway RRB, Police, IBPS, PAN, and Sarathi Parivahan portals.',
+          'Official 2026–27 dimension and KB presets for SSC, UPSC, NDA/CDS, AFCAT, MPSC, TNPSC, UPSSSC PET, UGC NET, CAT, CLAT, CUET, Agniveer, Railway RRB, Police, IBPS, PAN, Voter ID Form 6, and Sarathi Parivahan portals.',
         mainEntity: {
           '@type': 'ItemList',
           itemListElement: EXAM_PRESETS.map((exam, idx) => ({
@@ -113,7 +113,7 @@ export default function ExamsHubPage() {
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#EEF1FB] text-[#414FA8] text-xs font-bold uppercase tracking-wider">
               <Award className="h-3.5 w-3.5" />
-              <span>Official Recruitment Specifications 2026</span>
+              <span>Official Recruitment Specifications 2026–27</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-[#333333] tracking-tight">
               Indian Govt Exam Photo &amp; Signature Resizer Hub

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Play, CheckCircle2, AlertTriangle, Loader2, HeartPulse } from 'lucide-react';
+import { auth } from '@/lib/firebase';
 
 type HealthResult = {
   route: string;
@@ -25,7 +26,10 @@ export default function SiteHealthPage() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/admin/health-check');
+      const token = await auth.currentUser?.getIdToken();
+      const res = await fetch('/api/admin/health-check', {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
       if (!res.ok) throw new Error('Health check endpoint returned an error');
       const json = await res.json();
       setData(json);

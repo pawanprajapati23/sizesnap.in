@@ -25,6 +25,12 @@ import {
   Image as ImageIcon,
   Archive,
 } from 'lucide-react';
+import { auth } from '@/lib/firebase';
+
+async function getAdminAuthHeaders(): Promise<Record<string, string>> {
+  const token = await auth.currentUser?.getIdToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
 
 const SENDER_EMAIL = 'pawan.prajapati@sizesnap.in';
 const SENDER_NAME = 'Sizesnap';
@@ -165,18 +171,49 @@ export default function MailPage() {
 
   const unreadCount = threads.filter((t) => !t.read).length;
 
+  const handleDownloadAttachment = useCallback(
+    async (emailId: string, attachmentId: string, filename: string) => {
+      try {
+        const authHeaders = await getAdminAuthHeaders();
+        const res = await fetch(
+          `/api/admin/email/attachment?emailId=${encodeURIComponent(emailId)}&attachmentId=${encodeURIComponent(attachmentId)}&download=1`,
+          { headers: authHeaders }
+        );
+        if (!res.ok) throw new Error('Could not download attachment');
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename || 'attachment';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+      } catch (err: unknown) {
+        setAlert({
+          type: 'error',
+          text: err instanceof Error ? err.message : 'Attachment download failed',
+        });
+      }
+    },
+    []
+  );
+
   const loadThread = useCallback(async (thread: ThreadSummary) => {
     setSelectedThread(thread);
     setLoadingMessages(true);
     try {
-      const res = await fetch(`/api/admin/email/threads?threadId=${thread.id}`);
+      const authHeaders = await getAdminAuthHeaders();
+      const res = await fetch(`/api/admin/email/threads?threadId=${thread.id}`, {
+        headers: authHeaders,
+      });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error);
       setThreadMessages(json.messages || []);
       if (!thread.read) {
         fetch('/api/admin/email/threads', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', ...authHeaders },
           body: JSON.stringify({ action: 'mark_read', threadId: thread.id }),
         }).catch(() => {});
         setThreads((prev) => prev.map((t) => (t.id === thread.id ? { ...t, read: true } : t)));
@@ -192,7 +229,10 @@ export default function MailPage() {
     async (folder: Folder) => {
       setLoadingList(true);
       try {
-        const res = await fetch(`/api/admin/email/threads?folder=${folder}`);
+        const authHeaders = await getAdminAuthHeaders();
+        const res = await fetch(`/api/admin/email/threads?folder=${folder}`, {
+          headers: authHeaders,
+        });
         const json = await res.json();
         if (!res.ok) throw new Error(json.error || 'Failed to load');
         const list: ThreadSummary[] = json.threads || [];
@@ -262,8 +302,10 @@ export default function MailPage() {
         formData.append('attachments', file);
       });
 
+      const authHeaders = await getAdminAuthHeaders();
       const res = await fetch('/api/admin/email/send', {
         method: 'POST',
+        headers: authHeaders,
         body: formData,
       });
       const json = await res.json();
@@ -314,9 +356,10 @@ export default function MailPage() {
   const handleMoveToTrash = async (threadId: string) => {
     setActionLoadingId(threadId);
     try {
+      const authHeaders = await getAdminAuthHeaders();
       const res = await fetch('/api/admin/email/threads', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...authHeaders },
         body: JSON.stringify({ action: 'move_folder', threadId, folder: 'trash' }),
       });
       const json = await res.json();
@@ -337,9 +380,10 @@ export default function MailPage() {
   const handleRestore = async (threadId: string) => {
     setActionLoadingId(threadId);
     try {
+      const authHeaders = await getAdminAuthHeaders();
       const res = await fetch('/api/admin/email/threads', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...authHeaders },
         body: JSON.stringify({ action: 'move_folder', threadId, folder: 'inbox' }),
       });
       const json = await res.json();
@@ -360,9 +404,10 @@ export default function MailPage() {
   const handleDeleteForever = async (threadId: string) => {
     setActionLoadingId(threadId);
     try {
+      const authHeaders = await getAdminAuthHeaders();
       const res = await fetch('/api/admin/email/threads', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...authHeaders },
         body: JSON.stringify({ action: 'delete', threadId }),
       });
       const json = await res.json();
@@ -830,12 +875,11 @@ export default function MailPage() {
                                 key={att.id}
                                 className="group flex items-center justify-between p-2.5 rounded-lg border border-white/[0.1] bg-[#111622] hover:border-white/25 transition-colors"
                               >
-                                <a
-                                  href={`/api/admin/email/attachment?emailId=${msg.id}&attachmentId=${att.id}`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="flex items-center gap-2.5 min-w-0 flex-1 mr-2"
-                                  title={`Open ${att.filename}`}
+                                <button
+                                  type="button"
+                                  onClick={() => handleDownloadAttachment(msg.id, att.id, att.filename)}
+                                  className="flex items-center gap-2.5 min-w-0 flex-1 mr-2 text-left cursor-pointer"
+                                  title={`Download ${att.filename}`}
                                 >
                                   <div className="w-8 h-8 rounded-md bg-white/[0.05] border border-white/[0.08] flex items-center justify-center shrink-0">
                                     {getFileIcon(att.filename)}
@@ -850,26 +894,17 @@ export default function MailPage() {
                                       </p>
                                     ) : null}
                                   </div>
-                                </a>
+                                </button>
 
                                 <div className="flex items-center gap-1 shrink-0">
-                                  <a
-                                    href={`/api/admin/email/attachment?emailId=${msg.id}&attachmentId=${att.id}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors"
-                                    title="View / Open in new tab"
-                                  >
-                                    <FileText className="w-3.5 h-3.5" />
-                                  </a>
-                                  <a
-                                    href={`/api/admin/email/attachment?emailId=${msg.id}&attachmentId=${att.id}&download=1`}
-                                    download={att.filename}
-                                    className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors"
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDownloadAttachment(msg.id, att.id, att.filename)}
+                                    className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
                                     title="Download file"
                                   >
                                     <Download className="w-3.5 h-3.5" />
-                                  </a>
+                                  </button>
                                 </div>
                               </div>
                             ))}

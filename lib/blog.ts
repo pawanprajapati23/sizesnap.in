@@ -12,16 +12,64 @@ export const generateId = () => {
   return Math.random().toString(36).substring(2, 15);
 };
 
-// Fetch all articles
+const RTDB_ARTICLES_URL =
+  'https://sizesnapji-default-rtdb.firebaseio.com/blog/articles.json';
+
+function mergeArticles(dbArticles: (Article & { isDeleted?: boolean })[]): Article[] {
+  const deletedSlugs = new Set(
+    dbArticles.filter((a) => a.isDeleted).map((a) => a.slug || a.id)
+  );
+  const dbSlugs = new Set(dbArticles.map((a) => a.slug));
+  const dbIds = new Set(dbArticles.map((a) => a.id));
+
+  const activeDbArticles = dbArticles.filter((a) => !a.isDeleted);
+
+  const mergedArticles = [
+    ...activeDbArticles,
+    ...BUILTIN_ARTICLES.filter(
+      (b) =>
+        !dbSlugs.has(b.slug) &&
+        !dbIds.has(b.id) &&
+        !deletedSlugs.has(b.slug) &&
+        !deletedSlugs.has(b.id)
+    ),
+  ];
+
+  return mergedArticles.sort(
+    (a: Article, b: Article) => (b.publishedAt || b.createdAt) - (a.publishedAt || a.createdAt)
+  );
+}
+
+// Fetch all articles (SSR/Sitemap/RSS + Client synced with Firebase RTDB)
 export const getArticles = async (): Promise<Article[]> => {
   const sortedBuiltin = [...BUILTIN_ARTICLES].sort(
     (a: Article, b: Article) => (b.publishedAt || b.createdAt) - (a.publishedAt || a.createdAt)
   );
 
-  // On the server during SSR / sitemap generation, return built-in articles immediately
-  // to avoid hanging or timing out on outbound Firebase connections.
+  // On the server (SSR / sitemap.xml / feed.xml), use edge-safe REST API with a tight
+  // timeout so Firebase CMS posts are indexed by Google without ever hanging builds.
   if (typeof window === 'undefined') {
-    return sortedBuiltin;
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 2500);
+      const res = await fetch(RTDB_ARTICLES_URL, {
+        next: { revalidate: 3600 },
+        signal: controller.signal,
+      }).finally(() => clearTimeout(timeoutId));
+
+      if (!res.ok) return sortedBuiltin;
+      const data = await res.json();
+      if (!data || typeof data !== 'object') return sortedBuiltin;
+
+      const dbArticles: (Article & { isDeleted?: boolean })[] = Object.keys(data).map((key) => ({
+        id: key,
+        ...data[key],
+      }));
+
+      return mergeArticles(dbArticles);
+    } catch {
+      return sortedBuiltin;
+    }
   }
 
   try {
@@ -30,26 +78,13 @@ export const getArticles = async (): Promise<Article[]> => {
     let dbArticles: (Article & { isDeleted?: boolean })[] = [];
     if (snapshot.exists()) {
       const data = snapshot.val();
-      dbArticles = Object.keys(data).map(key => ({
+      dbArticles = Object.keys(data).map((key) => ({
         id: key,
-        ...data[key]
+        ...data[key],
       }));
     }
 
-    const deletedSlugs = new Set(
-      dbArticles.filter(a => a.isDeleted).map(a => a.slug || a.id)
-    );
-    const dbSlugs = new Set(dbArticles.map(a => a.slug));
-    const dbIds = new Set(dbArticles.map(a => a.id));
-
-    const activeDbArticles = dbArticles.filter(a => !a.isDeleted);
-
-    const mergedArticles = [
-      ...activeDbArticles,
-      ...BUILTIN_ARTICLES.filter(b => !dbSlugs.has(b.slug) && !dbIds.has(b.id) && !deletedSlugs.has(b.slug) && !deletedSlugs.has(b.id))
-    ];
-
-    return mergedArticles.sort((a: Article, b: Article) => (b.publishedAt || b.createdAt) - (a.publishedAt || a.createdAt));
+    return mergeArticles(dbArticles);
   } catch (error) {
     console.error('Error fetching articles from Firebase:', error);
     return sortedBuiltin;

@@ -6,17 +6,22 @@ import { RefreshCw, Trash2, ArrowUpRight, AlertCircle } from 'lucide-react';
 
 type FeedbackWithId = FeedbackData & { id: string };
 
-const FILTER_TABS = [
-  { id: 'all', label: 'All Messages' },
-  { id: 'bug', label: 'Bug Reports' },
-  { id: 'suggestion', label: 'Suggestions' },
-  { id: 'download_feedback', label: 'Download Feedback' },
+type Bucket = 'feedback' | 'download_feedback';
+
+function getBucket(type: string): Bucket {
+  return type === 'download_feedback' ? 'download_feedback' : 'feedback';
+}
+
+const FILTER_TABS: { id: 'all' | Bucket; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'feedback', label: 'Site Feedback' },
+  { id: 'download_feedback', label: 'Download Popup' },
 ];
 
 export default function InboxPage() {
   const [messages, setMessages] = useState<FeedbackWithId[]>([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState<'all' | Bucket>('all');
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -52,17 +57,19 @@ export default function InboxPage() {
     }
   };
 
-  const filteredMessages = messages.filter((m) => filter === 'all' || m.type === filter);
+  const filteredMessages = messages.filter(
+    (m) => filter === 'all' || getBucket(m.type) === filter
+  );
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-5 border-b border-white/[0.08]">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-            User Feedback Inbox
+            Feedback Inbox
           </h1>
           <p className="text-xs text-slate-400 mt-1">
-            Review bug reports, feature requests, and tool feedback submitted by visitors
+            Site feedback and post-download improvement notes
           </p>
         </div>
 
@@ -104,7 +111,7 @@ export default function InboxPage() {
               const count =
                 tab.id === 'all'
                   ? messages.length
-                  : messages.filter((m) => m.type === tab.id).length;
+                  : messages.filter((m) => getBucket(m.type) === tab.id).length;
               return (
                 <button
                   key={tab.id}
@@ -116,7 +123,8 @@ export default function InboxPage() {
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  {tab.label} <span className="opacity-60 font-mono ml-0.5 tabular-nums">({count})</span>
+                  {tab.label}{' '}
+                  <span className="opacity-60 font-mono ml-0.5 tabular-nums">({count})</span>
                 </button>
               );
             })}
@@ -131,88 +139,81 @@ export default function InboxPage() {
           <div className="p-12 text-center text-xs text-slate-500">Loading messages...</div>
         ) : filteredMessages.length === 0 ? (
           <div className="p-16 text-center text-xs text-slate-500">
-            No feedback messages in this category.
+            No feedback messages yet.
           </div>
         ) : (
           <div className="divide-y divide-white/[0.06]">
-            {filteredMessages.map((msg) => (
-              <div key={msg.id} className="p-5 hover:bg-white/[0.03] transition-colors space-y-2.5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 tabular-nums">
-                    <span
-                      className={`font-semibold capitalize ${
-                        msg.type === 'bug'
-                          ? 'text-rose-400'
-                          : msg.type === 'suggestion'
-                          ? 'text-[#818CF8]'
-                          : msg.type === 'download_feedback' && msg.message.startsWith('👍')
-                          ? 'text-emerald-400'
-                          : msg.type === 'download_feedback' && msg.message.startsWith('👎')
-                          ? 'text-rose-400'
-                          : msg.type === 'download_feedback' && msg.message.startsWith('💬')
-                          ? 'text-[#818CF8]'
-                          : 'text-slate-200'
-                      }`}
-                    >
-                      {msg.type.replace('_', ' ')}
-                    </span>
-                    <span aria-hidden="true" className="text-slate-600">·</span>
-                    <span className="font-mono text-slate-500">
-                      {new Date(msg.timestamp).toLocaleString('en-IN')}
-                    </span>
-                    {msg.url && (
-                      <>
-                        <span aria-hidden="true" className="text-slate-600">·</span>
-                        <a
-                          href={msg.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-[#818CF8] hover:text-indigo-300 hover:underline inline-flex items-center gap-0.5 font-medium transition-colors"
-                        >
-                          <span>Source Page</span>
-                          <ArrowUpRight className="w-3 h-3" />
-                        </a>
-                      </>
-                    )}
-                  </div>
-
-                  <div>
-                    {confirmId === msg.id ? (
-                      <div className="inline-flex items-center gap-2">
-                        <button
-                          type="button"
-                          disabled={deletingId === msg.id}
-                          onClick={() => handleDelete(msg.id)}
-                          className="px-2.5 py-1 rounded-md bg-rose-500 text-white text-[11px] font-semibold hover:bg-rose-600 cursor-pointer disabled:opacity-50"
-                        >
-                          {deletingId === msg.id ? 'Deleting...' : 'Confirm Delete'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setConfirmId(null)}
-                          className="px-2.5 py-1 rounded-md border border-white/[0.12] text-slate-300 text-[11px] hover:bg-white/[0.06] cursor-pointer"
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setConfirmId(msg.id)}
-                        className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-rose-400 font-medium cursor-pointer transition-colors"
+            {filteredMessages.map((msg) => {
+              const isDownload = getBucket(msg.type) === 'download_feedback';
+              return (
+                <div key={msg.id} className="p-5 hover:bg-white/[0.03] transition-colors space-y-2.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 tabular-nums">
+                      <span
+                        className={`font-semibold ${
+                          isDownload ? 'text-emerald-400' : 'text-[#818CF8]'
+                        }`}
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
-                        <span>Delete</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
+                        {isDownload ? 'Download Popup' : 'Site Feedback'}
+                      </span>
+                      <span aria-hidden="true" className="text-slate-600">·</span>
+                      <span className="font-mono text-slate-500">
+                        {new Date(msg.timestamp).toLocaleString('en-IN')}
+                      </span>
+                      {msg.url && (
+                        <>
+                          <span aria-hidden="true" className="text-slate-600">·</span>
+                          <a
+                            href={msg.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[#818CF8] hover:text-indigo-300 hover:underline inline-flex items-center gap-0.5 font-medium transition-colors"
+                          >
+                            <span>Source Page</span>
+                            <ArrowUpRight className="w-3 h-3" />
+                          </a>
+                        </>
+                      )}
+                    </div>
 
-                <p className="text-sm text-slate-100 whitespace-pre-wrap leading-relaxed">
-                  {msg.message}
-                </p>
-              </div>
-            ))}
+                    <div>
+                      {confirmId === msg.id ? (
+                        <div className="inline-flex items-center gap-2">
+                          <button
+                            type="button"
+                            disabled={deletingId === msg.id}
+                            onClick={() => handleDelete(msg.id)}
+                            className="px-2.5 py-1 rounded-md bg-rose-500 text-white text-[11px] font-semibold hover:bg-rose-600 cursor-pointer disabled:opacity-50"
+                          >
+                            {deletingId === msg.id ? 'Deleting...' : 'Confirm Delete'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmId(null)}
+                            className="px-2.5 py-1 rounded-md border border-white/[0.12] text-slate-300 text-[11px] hover:bg-white/[0.06] cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmId(msg.id)}
+                          className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-rose-400 font-medium cursor-pointer transition-colors"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span>Delete</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  <p className="text-sm text-slate-100 whitespace-pre-wrap leading-relaxed">
+                    {msg.message}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         )}
       </div>

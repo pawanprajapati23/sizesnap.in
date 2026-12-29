@@ -35,7 +35,6 @@
     "lucide-react": "^0.553.0",
     "motion": "^12.23.24",
     "next": "^16.4.2",
-    "onnxruntime-web": "^1.31.1",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^5.4.624",
     "postcss": "^8.5.6",

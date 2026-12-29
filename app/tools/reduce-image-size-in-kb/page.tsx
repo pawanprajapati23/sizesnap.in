@@ -12,13 +12,15 @@ import { KbTargetPills } from '@/components/KbTargetPills';
 import { WhatsAppShareButton } from '@/components/WhatsAppShareButton';
 
 export const metadata: Metadata = {
-  title: 'Reduce Image Size in KB — Free Photo KB Reducer',
+  title: 'Reduce Image Size in KB Free — Photo Size KB Decrease Tool',
   description:
-    'Reduce image size to exact KB (10KB, 15KB, 20KB, 50KB, 100KB) instantly with zero blur. Free JPG & PNG KB reducer for Indian govt forms. 100% private.',
+    'Reduce photo size in KB (kb decrease to 10KB, 15KB, 20KB, 40KB, 50KB, 100KB) online free without blur. Instant JPG & PNG KB reducer for exam portals.',
   keywords: [
+    'reduce image size in kb',
+    'kb decrease',
+    'photo size kb',
     'image resizer in kb',
     'image size decrease',
-    'reduce image size in kb',
     'size reducer',
     'pic size decrease',
     'reduce images size',
@@ -37,19 +39,15 @@ export const metadata: Metadata = {
     'reduce photo size in kb',
     'image size reducer in kb',
     'compress image to exact kb',
-    'reduce image size to 20kb',
-    'reduce image size to 50kb',
-    'reduce image size to 100kb',
-    'photo size reducer online free',
-    'kb photo reducer',
+    'photo ka size kb me kaise kam kare',
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/reduce-image-size-in-kb',
   },
   openGraph: {
-    title: 'Reduce Image Size in KB - Image Resizer in KB & Size Decrease Online | SizeSnap',
+    title: 'Reduce Image Size in KB Free — Photo Size KB Decrease Tool | SizeSnap',
     description:
-      'Free online image resizer in KB and size reducer to decrease photos to exact 10KB, 20KB, 50KB, or 100KB with SizeSnap. Zero server uploads.',
+      'Free online image resizer in KB and size reducer to decrease photos to exact 10KB, 15KB, 20KB, 50KB, or 100KB with SizeSnap. Zero server uploads.',
     url: 'https://www.sizesnap.in/tools/reduce-image-size-in-kb',
     siteName: 'SizeSnap',
     type: 'website',
@@ -57,12 +55,12 @@ export const metadata: Metadata = {
 };
 
 const RELATED_SLUGS = [
-  'compress-image-to-10kb',
+  'compress-image-to-15kb',
   'compress-image-to-20kb',
+  'compress-image-to-40kb',
   'compress-image-to-50kb',
-  '14kb-photo-size',
-  'compress-image',
-  'resize-image-pixel',
+  'compress-image-to-100kb',
+  'jpg-to-kb',
   'passport-photo-maker',
 ];
 
@@ -70,6 +68,10 @@ const FAQS = [
   {
     q: 'How do I reduce my photo size to exactly 20KB or 50KB for govt portals?',
     a: 'Simply select your photo, click the "20 KB" or "50 KB" preset button (or enter any custom number), and click "Reduce Image". SizeSnap uses smart client-side binary search algorithms to recalibrate compression and scale dimensions to match your target without manual guesswork.',
+  },
+  {
+    q: 'Photo ka size KB me kaise kam karein (फोटो साइज KB में कैसे घटाएं)?',
+    a: 'SizeSnap par apna JPG ya PNG photo upload karein aur apna target KB (15KB, 20KB, 40KB, 50KB ya 100KB) daalein. Tool bina photo dhundhla kiye turant size kam karke download ke liye ready kar dega.',
   },
   {
     q: 'Why do Indian exam portals (SSC, UPSC, IBPS, NTA) require 20KB to 50KB photos?',
@@ -80,7 +82,7 @@ const FAQS = [
     a: 'SizeSnap preserves facial features and clarity by intelligently balancing JPEG/WebP quantization tables and scaling dimensions just enough to fit within your specified KB limit while maintaining the original aspect ratio.',
   },
   {
-    q: 'Can I reduce signature images to 10KB or 14KB?',
+    q: 'Can I reduce signature images to 10KB or 15KB?',
     a: 'Yes. For black & white or blue ink signatures on white paper, SizeSnap optimizes the background pixels and reduces file size to 10KB–20KB in milliseconds, fully compliant with SSC and UPSC rules.',
   },
 ];
@@ -176,10 +178,10 @@ export default function ReduceImageSizeKbPage() {
             {/* Header Box */}
             <div className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs">
               <h1 className="text-xl sm:text-2xl font-bold text-[#333333] tracking-tight mb-1.5">
-                Reduce Image Size in KB Online
+                Reduce Image Size in KB Online Free (Photo Size KB Decrease)
               </h1>
               <p className="text-xs sm:text-sm text-gray-600 leading-normal">
-                Reduce image file size to exact target KB (10KB, 20KB, 50KB, 100KB, 200KB) for job applications, passports, and exam portals without server uploads.
+                Decrease photo and signature file size to exact KB (10KB, 15KB, 20KB, 40KB, 50KB, 100KB, 150KB) for job applications, passports, and exam portals without server uploads.
               </p>
             </div>
 
@@ -209,7 +211,7 @@ export default function ReduceImageSizeKbPage() {
                 </div>
                 <div>
                   <span className="font-semibold block text-gray-800">Target Size Presets</span>
-                  <span className="text-[11px] text-gray-500">20KB, 50KB, 100KB or custom</span>
+                  <span className="text-[11px] text-gray-500">15KB, 20KB, 40KB, 50KB, 100KB</span>
                 </div>
               </div>
 
@@ -227,26 +229,38 @@ export default function ReduceImageSizeKbPage() {
             {/* Sister Tools Quick Links */}
             <div className="bg-white p-4 rounded-[4px] border border-gray-200">
               <span className="text-xs font-bold text-gray-800 block mb-2">
-                Need general compression or pixel dimensions?
+                Popular Exact-KB &amp; Dimension Tools:
               </span>
               <div className="flex flex-wrap gap-2 text-xs">
                 <Link
-                  href="/tools/compress-image-to-10kb"
+                  href="/tools/compress-image-to-15kb"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
-                  Compress to 10KB (Signature) →
+                  Resize Image to 15KB →
                 </Link>
                 <Link
-                  href="/tools/compress-image"
+                  href="/tools/compress-image-to-40kb"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
-                  Compress Image (Quality &amp; Format) →
+                  Compress to 40KB →
                 </Link>
                 <Link
-                  href="/tools/resize-image-pixel"
+                  href="/tools/compress-image-to-100kb"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
-                  Resize Image Pixel (Width &amp; Height) →
+                  100KB Photo Size →
+                </Link>
+                <Link
+                  href="/tools/jpg-to-kb"
+                  className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
+                >
+                  JPG to KB Converter →
+                </Link>
+                <Link
+                  href="/tools/resize-image-3-5cm-4-5cm"
+                  className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
+                >
+                  3.5 × 4.5 cm Photo →
                 </Link>
               </div>
             </div>

@@ -7,7 +7,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import AdminGuard from '@/components/AdminGuard';
 import { signOut } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { auth } from '@/lib/firebase-auth';
 import {
   LayoutDashboard,
   Activity,

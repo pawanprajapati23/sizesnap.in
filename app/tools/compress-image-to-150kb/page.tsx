@@ -5,14 +5,14 @@ import { ExactKbPage } from '@/components/templates/ExactKbPage';
 import { ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: '150KB Photo Size — Compress Image to 150KB JPG Free',
+  title: '150 KB Photo Size Converter — Compress Image to 150KB Free',
   description:
-    'Compress photo, certificate, and document image to exact 150KB online for free without blur. Ideal 150KB JPG resizer for UPSC, State PSC & exam portals. 100% private.',
+    'Compress photo, certificate, or document to exact 150 KB JPG online free without blur (150 kb photo size). Ideal for UPSC, State PSC & marksheet uploads. 100% private.',
   keywords: [
-    'compress image to 150kb',
-    'resize image to 150kb',
     '150 kb photo size',
     '150kb photo size',
+    'compress image to 150kb',
+    'resize image to 150kb',
     '150kb image compressor',
     'compress photo to 150kb online',
     '150 kb converter',
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     canonical: 'https://www.sizesnap.in/tools/compress-image-to-150kb',
   },
   openGraph: {
-    title: 'Compress Image to 150KB Online Free - 150KB Photo & Document Resizer | SizeSnap',
+    title: '150 KB Photo Size Converter — Compress Image to 150KB Free | SizeSnap',
     description:
-      'Free online tool to compress image and document to exact 150KB or under without losing quality. Ideal for UPSC, State PSC, and official form uploads.',
+      'Free online tool to compress photo or document to exact 150KB JPG without losing quality. Ideal for UPSC, State PSC & scholarship uploads.',
     url: 'https://www.sizesnap.in/tools/compress-image-to-150kb',
     type: 'website',
   },
@@ -155,8 +155,8 @@ export default function CompressTo150kbPage() {
   return (
     <ExactKbPage
       targetKb={150}
-      title="Compress Image to 150KB Online Free (150KB Photo & Document Resizer)"
-      description="Compress photo, certificate, and document to exact 150KB or under without losing quality. Ideal 150KB JPG resizer for online application forms."
+      title="150 KB Photo Size Converter — Compress Image to 150KB Online Free"
+      description="Compress photo, certificate, and document to exact 150 KB JPG or under without losing quality. Ideal 150KB photo resizer for online application forms."
       breadcrumbs={breadcrumbs}
       relatedSlugs={RELATED_SLUGS}
       faqs={FAQS}

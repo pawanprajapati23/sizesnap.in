@@ -1,9 +1,15 @@
 import Link from 'next/link';
 import React from 'react';
-import type { ToolItem } from '@/data/tools';
+
+export interface ToolButtonItem {
+  id: string;
+  name: string;
+  slug: string;
+  route?: string;
+}
 
 interface ToolButtonProps {
-  tool: ToolItem;
+  tool: ToolButtonItem;
   className?: string;
   isSidebar?: boolean;
 }

@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
-import { NAV_MENUS } from '@/data/tools';
+import { NAV_MENUS } from '@/data/navigation';
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

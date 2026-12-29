@@ -83,9 +83,6 @@ export const metadata: Metadata = {
       'application/rss+xml': 'https://www.sizesnap.in/feed.xml',
     },
   },
-  other: {
-    'google-adsense-account': 'ca-pub-5696239388754680',
-  },
 };
 
 export default function RootLayout({
@@ -216,12 +213,17 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696239388754680"
-          crossOrigin="anonymous"
+          dangerouslySetInnerHTML={{
+            __html: `if(!location.pathname.startsWith('/admin')&&!document.querySelector('script[data-zone="12042471"]')){var _m1=function(){if(document.querySelector('script[data-zone="12042471"]'))return;(function(s){s.dataset.zone='12042471',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))};var _d1=function(){setTimeout(_m1,2000);['pointerdown','keydown','scroll'].forEach(function(e){window.addEventListener(e,_m1,{once:true,passive:true})})};if(document.readyState==='complete'){_d1()}else{window.addEventListener('load',_d1,{once:true})}}`,
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(!location.pathname.startsWith('/admin')&&!document.querySelector('script[data-zone="11970631"]')){var _m2=function(){if(document.querySelector('script[data-zone="11970631"]'))return;(function(s){s.dataset.zone='11970631',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))};var _d2=function(){setTimeout(_m2,2200);['pointerdown','keydown','scroll'].forEach(function(e){window.addEventListener(e,_m2,{once:true,passive:true})})};if(document.readyState==='complete'){_d2()}else{window.addEventListener('load',_d2,{once:true})}}`,
+          }}
         />
       </head>
       <body className="min-h-screen bg-[#F5F5F7] text-[#333333] font-sans antialiased" suppressHydrationWarning>

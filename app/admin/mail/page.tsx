@@ -25,7 +25,7 @@ import {
   Image as ImageIcon,
   Archive,
 } from 'lucide-react';
-import { auth } from '@/lib/firebase';
+import { auth } from '@/lib/firebase-auth';
 
 async function getAdminAuthHeaders(): Promise<Record<string, string>> {
   const token = await auth.currentUser?.getIdToken();

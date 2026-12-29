@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { auth } from '@/lib/firebase-auth';
 import { useRouter, usePathname } from 'next/navigation';
 
 export default function AdminGuard({ children }: { children: React.ReactNode }) {

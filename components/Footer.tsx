@@ -6,18 +6,18 @@ import Image from 'next/image';
 import { ShieldCheck, Zap, Lock } from 'lucide-react';
 
 const KB_TAGS = [
-  { label: '10 KB Photo', href: '/tools/compress-image-to-10kb' },
+  { label: '15 KB Photo / Sign', href: '/tools/compress-image-to-15kb' },
+  { label: 'JPG to KB', href: '/tools/jpg-to-kb' },
   { label: '20 KB Photo', href: '/tools/compress-image-to-20kb' },
+  { label: '40 KB Photo', href: '/tools/compress-image-to-40kb' },
   { label: '50 KB Photo', href: '/tools/compress-image-to-50kb' },
   { label: '100 KB Photo', href: '/tools/compress-image-to-100kb' },
-  { label: '20–50 KB Range', href: '/tools/compress-image-between-20kb-to-50kb' },
-  { label: '10–20 KB Sign', href: '/tools/signature-resizer-10kb-to-20kb' },
+  { label: '150 KB Photo', href: '/tools/compress-image-to-150kb' },
   { label: '140 KB PDF', href: '/tools/compress-pdf-140kb' },
-  { label: 'PDF Under 150 KB', href: '/tools/jpg-to-pdf-under-150kb' },
+  { label: 'JPG to PDF 150 KB', href: '/tools/jpg-to-pdf-under-150kb' },
+  { label: 'JPG to PDF 500 KB', href: '/tools/jpg-to-pdf-under-500kb' },
   { label: '3.5×4.5 cm Photo', href: '/tools/resize-image-3-5cm-4-5cm' },
-  { label: 'Name & Date Photo', href: '/tools/add-name-and-date-on-photo' },
   { label: 'Passport Photo Maker', href: '/tools/passport-photo-maker' },
-  { label: 'Document Scanner', href: '/tools/document-scanner' },
 ];
 
 export function Footer() {
@@ -72,14 +72,15 @@ export function Footer() {
           <div className="space-y-4">
             <h4 className="text-sm font-bold text-gray-100 tracking-wide">Core Resizers</h4>
             <ul className="space-y-2.5 text-sm text-gray-400">
-              <li><Link prefetch={false} href="/tools/compress-image-between-20kb-to-50kb" className="hover:text-[#6366F1] transition-colors">Photo 20KB to 50KB</Link></li>
-              <li><Link prefetch={false} href="/tools/signature-resizer-10kb-to-20kb" className="hover:text-[#6366F1] transition-colors">Signature 10KB to 20KB</Link></li>
-              <li><Link prefetch={false} href="/tools/compress-image-to-20kb" className="hover:text-[#6366F1] transition-colors">Compress Image to 20KB</Link></li>
-              <li><Link prefetch={false} href="/tools/compress-image-to-50kb" className="hover:text-[#6366F1] transition-colors">Compress Image to 50KB</Link></li>
+              <li><Link prefetch={false} href="/tools/compress-image-to-15kb" className="hover:text-[#6366F1] transition-colors">Resize Image to 15KB</Link></li>
+              <li><Link prefetch={false} href="/tools/jpg-to-kb" className="hover:text-[#6366F1] transition-colors">JPG to KB Converter</Link></li>
+              <li><Link prefetch={false} href="/tools/resize-image-3-5cm-4-5cm" className="hover:text-[#6366F1] transition-colors">3.5×4.5 cm (4.5×3.5 cm)</Link></li>
+              <li><Link prefetch={false} href="/tools/compress-image-to-40kb" className="hover:text-[#6366F1] transition-colors">Compress Image to 40KB</Link></li>
               <li><Link prefetch={false} href="/tools/compress-image-to-100kb" className="hover:text-[#6366F1] transition-colors">Compress Image to 100KB</Link></li>
+              <li><Link prefetch={false} href="/tools/compress-image-to-150kb" className="hover:text-[#6366F1] transition-colors">Compress Image to 150KB</Link></li>
               <li><Link prefetch={false} href="/tools/reduce-image-size-in-kb" className="hover:text-[#6366F1] transition-colors">Reduce Image Size in KB</Link></li>
-              <li><Link prefetch={false} href="/tools/compress-pdf-140kb" className="hover:text-[#6366F1] transition-colors">Compress PDF to 140KB</Link></li>
               <li><Link prefetch={false} href="/tools/jpg-to-pdf-under-150kb" className="hover:text-[#6366F1] transition-colors">JPG to PDF Under 150KB</Link></li>
+              <li><Link prefetch={false} href="/tools/jpg-to-pdf-under-500kb" className="hover:text-[#6366F1] transition-colors">JPG to PDF Under 500KB</Link></li>
             </ul>
           </div>
 

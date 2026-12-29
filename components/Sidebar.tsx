@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { SIDEBAR_QUICK_LINKS } from '@/data/tools';
+import { SIDEBAR_QUICK_LINKS } from '@/data/navigation';
 
 export function Sidebar() {
   return (

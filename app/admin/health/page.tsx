@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Play, CheckCircle2, AlertTriangle, Loader2, HeartPulse } from 'lucide-react';
-import { auth } from '@/lib/firebase';
+import { auth } from '@/lib/firebase-auth';
 
 type HealthResult = {
   route: string;

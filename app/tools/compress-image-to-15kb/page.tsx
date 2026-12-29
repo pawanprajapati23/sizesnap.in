@@ -5,29 +5,31 @@ import { ExactKbPage } from '@/components/templates/ExactKbPage';
 import { ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: '15KB Photo Size — Resize Image to 15KB JPG (No Blur)',
+  title: 'Resize Image to 15KB Online Free — 15KB Photo & Signature Size',
   description:
-    'Resize photo or signature to exact 15 KB JPG free in 1 click (photo ko 15kb kaise banaye). Sharp, no blur for SSC, UPSC & UP Police forms. 100% private.',
+    'Photo size reduce to 15 KB or resize signature to exact 15KB JPG free in 1 click (photo ko 15kb kaise banaye). Sharp, no blur for SSC, UPSC & UP Police. 100% private.',
   keywords: [
-    '15 kb photo size jpg',
+    'resize image to 15kb',
+    'photo resizer 15kb',
+    'photo size reduce to 15 kb',
     '15 kb photo size',
     '15kb photo size',
     'compress image to 15kb',
-    'resize image to 15kb',
+    'reduce image size in 15kb',
+    '15 kb photo size jpg',
     '15 kb converter',
     'photo ko 15kb kaise banaye',
     'signature resize 15kb',
     'compress photo to 15kb online',
     'ssc signature 15kb',
-    'reduce image size to 15kb',
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/compress-image-to-15kb',
   },
   openGraph: {
-    title: 'Resize Image to 15KB Online Free - 15KB Photo & Signature Maker | SizeSnap',
+    title: 'Resize Image to 15KB Online Free — 15KB Photo & Signature Resizer | SizeSnap',
     description:
-      'Free online tool to compress image and signature to exact 15KB or under without losing quality. Ideal for SSC, UPSC, and government exam forms.',
+      'Reduce photo or signature size to exact 15KB JPG online free without losing quality. Ideal 15 KB photo converter for SSC, UPSC & UP Police forms.',
     url: 'https://www.sizesnap.in/tools/compress-image-to-15kb',
     type: 'website',
   },
@@ -78,20 +80,20 @@ export default function CompressTo15kbPage() {
     <div className="space-y-8 text-gray-700 leading-relaxed text-sm">
       <section>
         <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-3 border-b border-gray-100 pb-2">
-          15KB Photo &amp; Signature Resizer Online (Zero Quality Loss)
+          Photo Size Reduce to 15 KB (15KB Photo &amp; Signature Resizer Online)
         </h2>
         <p className="mb-3">
-          When applying for competitive examinations and public recruitment drives, online portals strictly mandate: <em>&quot;Signature must be between 10KB and 20KB&quot;</em>. Setting your target to <strong>15KB</strong> represents the exact midpoint, ensuring your file satisfies validation rules across every recruitment server.
+          When applying for competitive examinations and public recruitment drives, online portals strictly mandate: <em>&quot;Signature must be between 10KB and 20KB&quot;</em>. Choosing a <strong>15 KB photo size</strong> puts your JPG right at the exact midpoint so portals never reject your upload for being too small or too large.
         </p>
         <p>
-          <strong>SizeSnap&apos;s 15KB Image Resizer</strong> shrinks phone camera images (3MB–8MB) down to exactly 15KB while preserving dark ink strokes, sharp lines, and zero pixelation.
+          <strong>SizeSnap&apos;s 15KB Photo Resizer</strong> reduces 3MB–8MB smartphone camera photos down to an exact <strong>14 KB – 15 KB JPG</strong> while preserving dark ink strokes, sharp facial outlines, and zero pixelation.
         </p>
       </section>
 
       <section className="bg-[#F8FAFC] border border-slate-200/80 rounded-md p-4 sm:p-5">
         <h3 className="text-base font-bold text-gray-900 mb-3 flex items-center gap-2">
           <CheckCircle2 className="h-5 w-5 text-[#414FA8]" />
-          Step-by-Step: How to Reduce Image Size to 15KB
+          Step-by-Step: How to Reduce Image Size in 15KB
         </h3>
         <ol className="list-decimal pl-5 space-y-2 text-sm text-gray-700">
           <li>
@@ -205,8 +207,8 @@ export default function CompressTo15kbPage() {
   return (
     <ExactKbPage
       targetKb={15}
-      title="Resize Image to 15KB Online Free (15KB Photo & Signature Maker)"
-      description="Compress photo, signature, and thumb impression to exact 15KB or under without losing quality. Ideal 15KB JPG resizer for SSC, UPSC, and online exam portals."
+      title="Resize Image to 15KB Online Free — 15KB Photo Resizer & Signature Maker"
+      description="Reduce photo or signature size to exact 15 KB JPG online free without blur. Ideal 15KB photo size converter for SSC, UPSC, IBPS & UP Police forms."
       breadcrumbs={breadcrumbs}
       relatedSlugs={RELATED_SLUGS}
       faqs={FAQS}

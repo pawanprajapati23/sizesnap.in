@@ -9,6 +9,7 @@ import { ExactPixelLinks } from '@/components/tool-ui/ExactPixelLinks';
 import { Sidebar } from '@/components/Sidebar';
 import { Footer } from '@/components/Footer';
 import FAQSection from '@/components/FAQSection';
+import { getServerToolDirectoryData } from '@/lib/tool-directory-data';
 import { EXAM_PRESETS } from '@/data/exam-presets';
 import { GUIDES_LIST } from '@/data/guides';
 import { getPublishedArticles } from '@/lib/blog';
@@ -24,41 +25,23 @@ export const metadata: Metadata = {
 const FEATURED_EXAM_SLUGS = [
   'ssc-photo-signature-resizer',
   'upsc-photo-signature-resizer',
-  'indian-passport-seva-visa-photo-resizer',
-  'epfo-pf-scholarship-document-resizer',
+  'up-police-photo-resizer',
+  'rrb-railway-photo-signature-resizer',
+  'neet-jee-photo-signature-resizer',
   'cuet-ug-pg-photo-signature-resizer',
   'agniveer-army-navy-airforce-photo-signature-resizer',
   'sarathi-parivahan-driving-licence-photo-signature-resizer',
-  'rrb-railway-photo-signature-resizer',
-  'neet-jee-photo-signature-resizer',
-  'upsssc-pet-vdo-photo-signature-resizer',
-  'ugc-net-csir-net-photo-signature-resizer',
-  'cat-xat-mba-photo-signature-resizer',
-  'clat-ailet-law-photo-signature-resizer',
-  'mpsc-photo-signature-resizer',
-  'tnpsc-photo-signature-resizer',
-  'afcat-air-force-photo-signature-resizer',
-  'nda-cds-upsc-defence-photo-signature-resizer',
-  'voter-id-form-6-nvsp-photo-resizer',
-  'kerala-psc-thulasi-photo-signature-resizer',
-  'hssc-cet-haryana-photo-signature-resizer',
-  'wbpsc-wbp-photo-signature-resizer',
   'pan-card-nsdl-uti-photo-signature-resizer',
+  'ibps-bank-photo-signature-resizer',
 ];
 
 const TRENDING_DEVICE_TOOLS = [
   { name: 'Internet Speed & Ping Test', desc: 'Check Mbps, Ping & Jitter', href: '/tools/internet-speed-test' },
   { name: 'UPI QR Code Generator', desc: 'Custom ₹ Amount QR Card', href: '/tools/upi-qr-generator' },
-  { name: 'Wi-Fi QR Code Generator', desc: 'Instant Scan-to-Connect', href: '/tools/wifi-qr-generator' },
   { name: 'Speaker Water Ejector', desc: '165Hz Sound Cleaner', href: '/tools/speaker-water-ejector' },
   { name: 'On-Screen Digital Ruler', desc: 'Calibrated cm & inch', href: '/tools/online-ruler' },
   { name: 'QR & Barcode Scanner', desc: 'Live Camera & Image Scan', href: '/tools/qr-barcode-scanner' },
-  { name: 'Decibel (dB) Sound Meter', desc: 'Real-Time Noise Check', href: '/tools/sound-level-meter' },
-  { name: 'Screen Ring Light', desc: 'Warm/Cool Selfie Light', href: '/tools/screen-ring-light' },
   { name: 'Refresh Rate (Hz) Test', desc: '60/120/144Hz FPS Meter', href: '/tools/refresh-rate-test' },
-  { name: 'Digital Compass & Vastu', desc: 'Live Azimuth Degrees', href: '/tools/digital-compass' },
-  { name: 'Online Mirror Mode', desc: 'HD Front Camera + Light', href: '/tools/mirror-mode' },
-  { name: 'Magnifying Glass (8x)', desc: 'Zoom + Freeze + Torch', href: '/tools/magnifying-glass' },
 ];
 
 const FINANCE_AND_PDF_TOOLS = [
@@ -66,10 +49,6 @@ const FINANCE_AND_PDF_TOOLS = [
   { name: 'SIP & Step-Up SIP Calculator', desc: 'Mutual Fund Wealth Plan', href: '/tools/sip-calculator', badge: 'Finance' },
   { name: 'CTC to In-Hand Salary (FY 26–27)', desc: 'Monthly Take-Home & PF', href: '/tools/salary-in-hand-calculator', badge: 'Salary' },
   { name: 'Home Loan EMI & Prepayment', desc: 'Save Lakhs in Interest', href: '/tools/home-loan-emi-calculator', badge: 'Home Loan' },
-  { name: 'Car, Personal & Study Loan EMI', desc: 'Down Payment + CSV Export', href: '/tools/loan-emi-calculator', badge: 'Loan EMI' },
-  { name: 'GST Calculator India', desc: 'Add/Remove · CGST & SGST', href: '/tools/gst-calculator', badge: 'Business' },
-  { name: 'Fixed Deposit (FD) Calculator', desc: 'Quarterly + Senior +0.5%', href: '/tools/fd-calculator', badge: 'Bank FD' },
-  { name: '15-Year Tax-Free PPF Calculator', desc: 'EEE Passbook Schedule', href: '/tools/ppf-calculator', badge: 'Tax-Free' },
   { name: 'Unlock PDF (Remove Password)', desc: 'Aadhaar & Bank PDFs', href: '/tools/unlock-pdf', badge: 'PDF Safe' },
   { name: 'Sign PDF Online Free', desc: 'Draw or Stamp eSignature', href: '/tools/sign-pdf', badge: 'PDF Safe' },
 ];
@@ -78,19 +57,13 @@ const BUSINESS_EXAM_HEALTH_TOOLS = [
   { name: 'Free GST Invoice Generator', desc: 'A4 Tax Bill PDF + UPI QR', href: '/tools/gst-invoice-generator', badge: 'Business' },
   { name: 'Indian Marriage Biodata PDF', desc: 'Traditional Frame + Photo', href: '/tools/marriage-biodata-maker', badge: 'Biodata' },
   { name: 'Visa & Passport Photo Maker', desc: 'US 2×2, UK, Schengen, UAE', href: '/tools/visa-photo-maker', badge: 'Visa 300DPI' },
-  { name: 'HRA Rent Receipt PDF Maker', desc: 'Monthly Tax Proof + Stamp Box', href: '/tools/rent-receipt-generator', badge: 'Tax Proof' },
-  { name: 'Monthly Salary Slip PDF', desc: 'Corporate Payslip + UAN/EPF', href: '/tools/salary-slip-generator', badge: 'Payroll' },
-  { name: 'ATS Resume & Biodata Maker', desc: 'Watermark-Free Clean A4 PDF', href: '/tools/resume-biodata-maker', badge: 'Resume' },
   { name: 'Typing Speed Test (WPM)', desc: 'SSC CGL/CHSL & CPCT Mode', href: '/tools/typing-speed-test', badge: 'Exam Prep' },
-  { name: '2026 Exam Age Eligibility', desc: 'SSC, UPSC, Agniveer, RRB', href: '/tools/exam-age-eligibility-calculator', badge: 'Exam Prep' },
-  { name: 'Kruti Dev ↔ Mangal Unicode', desc: 'Instant 2-Way Hindi Converter', href: '/tools/kruti-dev-to-unicode', badge: 'Hindi Font' },
-  { name: 'Gold Jewellery + 3% GST Bill', desc: '22K (916) Making Charges Check', href: '/tools/gold-jewellery-price-calculator', badge: 'Gold Bill' },
-  { name: 'BMI & Daily Calorie (TDEE)', desc: 'Ideal Weight, Protein & Water', href: '/tools/bmi-calculator', badge: 'Health' },
   { name: 'ID Card A4 Print & Merger', desc: 'Aadhaar, PAN, Voter ID (1–4 Copies)', href: '/tools/id-card-front-back-merger', badge: 'Cyber Cafe' },
-  { name: 'WhatsApp Direct Chat + QR', desc: 'Message Without Saving Number', href: '/tools/whatsapp-direct-chat', badge: 'Daily Use' },
+  { name: 'Monthly Salary Slip PDF', desc: 'Corporate Payslip + UAN/EPF', href: '/tools/salary-slip-generator', badge: 'Payroll' },
 ];
 
 export default async function HomePage() {
+  const { popularTools, categorizedTools } = getServerToolDirectoryData();
   const featuredExams = FEATURED_EXAM_SLUGS.map((slug) =>
     EXAM_PRESETS.find((e) => e.slug === slug)
   ).filter((e): e is (typeof EXAM_PRESETS)[number] => Boolean(e));
@@ -123,11 +96,14 @@ export default async function HomePage() {
             </header>
 
             <HeroQuickDropzone />
-            <ToolDirectory hideHeroHeading />
+            <ToolDirectory popularTools={popularTools} categorizedTools={categorizedTools} hideHeroHeading />
             <ExactPixelLinks />
 
             {/* Showcase Hub 1: Trending Daily Utilities & Device Tools */}
-            <section className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">
+            <section
+              className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4"
+              style={{ contentVisibility: 'auto', containIntrinsicSize: '0 260px' }}
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
                 <div>
                   <h2 className="text-base sm:text-lg font-bold text-[#333333] flex items-center gap-2">
@@ -168,7 +144,10 @@ export default async function HomePage() {
             </section>
 
             {/* Showcase Hub 2: Personal Finance Calculators & Private PDF Security */}
-            <section className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">
+            <section
+              className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4"
+              style={{ contentVisibility: 'auto', containIntrinsicSize: '0 260px' }}
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
                 <div>
                   <h2 className="text-base sm:text-lg font-bold text-[#333333] flex items-center gap-2">
@@ -214,7 +193,10 @@ export default async function HomePage() {
             </section>
 
             {/* Showcase Hub 3: Business PDF Makers, Typing Test & Health Tools */}
-            <section className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">
+            <section
+              className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4"
+              style={{ contentVisibility: 'auto', containIntrinsicSize: '0 260px' }}
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
                 <div>
                   <h2 className="text-base sm:text-lg font-bold text-[#333333] flex items-center gap-2">
@@ -262,7 +244,10 @@ export default async function HomePage() {
             </section>
 
             {/* High-Authority Internal Link Hub: 2026 Indian Exam & Portal Presets */}
-            <section className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">
+            <section
+              className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4"
+              style={{ contentVisibility: 'auto', containIntrinsicSize: '0 320px' }}
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
                 <div>
                   <h2 className="text-base sm:text-lg font-bold text-[#333333] flex items-center gap-2">
@@ -309,7 +294,10 @@ export default async function HomePage() {
             </section>
 
             {/* Crawl-Friendly Hindi/English Guides & Exam Blog Hub */}
-            <section className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">
+            <section
+              className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4"
+              style={{ contentVisibility: 'auto', containIntrinsicSize: '0 360px' }}
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
                 <div>
                   <h2 className="text-base sm:text-lg font-bold text-[#333333] flex items-center gap-2">

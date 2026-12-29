@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { ToolDirectory } from '@/components/ToolDirectory';
+import { getServerToolDirectoryData } from '@/lib/tool-directory-data';
 import { ChevronRight } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 };
 
 export default function ToolsDirectoryPage() {
+  const { popularTools, categorizedTools } = getServerToolDirectoryData();
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -47,7 +49,7 @@ export default function ToolsDirectoryPage() {
               </p>
           </div>
 
-          <ToolDirectory hideHeroHeading />
+          <ToolDirectory popularTools={popularTools} categorizedTools={categorizedTools} hideHeroHeading />
 
           <section className="max-w-7xl mx-auto mt-10 bg-white p-5 sm:p-8 rounded-[4px] border border-gray-200 shadow-xs space-y-6">
             <div>

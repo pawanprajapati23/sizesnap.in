@@ -1,8 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { db } from '@/lib/firebase';
-import { ref, push, serverTimestamp } from 'firebase/database';
 
 export default function NewsletterForm() {
   const [email, setEmail] = useState('');
@@ -14,6 +12,10 @@ export default function NewsletterForm() {
 
     setStatus('loading');
     try {
+      const [{ db }, { ref, push, serverTimestamp }] = await Promise.all([
+        import('@/lib/firebase'),
+        import('firebase/database'),
+      ]);
       const subscribersRef = ref(db, 'newsletter/subscribers');
       await push(subscribersRef, {
         email,

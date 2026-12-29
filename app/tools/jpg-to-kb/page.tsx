@@ -11,11 +11,14 @@ import { ChevronRight, HelpCircle, Lock, Zap, Shield, CheckCircle2, Sliders } fr
 import { KbTargetPills } from '@/components/KbTargetPills';
 
 export const metadata: Metadata = {
-  title: 'JPG to KB Converter — Reduce JPG Size in KB (Exact)',
+  title: 'JPG to KB Converter Online Free — Reduce JPG Size to Exact KB',
   description:
-    'Convert JPG to exact KB (10KB, 15KB, 20KB, 50KB, 100KB) online free without blur. Best JPG KB reducer for SSC, UPSC & exam portals. 100% private.',
+    'Free JPG to KB converter to compress JPG photo in KB (10KB, 15KB, 20KB, 40KB, 50KB, 100KB) without blur. Instant jpg kb reducer for SSC, UPSC & PAN forms.',
   keywords: [
     'jpg to kb',
+    'jpg to kb converter',
+    'jpg kb',
+    'jpg in kb',
     'jpg file compressor',
     'jpg image compress',
     'jpg image compressor',
@@ -33,18 +36,19 @@ export const metadata: Metadata = {
     canonical: 'https://www.sizesnap.in/tools/jpg-to-kb',
   },
   openGraph: {
-    title: 'JPG to KB - Compress JPG Image File to Exact KB Size Online Free | SizeSnap',
+    title: 'JPG to KB Converter Online Free — Compress JPG Image in KB | SizeSnap',
     description:
-      'Compress JPG photo or signature to exact 20KB, 50KB, 100KB, or 200KB online. Fast, secure, and 100% offline.',
+      'Compress JPG photo or signature to exact 15KB, 20KB, 50KB, 100KB, or 200KB online. Fast, free, and 100% private in browser.',
     url: 'https://www.sizesnap.in/tools/jpg-to-kb',
     type: 'website',
   },
 };
 
 const RELATED_SLUGS = [
+  'compress-image-to-15kb',
   'reduce-image-size-in-kb',
-  'jpeg-to-jpg',
   'compress-image-to-20kb',
+  'compress-image-to-40kb',
   'compress-image-to-50kb',
   'compress-image-to-100kb',
   'passport-photo-maker',
@@ -52,12 +56,16 @@ const RELATED_SLUGS = [
 
 const FAQS = [
   {
-    q: 'How does the JPG to KB compressor work?',
-    a: 'SizeSnap uses an intelligent binary search compression engine that runs directly inside your browser. It adjusts the JPEG quantization matrices and pixel dimensions iteratively until your output file reaches your exact requested target (e.g. exactly 50KB or 20KB), without uploading your file to any cloud server.',
+    q: 'How does the JPG to KB converter work?',
+    a: 'SizeSnap uses an intelligent binary search compression engine that runs directly inside your browser. It adjusts the JPEG quantization matrices and pixel dimensions iteratively until your output file reaches your exact requested target (e.g. 15KB, 20KB, or 50KB), without uploading your file to any cloud server.',
   },
   {
-    q: 'Can I compress my JPG to an exact KB number like 20KB or 50KB?',
-    a: 'Yes! You can choose popular presets (20KB, 40KB, 50KB, 100KB, 200KB) or enter any custom target KB number required by your exam or employment portal (such as SSC, UPSC, State PSCs, or Bank exams). SizeSnap guarantees the file will not exceed your limit.',
+    q: 'JPG photo ko KB me kaise convert karein (JPG को KB में कैसे कम करें)?',
+    a: 'SizeSnap JPG to KB Converter par apni photo upload karein, target KB (jaise 15KB, 20KB, 50KB ya 100KB) chunein aur Compress par click karein. Tool bina blur kiye photo ka size kam karke exact KB me ready kar dega.',
+  },
+  {
+    q: 'Can I compress my JPG to an exact KB number like 15KB, 20KB, or 50KB?',
+    a: 'Yes! You can choose popular presets (10KB, 15KB, 20KB, 40KB, 50KB, 100KB, 200KB) or enter any custom target KB number required by your exam or employment portal (such as SSC, UPSC, State PSCs, or Bank exams). SizeSnap guarantees the file will not exceed your limit.',
   },
   {
     q: 'Will my JPG photo lose clarity or become blurry?',
@@ -196,10 +204,10 @@ export default function JpgToKbPage() {
             {/* Header */}
             <div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
-                JPG to KB - Compress JPG Image File to Exact KB Size
+                JPG to KB Converter — Compress JPG Photo Size in KB Online Free
               </h1>
               <p className="mt-1 text-sm text-gray-600">
-                Compress JPG, JPEG, and photo files to exact KB targets (20KB, 50KB, 100KB, 200KB) online for free. Guaranteed to pass exam portal size validators without quality loss.
+                Convert JPG, JPEG, and photo files to exact KB targets (10KB, 15KB, 20KB, 50KB, 100KB) online free. Instant JPG in KB reducer guaranteed to pass exam portal upload checks.
               </p>
             </div>
 

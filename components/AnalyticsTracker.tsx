@@ -1,42 +1,51 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { trackToolUsage, trackDownload } from '@/lib/firebase';
-import { recordPageVisit } from '@/lib/traffic-analytics';
-import { ALL_TOOLS } from '@/data/tools';
 
 export default function AnalyticsTracker() {
   const pathname = usePathname();
   const pathnameRef = useRef(pathname);
 
-  // Record visitor traffic telemetry across all pages
   useEffect(() => {
     if (!pathname || pathname.startsWith('/admin')) return;
     pathnameRef.current = pathname;
-    recordPageVisit(pathname).catch(() => undefined);
-  }, [pathname]);
 
-  useEffect(() => {
-    if (pathname?.startsWith('/admin')) return;
-    // Track tool usage based on page view
-    if (pathname) {
-      // Find if the current path matches any tool slug
-      const segments = pathname.split('/');
-      const lastSegment = segments[segments.length - 1];
-      
-      if (lastSegment) {
-        // Check if it's a known tool
-        const isTool = ALL_TOOLS.some(tool => tool.slug === lastSegment);
-        if (isTool) {
-          trackToolUsage(lastSegment);
-        }
+    let cancelled = false;
+    let sent = false;
+
+    const flushTelemetry = () => {
+      if (cancelled || sent) return;
+      sent = true;
+
+      import('@/lib/visit-tracker')
+        .then(({ recordPageVisit }) => recordPageVisit(pathname))
+        .catch(() => undefined);
+
+      const segments = pathname.split('/').filter(Boolean);
+      if (segments.length === 2 && segments[0] === 'tools' && segments[1]) {
+        const slug = segments[1];
+        import('@/lib/firebase')
+          .then(({ trackToolUsage }) => trackToolUsage(slug))
+          .catch(() => undefined);
       }
-    }
+    };
+
+    const timer = window.setTimeout(flushTelemetry, 2800);
+    const onInteract = () => flushTelemetry();
+    window.addEventListener('pointerdown', onInteract, { once: true, passive: true });
+    window.addEventListener('keydown', onInteract, { once: true, passive: true });
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      window.removeEventListener('pointerdown', onInteract);
+      window.removeEventListener('keydown', onInteract);
+    };
   }, [pathname]);
 
   useEffect(() => {
     if (pathname?.startsWith('/admin')) return;
-    // Global click listener for downloads
+
     const handleClick = (e: MouseEvent) => {
       // Ignore synthetic programmatic clicks (e.g. hidden <a download>.click()) to prevent double counting
       if (!e.isTrusted) return;
@@ -62,7 +71,11 @@ export default function AnalyticsTracker() {
               const pathSlug = pathnameRef.current
                 ? pathnameRef.current.replace(/^\/tools\//, '').replace(/^\//, '').split('/')[0]
                 : undefined;
-              trackDownload(pathSlug);
+
+              import('@/lib/firebase')
+                .then(({ trackDownload }) => trackDownload(pathSlug))
+                .catch(() => undefined);
+
               window.dispatchEvent(
                 new CustomEvent('sizesnap:download-complete', {
                   detail: {
@@ -85,5 +98,5 @@ export default function AnalyticsTracker() {
     };
   }, [pathname]);
 
-  return null; // This component doesn't render anything
+  return null;
 }

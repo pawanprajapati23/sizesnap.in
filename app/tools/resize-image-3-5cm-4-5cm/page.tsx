@@ -11,30 +11,30 @@ import { ChevronRight, HelpCircle, Lock, Zap, Shield } from 'lucide-react';
 import { FAQSchema, SoftwareAppSchema } from '@/components/SeoSchemas';
 
 export const metadata: Metadata = {
-  title: '3.5 x 4.5 cm Photo Size (4.5 x 3.5 cm) Online Free Resizer',
+  title: '4.5 cm x 3.5 cm Photo Size Online Free — 3.5 x 4.5 cm Resizer',
   description:
-    'Resize photo to exact 3.5 x 4.5 cm (4.5 cm x 3.5 cm / 35x45mm) online free with 20KB-50KB compression for SSC, UPSC & Passport forms. 100% private.',
+    'Resize photo to exact 4.5 cm x 3.5 cm (3.5 x 4.5 cm / 35x45mm, 413×531 px) online free with 20KB–50KB compression for SSC, UPSC & Passport. 100% private.',
   keywords: [
-    '3.5 cm x 4.5 cm photo size',
+    '4.5 cm x 3.5 cm',
     '4.5 cm x 3.5 cm photo size online free',
+    '3.5 cm x 4.5 cm',
+    '4.5cm x 3.5cm',
+    '3.5 cm x 4.5 cm photo size',
     '4.5 x 3.5 cm photo size',
     'resize image to 3.5cm x 4.5cm',
-    'resize image 3.5cm 4.5cm',
     '3.5 x 4.5 cm photo converter',
     '3.5 cm x 4.5 cm in pixels at 200 dpi',
-    'photo resize 3.5 x 4.5 cm online',
     '35mm x 45mm photo resizer online',
     'passport photo size 3.5 x 4.5 cm in kb',
-    'ssc photo 3.5 x 4.5 cm',
     'photo ko 3.5 x 4.5 cm me kaise convert kare',
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/resize-image-3-5cm-4-5cm',
   },
   openGraph: {
-    title: '3.5 x 4.5 cm Photo Size (4.5 x 3.5 cm) Online Free - 35x45mm Resizer | SizeSnap',
+    title: '4.5 cm x 3.5 cm & 3.5 x 4.5 cm Photo Size Online Free | SizeSnap',
     description:
-      'Free online tool to resize photo to exact 3.5cm x 4.5cm (35mm x 45mm / 4.5x3.5 cm) dimensions and 20KB-50KB for Indian Passport, SSC, and UPSC forms.',
+      'Free online tool to resize photo to exact 4.5 cm x 3.5 cm / 3.5 x 4.5 cm (35x45 mm) dimensions and 20KB-50KB for Passport, SSC & UPSC forms.',
     url: 'https://www.sizesnap.in/tools/resize-image-3-5cm-4-5cm',
     type: 'website',
   },
@@ -42,11 +42,11 @@ export const metadata: Metadata = {
 
 const RELATED_SLUGS = [
   'passport-photo-maker',
+  'resize-image-413x531-pixels',
   'compress-image-to-20kb',
   'compress-image-to-50kb',
-  'compress-image-between-20kb-to-50kb',
+  'compress-image-to-15kb',
   'resize-image-pixel',
-  'generate-signature',
 ];
 
 const FAQS = [
@@ -75,14 +75,38 @@ const FAQS = [
 export default function ResizeImage35cm45cmPage() {
   const relatedTools = ALL_TOOLS.filter((t) => RELATED_SLUGS.includes(t.slug));
 
+  const howToSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to Resize Photo to 4.5 cm x 3.5 cm (3.5 x 4.5 cm) Online Free',
+    description: 'Step-by-step instructions to resize passport or govt exam photo to 3.5 cm x 4.5 cm (413x531 px) under 50KB.',
+    step: [
+      { '@type': 'HowToStep', position: 1, name: 'Upload Photo', text: 'Select or drag your JPG/PNG portrait photo into SizeSnap.' },
+      { '@type': 'HowToStep', position: 2, name: 'Select 3.5 × 4.5 cm Preset', text: 'Confirm the 3.5 cm width × 4.5 cm height (4.5 cm length × 3.5 cm width) crop box around your face.' },
+      { '@type': 'HowToStep', position: 3, name: 'Set KB Limit & Download', text: 'Pick 20KB–50KB output quality and download your exact 3.5 × 4.5 cm JPG photo.' },
+    ],
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.sizesnap.in/' },
+      { '@type': 'ListItem', position: 2, name: 'Image Tools', item: 'https://www.sizesnap.in/image-tools' },
+      { '@type': 'ListItem', position: 3, name: '3.5 x 4.5 cm Photo Size', item: 'https://www.sizesnap.in/tools/resize-image-3-5cm-4-5cm' },
+    ],
+  };
+
   return (
     <>
       <FAQSchema faqs={FAQS} />
       <SoftwareAppSchema
-        name="SizeSnap 3.5cm x 4.5cm Photo Resizer"
-        description="Free online tool to resize images to exact 3.5cm x 4.5cm (35mm x 45mm) dimensions and 20KB-50KB for Indian Passport, SSC, and UPSC forms."
+        name="SizeSnap 4.5 cm x 3.5 cm (3.5 x 4.5 cm) Photo Resizer"
+        description="Free online tool to resize images to exact 4.5 cm x 3.5 cm / 3.5 cm x 4.5 cm (35mm x 45mm) dimensions and 20KB-50KB for Indian Passport, SSC, and UPSC forms."
         url="https://www.sizesnap.in/tools/resize-image-3-5cm-4-5cm"
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       <div className="min-h-screen flex flex-col bg-[#F5F5F7]">
         <Navbar />
@@ -98,7 +122,7 @@ export default function ResizeImage35cm45cmPage() {
               Image Tools
             </Link>
             <ChevronRight className="h-3 w-3 text-gray-400" />
-            <span className="text-gray-800 font-semibold">Resize 3.5cm x 4.5cm</span>
+            <span className="text-gray-800 font-semibold">4.5 cm x 3.5 cm / 3.5 x 4.5 cm</span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
@@ -108,17 +132,17 @@ export default function ResizeImage35cm45cmPage() {
               <div className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs">
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <span className="px-2 py-0.5 text-[11px] font-bold bg-[#EEF1FB] text-[#414FA8] border border-[#9AA3C8]/40 rounded">
-                    35 mm × 45 mm Standard
+                    35 mm × 45 mm (4.5 × 3.5 cm)
                   </span>
                   <span className="px-2 py-0.5 text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded">
                     Govt Exam Verified
                   </span>
                 </div>
                 <h1 className="text-xl sm:text-2xl font-bold text-[#333333] tracking-tight mb-1.5">
-                  Resize Image to 3.5cm x 4.5cm Online Free
+                  4.5 cm x 3.5 cm &amp; 3.5 x 4.5 cm Photo Size Online Free Resizer
                 </h1>
                 <p className="text-xs sm:text-sm text-gray-600 leading-normal">
-                  Crop and resize photos to the official 3.5 × 4.5 cm (35 × 45 mm) specification for SSC, UPSC, Indian Passport, and state exam portals. Add Name &amp; Date of photo (DOP) and export with single click.
+                  Crop and resize photo to exact <strong>4.5 cm × 3.5 cm</strong> (3.5 cm width × 4.5 cm height / 35 × 45 mm) online free for SSC, UPSC, Indian Passport, and state exam forms. Export at 20KB–50KB with optional Name &amp; Date (DOP).
                 </p>
 
                 <div className="flex flex-wrap gap-3 mt-4">
@@ -141,13 +165,47 @@ export default function ResizeImage35cm45cmPage() {
               {/* Educational Article Section */}
               <article className="bg-white p-5 sm:p-7 rounded-[4px] border border-gray-200 shadow-xs text-gray-700 text-xs sm:text-sm leading-relaxed space-y-4">
                 <h2 className="text-base sm:text-lg font-bold text-gray-900 border-b border-gray-100 pb-2">
-                  Understanding the 3.5cm x 4.5cm Passport Photograph Standard
+                  4.5 cm x 3.5 cm vs 3.5 cm x 4.5 cm Passport Photo Size Standard
                 </h2>
                 <p>
-                  The <strong>3.5 cm × 4.5 cm (35 mm × 45 mm)</strong> ratio is the universal standard for identity
-                  photographs across the Republic of India. From Indian Passport renewal at Passport Seva Kendras (PSK)
-                  to competitive recruitment examinations conducted by central and state boards, candidate photos
-                  must adhere strictly to this rectangular proportion.
+                  Many Indian govt portals write <strong>4.5 cm length × 3.5 cm width</strong> while others write <strong>3.5 cm × 4.5 cm (35 mm × 45 mm)</strong>—both refer to the same vertical portrait passport photograph format used for Indian Passport Seva, SSC (CGL, CHSL, GD, MTS), UPSC OTR, Railway RRB, and State PSC forms.
+                </p>
+
+                <div className="overflow-x-auto border border-gray-200 rounded">
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead className="bg-gray-50 border-b border-gray-200 text-gray-800">
+                      <tr>
+                        <th className="p-2.5">Resolution (DPI)</th>
+                        <th className="p-2.5">Width × Height (Pixels)</th>
+                        <th className="p-2.5">Recommended Target KB</th>
+                        <th className="p-2.5">Direct Pixel Tool</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-100">
+                      <tr>
+                        <td className="p-2.5 font-semibold">300 DPI (Print / Passport)</td>
+                        <td className="p-2.5">413 × 531 px</td>
+                        <td className="p-2.5">20 KB – 50 KB</td>
+                        <td className="p-2.5"><Link href="/tools/resize-image-413x531-pixels" className="text-[#414FA8] font-semibold underline">413×531 px Tool</Link></td>
+                      </tr>
+                      <tr>
+                        <td className="p-2.5 font-semibold">200 DPI (Online Forms)</td>
+                        <td className="p-2.5">276 × 354 px</td>
+                        <td className="p-2.5">20 KB – 50 KB</td>
+                        <td className="p-2.5"><Link href="/tools/200-dpi-converter" className="text-[#414FA8] font-semibold underline">200 DPI Converter</Link></td>
+                      </tr>
+                      <tr>
+                        <td className="p-2.5 font-semibold">100 DPI (Fast Upload)</td>
+                        <td className="p-2.5">138 × 177 px</td>
+                        <td className="p-2.5">15 KB – 20 KB</td>
+                        <td className="p-2.5"><Link href="/tools/compress-image-to-20kb" className="text-[#414FA8] font-semibold underline">Compress to 20KB</Link></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <p className="text-xs bg-indigo-50/50 border border-indigo-100 rounded p-3">
+                  <strong>Hindi Quick Guide (4.5 x 3.5 cm फोटो कैसे बनाएं):</strong> ऊपर अपनी फोटो अपलोड करें — 3.5 × 4.5 cm रेशियो पहले से सेट है। चेहरा फ्रेम के बीच में सेट करें, चाहें तो Name &amp; Date (DOP) जोड़ें और सीधे 20KB–50KB में डाउनलोड करें।
                 </p>
 
                 <h3 className="text-sm font-bold text-gray-900 pt-2">

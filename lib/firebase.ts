@@ -1,40 +1,16 @@
-import { initializeApp } from "firebase/app";
 import { getDatabase, ref, get, set, increment, push } from "firebase/database";
-import { getAuth } from "firebase/auth";
+import { getFirebaseApp, FIREBASE_WEB_API_KEY } from "@/lib/firebase-app";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBayDRzocfhvlcwQpK1BEVdfBfTbuP1KNs",
-  authDomain: "sizesnapji.firebaseapp.com",
-  databaseURL: "https://sizesnapji-default-rtdb.firebaseio.com",
-  projectId: "sizesnapji",
-  messagingSenderId: "350460574294",
-  appId: "1:350460574294:web:3f788a1f3a84748bf4d9f7",
-};
-
-const app = initializeApp(firebaseConfig);
-export const FIREBASE_WEB_API_KEY = firebaseConfig.apiKey;
+export { FIREBASE_WEB_API_KEY };
 
 let _dbInstance: ReturnType<typeof getDatabase> | null = null;
 export const db = new Proxy({} as ReturnType<typeof getDatabase>, {
   get(_, prop) {
     if (!_dbInstance) {
-      _dbInstance = getDatabase(app);
+      _dbInstance = getDatabase(getFirebaseApp());
     }
     const val = (_dbInstance as any)[prop];
     return typeof val === "function" ? val.bind(_dbInstance) : val;
-  },
-});
-
-// Lazy Auth instance: Only initializes if code actually uses auth (e.g. in /admin)
-// Prevents downloading the hidden auth iframe on public tool pages
-let _authInstance: ReturnType<typeof getAuth> | null = null;
-export const auth = new Proxy({} as ReturnType<typeof getAuth>, {
-  get(_, prop) {
-    if (!_authInstance) {
-      _authInstance = getAuth(app);
-    }
-    const val = (_authInstance as any)[prop];
-    return typeof val === "function" ? val.bind(_authInstance) : val;
   },
 });
 

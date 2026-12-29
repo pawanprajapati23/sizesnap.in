@@ -4,23 +4,26 @@ import type { Metadata } from 'next';
 import { ExactKbPage } from '@/components/templates/ExactKbPage';
 
 export const metadata: Metadata = {
-  title: '100KB Photo Size — Compress Image to 100KB JPG Free',
+  title: '100 KB Photo Size Converter — Reduce Image Size to 100KB Free',
   description:
-    'Reduce photo or scanned document size to exact 100KB online free (jpg100kb) for IBPS, NEET, UPSC, CUET & scholarship portals. 100% private in browser.',
+    '100 KB photo size converter to compress image or scanned document to exact 100KB JPG online free without blur. Ideal for IBPS, CUET & scholarship forms.',
   keywords: [
-    'compress image to 100kb',
     '100kb photo size',
+    '100 kb photo size',
+    'reduce image size to 100kb',
+    '100 kb photo size converter',
+    'compress image to 100kb',
     'jpg100kb',
     'resize image to 100kb',
     'photo size 100kb',
-    'reduce image size to 100kb',
+    'photo ko 100kb kaise banaye',
     'document photo 100kb',
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/compress-image-to-100kb',
   },
   openGraph: {
-    title: 'Compress Image to 100KB Online Free (100KB Photo Size) | SizeSnap',
+    title: '100 KB Photo Size Converter — Compress Image to 100KB Free | SizeSnap',
     description:
       'Reduce photo or scanned document size to exact 100KB online free for IBPS, NEET, UPSC & CUET portals. Zero server uploads.',
     url: 'https://www.sizesnap.in/tools/compress-image-to-100kb',
@@ -29,24 +32,29 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Compress Image to 100KB Online Free | SizeSnap',
+    title: '100 KB Photo Size Converter Online Free | SizeSnap',
     description:
       'Instant 100KB photo & document compressor with 100% client-side privacy.',
   },
 };
 
 const RELATED_SLUGS = [
+  'compress-image-to-150kb',
+  'compress-pdf-100kb',
   'reduce-image-size-in-kb',
-  'compress-image-to-20kb',
+  'compress-image-to-15kb',
   'compress-image-to-50kb',
   'resize-image-pixel',
-  'compress-image',
 ];
 
 const FAQS = [
   {
     q: 'How to compress scanned marksheets or photos under 100KB cleanly?',
     a: 'Drop your JPG or PNG document above. With 100KB pre-selected, SizeSnap optimizes JPEG compression tables and keeps text resolution high enough so roll numbers, dates, and official stamps remain completely readable under 100KB.',
+  },
+  {
+    q: 'Photo ko 100KB me kaise convert karein (100KB फोटो साइज कैसे बनाएं)?',
+    a: 'SizeSnap 100KB Photo Size Converter par apni photo ya marksheet upload karein. Target size 100KB pehle se set hai—tool extra metadata hata kar saaf aur clear 90KB–99KB JPG tayyar kar deta hai.',
   },
   {
     q: 'Which Indian portals require a 100KB maximum image upload?',
@@ -107,6 +115,10 @@ export default function CompressTo100kbPage() {
         </div>
       </section>
 
+      <p className="text-xs sm:text-sm bg-indigo-50/50 border border-indigo-100 rounded p-3">
+        <strong>Hindi Quick Guide (100 KB फोटो साइज कैसे बनाएं):</strong> ऊपर अपना डॉक्यूमेंट या फोटो चुनें — टार्गेट पहले से <strong>100 KB</strong> पर सेट है। SizeSnap बिना टेक्स्ट धुंधला किए साइज कम करके 90KB–99KB का साफ़ JPG तैयार कर देगा।
+      </p>
+
       <div className="p-3.5 rounded bg-[#EEF1FB]/60 border border-[#9AA3C8]/40 text-xs text-gray-800">
         Need a <strong>PDF under 100KB</strong> instead of a JPG? Switch directly to our{' '}
         <Link href="/tools/compress-pdf-100kb" className="text-[#414FA8] font-bold underline">
@@ -120,8 +132,8 @@ export default function CompressTo100kbPage() {
   return (
     <ExactKbPage
       targetKb={100}
-      title="Compress Image to 100KB Online"
-      description="Reduce scanned document and photo size to exactly 100KB for government job applications, admission forms, and university portals. Fast, secure, and 100% offline."
+      title="100 KB Photo Size Converter — Reduce Image Size to 100KB Free"
+      description="Reduce photo, handwritten declaration, and scanned marksheet size to exact 100KB JPG free without blur. Ideal 100KB photo size converter for govt portals."
       breadcrumbs={breadcrumbs}
       relatedSlugs={RELATED_SLUGS}
       faqs={FAQS}

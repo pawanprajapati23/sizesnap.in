@@ -5,9 +5,9 @@ import { ExactKbPage } from '@/components/templates/ExactKbPage';
 import { ArrowRight, CheckCircle2, ShieldCheck, FileText } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: '40KB Photo Size — Resize Image to 40KB JPG Free',
+  title: '40KB Photo Size Converter — Resize Image to 40KB Online Free',
   description:
-    'Compress and resize photo, signature, or document to exact 40KB online for free. Ideal for UPSSSC, Railway RRB, and exam forms without blur. 100% private.',
+    'Resize photo or signature to exact 40 KB JPG online free (no blur) for UPSSSC, Railway RRB, Police & govt forms. Instant, 100% private in browser.',
   keywords: [
     '40 kb photo size',
     '40kb photo size',
@@ -21,14 +21,15 @@ export const metadata: Metadata = {
     '40 kb photo size converter',
     'railway signature 40kb',
     'reduce image size to 40kb',
+    'photo ko 40kb kaise banaye',
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/compress-image-to-40kb',
   },
   openGraph: {
-    title: '40KB Photo Size - Resize Image to 40KB Online Free | SizeSnap',
+    title: '40KB Photo Size Converter — Resize Image to 40KB Online Free | SizeSnap',
     description:
-      'Instantly compress image or photo to exactly 40KB online for UPSSSC, Railway RRB, SSC, and govt exam portals without losing quality.',
+      'Instantly compress image or photo to exact 40KB JPG online for UPSSSC, Railway RRB, SSC & govt exam portals without losing quality.',
     url: 'https://www.sizesnap.in/tools/compress-image-to-40kb',
     siteName: 'SizeSnap',
     type: 'website',
@@ -36,18 +37,22 @@ export const metadata: Metadata = {
 };
 
 const RELATED_SLUGS = [
-  'passport-photo-maker',
-  'generate-signature',
-  'reduce-image-size-in-kb',
+  'compress-image-to-15kb',
+  '14kb-photo-size',
   'compress-image-to-20kb',
   'compress-image-to-50kb',
-  'resize-image-pixel',
+  'reduce-image-size-in-kb',
+  'passport-photo-maker',
 ];
 
 const FAQS = [
   {
     q: 'How do I compress an image to exactly 40KB online?',
     a: 'Simply upload or drop your photo into the tool above. The target limit is automatically set to 40KB. SizeSnap uses smart client-side binary search algorithms to reduce file size to exactly 40KB or just under 40KB in milliseconds without uploading to any server.',
+  },
+  {
+    q: 'Photo ko 40KB me kaise convert karein (फोटो को 40KB कैसे बनाएं)?',
+    a: 'SizeSnap par apni photo upload karein—target pehle se 40KB set hai. Tool bina blur kiye extra size aur camera metadata hata kar aapki photo ko 38KB-40KB JPG bana dega, jise aap turant download kar sakte hain.',
   },
   {
     q: 'Which exams and government portals require photos or signatures under 40KB?',
@@ -145,8 +150,8 @@ export default function CompressTo40kbPage() {
   return (
     <ExactKbPage
       targetKb={40}
-      title="Compress Image to 40KB Online Free"
-      description="Reduce image and photo file size to exactly 40KB for UPSSSC, Railway RRB, SSC, state exam portals, and job applications without losing clarity."
+      title="40KB Photo Size Converter — Compress Image to 40KB Online Free"
+      description="Reduce photo, signature, or document size to exact 40KB JPG for UPSSSC, Railway RRB, SSC & state exam portals without losing clarity."
       breadcrumbs={breadcrumbs}
       relatedSlugs={RELATED_SLUGS}
       faqs={FAQS}

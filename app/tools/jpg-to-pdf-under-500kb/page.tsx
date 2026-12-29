@@ -5,12 +5,14 @@ import { JpgToPdfUnderKbPage } from '@/components/templates/JpgToPdfUnderKbPage'
 import { ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'JPG to PDF Under 500KB — Image to PDF Free (Clear)',
+  title: 'JPG to PDF 500KB Converter Online Free — Image to PDF Under 500 KB',
   description:
-    'Convert JPG, JPEG & PNG photos or multi-page documents to PDF under 500 KB online for free. Ideal for Passport Seva, EPFO PF claim, IT returns & court e-filing.',
+    'Convert JPG, JPEG & PNG image to PDF 500KB online free in 1 click (image to pdf 500kb). Clear multi-page output for Passport Seva, EPFO & IT portals. No upload.',
   keywords: [
-    'jpg to pdf under 500 kb',
+    'jpg to pdf 500kb',
+    'image to pdf 500kb',
     'jpg to pdf under 500kb',
+    'jpg to pdf under 500 kb',
     'jpeg to pdf under 500 kb',
     'convert jpg to pdf under 500 kb',
     'jpg to pdf 500 kb',
@@ -18,13 +20,12 @@ export const metadata: Metadata = {
     'passport seva jpg to pdf 500 kb',
     'epfo claim passbook pdf under 500kb',
     'convert image to pdf under 500kb',
-    'income tax document pdf under 500 kb',
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/jpg-to-pdf-under-500kb',
   },
   openGraph: {
-    title: 'JPG to PDF Under 500 KB - Free Image to PDF Converter | SizeSnap',
+    title: 'JPG to PDF 500KB Converter Online Free — Image to PDF Under 500 KB | SizeSnap',
     description:
       'Convert JPG/JPEG images and multi-page documents to PDF under 500 KB with 100% browser-based security. Ideal for Passport Seva & EPFO portals.',
     url: 'https://www.sizesnap.in/tools/jpg-to-pdf-under-500kb',
@@ -72,12 +73,12 @@ export default function JpgToPdfUnder500KbPage() {
   return (
     <JpgToPdfUnderKbPage
       targetKb={500}
-      title="Convert JPG to PDF Under 500 KB Online Free"
-      description="Convert single or multi-page JPG, JPEG, and PNG images into a clean PDF strictly under 500 KB. Optimized for Passport Seva Kendra, EPFO PF claims, Income Tax returns, and court filing submissions."
+      title="JPG to PDF 500KB Converter — Image to PDF Under 500 KB Free"
+      description="Convert single or multi-page JPG, JPEG, and PNG images into a clean PDF strictly under 500 KB online free. Optimized for Passport Seva Kendra, EPFO PF claims, Income Tax returns, and court submissions."
       breadcrumbs={[
         { name: 'Home', url: '/' },
         { name: 'PDF Tools', url: '/pdf-tools' },
-        { name: 'JPG to PDF Under 500 KB', url: '/tools/jpg-to-pdf-under-500kb' },
+        { name: 'JPG to PDF 500 KB', url: '/tools/jpg-to-pdf-under-500kb' },
       ]}
       relatedSlugs={RELATED_SLUGS}
       faqs={FAQS}

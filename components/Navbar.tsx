@@ -48,6 +48,7 @@ export function Navbar() {
       <div className="mx-auto flex h-[64px] max-w-full items-center justify-between px-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link
+          prefetch={false}
           href="/"
           onClick={closeAllMenus}
           className="flex items-center gap-2.5 px-1 py-1 rounded-lg group focus-visible:outline-2 focus-visible:outline-[#414FA8] transition-all"
@@ -76,6 +77,7 @@ export function Navbar() {
             if (!hasSubmenu) {
               return (
                 <Link
+                  prefetch={false}
                   key={menu.label}
                   href={menu.href || '#'}
                   className="px-3.5 py-2 text-[14px] font-medium text-gray-700 hover:text-[#414FA8] hover:bg-gray-50 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-[#414FA8]"
@@ -130,6 +132,7 @@ export function Navbar() {
                     </div>
                     {menu.items?.map((item) => (
                       <Link
+                        prefetch={false}
                         key={item.slug}
                         href={item.href || `/tools/${item.slug}`}
                         onClick={closeAllMenus}
@@ -182,6 +185,7 @@ export function Navbar() {
                     <span>{menu.label}</span>
                     {menu.href && (
                       <Link
+                        prefetch={false}
                         href={menu.href}
                         onClick={closeAllMenus}
                         className="text-xs text-blue-600 hover:underline flex items-center gap-1 font-medium capitalize"
@@ -194,6 +198,7 @@ export function Navbar() {
                     <div className="grid grid-cols-1 gap-1">
                       {menu.items.map((item) => (
                         <Link
+                          prefetch={false}
                           key={item.slug}
                           href={item.href || `/tools/${item.slug}`}
                           onClick={closeAllMenus}

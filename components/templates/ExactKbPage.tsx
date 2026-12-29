@@ -10,6 +10,7 @@ import { ChevronRight, Lock, Zap, Shield, HelpCircle } from 'lucide-react';
 import { RelatedTools } from '@/components/RelatedTools';
 import { KbTargetPills } from '@/components/KbTargetPills';
 import { WhatsAppShareButton } from '@/components/WhatsAppShareButton';
+import { AdsterraBanner300x250, AdsterraNativeBanner } from '@/components/AdsterraAds';
 
 interface FaqItem {
   q: string;
@@ -117,7 +118,7 @@ export function ExactKbPage({
               <React.Fragment key={idx}>
                 {idx > 0 && <ChevronRight className="h-3 w-3 text-gray-400" />}
                 {idx < breadcrumbs.length - 1 ? (
-                  <Link href={crumb.url} className="hover:text-[#414FA8] font-medium transition-colors">
+                  <Link prefetch={false} href={crumb.url} className="hover:text-[#414FA8] font-medium transition-colors">
                     {crumb.name}
                   </Link>
                 ) : (
@@ -166,6 +167,8 @@ export function ExactKbPage({
                 </React.Suspense>
               </div>
 
+              <AdsterraBanner300x250 />
+
               {/* Quick Target KB Size Pills Network */}
               <KbTargetPills
                 type="image"
@@ -185,12 +188,14 @@ export function ExactKbPage({
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
+                    prefetch={false}
                     href="/exams"
                     className="px-2.5 py-1 rounded bg-[#414FA8] hover:bg-[#343f88] text-white font-semibold transition-colors"
                   >
                     1-Click Exam Presets →
                   </Link>
                   <Link
+                    prefetch={false}
                     href="/guides"
                     className="px-2.5 py-1 rounded bg-white hover:bg-gray-50 text-[#414FA8] border border-[#9AA3C8]/50 font-semibold transition-colors"
                   >
@@ -206,6 +211,8 @@ export function ExactKbPage({
                   {articleHtml}
                 </div>
               )}
+
+              <AdsterraNativeBanner />
 
               {/* FAQ Section */}
               {faqs && faqs.length > 0 && (

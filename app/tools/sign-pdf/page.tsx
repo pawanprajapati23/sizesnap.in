@@ -107,11 +107,11 @@ export default function SignPdfPage() {
 
       <main className="flex-1 w-full max-w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
         <nav className="flex items-center gap-1.5 text-xs text-gray-500 mb-4" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">
+          <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">
             Home
           </Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
-          <Link href="/pdf-tools" className="hover:text-[#414FA8] font-medium transition-colors">
+          <Link prefetch={false} href="/pdf-tools" className="hover:text-[#414FA8] font-medium transition-colors">
             PDF Tools
           </Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
@@ -181,7 +181,7 @@ export default function SignPdfPage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Lock After Signing:</strong> Need to send the signed PDF securely? Use <Link href="/tools/protect-pdf" className="text-[#414FA8] font-semibold hover:underline">Protect PDF with Password</Link> immediately after downloading.</span>
+                  <span><strong>Lock After Signing:</strong> Need to send the signed PDF securely? Use <Link prefetch={false} href="/tools/protect-pdf" className="text-[#414FA8] font-semibold hover:underline">Protect PDF with Password</Link> immediately after downloading.</span>
                 </li>
               </ul>
             </article>

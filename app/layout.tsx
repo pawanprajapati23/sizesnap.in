@@ -217,12 +217,12 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `if(!location.pathname.startsWith('/admin')&&!document.querySelector('script[data-zone="12042471"]')){var _m1=function(){if(document.querySelector('script[data-zone="12042471"]'))return;(function(s){s.dataset.zone='12042471',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))};var _d1=function(){setTimeout(_m1,2000);['pointerdown','keydown','scroll'].forEach(function(e){window.addEventListener(e,_m1,{once:true,passive:true})})};if(document.readyState==='complete'){_d1()}else{window.addEventListener('load',_d1,{once:true})}}`,
+            __html: `if(!location.pathname.startsWith('/admin')&&!document.querySelector('script[data-zone="12042471"]')){var _m1=function(){if(document.querySelector('script[data-zone="12042471"]'))return;(function(s){s.dataset.zone='12042471';s.dataset.cfasync='false';s.async=true;s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))};if(document.readyState==='complete'){setTimeout(_m1,0)}else{window.addEventListener('load',_m1,{once:true})}}`,
           }}
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `if(!location.pathname.startsWith('/admin')&&!document.querySelector('script[data-zone="11970631"]')){var _m2=function(){if(document.querySelector('script[data-zone="11970631"]'))return;(function(s){s.dataset.zone='11970631',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))};var _d2=function(){setTimeout(_m2,2200);['pointerdown','keydown','scroll'].forEach(function(e){window.addEventListener(e,_m2,{once:true,passive:true})})};if(document.readyState==='complete'){_d2()}else{window.addEventListener('load',_d2,{once:true})}}`,
+            __html: `if(!location.pathname.startsWith('/admin')&&!document.querySelector('script[data-zone="11970631"]')){var _m2=function(){if(document.querySelector('script[data-zone="11970631"]'))return;(function(s){s.dataset.zone='11970631';s.dataset.cfasync='false';s.async=true;s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))};if(document.readyState==='complete'){setTimeout(_m2,0)}else{window.addEventListener('load',_m2,{once:true})}}`,
           }}
         />
       </head>

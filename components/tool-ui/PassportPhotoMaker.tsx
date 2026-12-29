@@ -1323,6 +1323,7 @@ export function PassportPhotoMaker() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
                   <Link
+                    prefetch={false}
                     href="/tools/generate-signature"
                     className="p-2.5 bg-white hover:bg-[#EEF1FB] border border-gray-200 hover:border-[#9AA3C8] rounded text-left transition-colors group flex items-center justify-between"
                   >
@@ -1338,6 +1339,7 @@ export function PassportPhotoMaker() {
                   </Link>
 
                   <Link
+                    prefetch={false}
                     href="/tools/reduce-image-size-in-kb"
                     className="p-2.5 bg-white hover:bg-[#EEF1FB] border border-gray-200 hover:border-[#9AA3C8] rounded text-left transition-colors group flex items-center justify-between"
                   >

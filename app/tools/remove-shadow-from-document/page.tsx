@@ -218,9 +218,9 @@ export default function RemoveShadowFromDocumentPage() {
 
               {/* Breadcrumb */}
               <div className="mb-4 flex items-center gap-2 text-xs sm:text-sm text-gray-500">
-                <Link href="/" className="hover:text-[#414FA8] transition-colors">Home</Link>
+                <Link prefetch={false} href="/" className="hover:text-[#414FA8] transition-colors">Home</Link>
                 <span>/</span>
-                <Link href="/image-tools" className="hover:text-[#414FA8] transition-colors">Image Tools</Link>
+                <Link prefetch={false} href="/image-tools" className="hover:text-[#414FA8] transition-colors">Image Tools</Link>
                 <span>/</span>
                 <span className="text-gray-900 font-medium">Remove Shadow from Document</span>
               </div>
@@ -346,6 +346,7 @@ export default function RemoveShadowFromDocumentPage() {
                   </h2>
                 </div>
                 <Link
+                  prefetch={false}
                   href="/tools"
                   className="text-xs font-semibold text-[#414FA8] hover:underline inline-flex items-center gap-1"
                 >

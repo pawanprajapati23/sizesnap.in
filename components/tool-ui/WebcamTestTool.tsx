@@ -732,6 +732,7 @@ export function WebcamTestTool() {
 
         <div className="flex items-center gap-2 shrink-0">
           <Link
+            prefetch={false}
             href="/tools/mic-test"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-gray-50 border border-[#9AA3C8] text-[#414FA8] text-xs font-semibold rounded-[4px] transition-colors"
           >
@@ -739,6 +740,7 @@ export function WebcamTestTool() {
             <span>Test Microphone</span>
           </Link>
           <Link
+            prefetch={false}
             href="/tools/document-scanner"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#414FA8] hover:bg-[#343f88] text-white text-xs font-semibold rounded-[4px] transition-colors"
           >

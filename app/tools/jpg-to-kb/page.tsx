@@ -9,6 +9,7 @@ import { ALL_TOOLS } from '@/data/tools';
 import { ToolButton } from '@/components/ToolButton';
 import { ChevronRight, HelpCircle, Lock, Zap, Shield, CheckCircle2, Sliders } from 'lucide-react';
 import { KbTargetPills } from '@/components/KbTargetPills';
+import { AdsterraBanner300x250, AdsterraNativeBanner } from '@/components/AdsterraAds';
 
 export const metadata: Metadata = {
   title: 'JPG to KB Converter Online Free — Reduce JPG Size to Exact KB',
@@ -183,13 +184,13 @@ export default function JpgToKbPage() {
         <nav aria-label="Breadcrumb" className="mb-4">
           <ol className="flex items-center gap-1.5 text-xs text-gray-500">
             <li>
-              <Link href="/" className="hover:text-[#414FA8] transition-colors">
+              <Link prefetch={false} href="/" className="hover:text-[#414FA8] transition-colors">
                 Home
               </Link>
             </li>
             <ChevronRight className="h-3 w-3 text-gray-400" />
             <li>
-              <Link href="/#directory" className="hover:text-[#414FA8] transition-colors">
+              <Link prefetch={false} href="/#directory" className="hover:text-[#414FA8] transition-colors">
                 Compress Image
               </Link>
             </li>
@@ -236,6 +237,8 @@ export default function JpgToKbPage() {
                 <KbCompressor initialTargetKb={50} title="Compress JPG to KB" showSeoContent={false} />
               </React.Suspense>
             </div>
+
+            <AdsterraBanner300x250 />
 
             {/* In-depth SEO & Portal Guide */}
             <article className="bg-white rounded-[4px] border border-gray-200 shadow-xs p-6 space-y-6 text-sm text-gray-700 leading-relaxed">
@@ -330,6 +333,8 @@ export default function JpgToKbPage() {
                 </div>
               </section>
             </article>
+
+            <AdsterraNativeBanner />
 
             {/* Related Tools */}
             <div className="space-y-3">

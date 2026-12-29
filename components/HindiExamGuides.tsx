@@ -333,6 +333,7 @@ export function HindiExamGuide({ slug }: { slug: string }) {
             Aur detail me step-by-step guides padhne ke liye humara Hinglish Guides Hub dekhein:
           </span>
           <Link
+            prefetch={false}
             href="/guides"
             className="inline-flex items-center gap-1 font-bold text-[#414FA8] hover:underline"
           >

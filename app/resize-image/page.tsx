@@ -76,7 +76,7 @@ export default function ResizeImageHubPage() {
           Changing width and height independently stretches a portrait and can fail automated face-detection checks on exam portals. Always crop to match the target aspect ratio first (for example, portrait 7:9 for 3.5×4.5 cm), then resize to the exact pixels or DPI requested in the official notice.
         </p>
         <p>
-          Looking for exam-specific presets? Visit the <Link href="/exams" className="text-[#414FA8] font-semibold hover:underline">Govt Exam Photo Resizers Hub</Link> for ready-to-use templates.
+          Looking for exam-specific presets? Visit the <Link prefetch={false} href="/exams" className="text-[#414FA8] font-semibold hover:underline">Govt Exam Photo Resizers Hub</Link> for ready-to-use templates.
         </p>
       </section>
     </>

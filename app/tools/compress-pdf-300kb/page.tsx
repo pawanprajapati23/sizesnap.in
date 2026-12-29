@@ -211,9 +211,9 @@ export default function CompressPdf300kbPage() {
 
               {/* Breadcrumb */}
               <div className="mb-4 flex items-center gap-2 text-xs sm:text-sm text-gray-500">
-                <Link href="/" className="hover:text-[#414FA8] transition-colors">Home</Link>
+                <Link prefetch={false} href="/" className="hover:text-[#414FA8] transition-colors">Home</Link>
                 <span>/</span>
-                <Link href="/pdf-tools" className="hover:text-[#414FA8] transition-colors">PDF Tools</Link>
+                <Link prefetch={false} href="/pdf-tools" className="hover:text-[#414FA8] transition-colors">PDF Tools</Link>
                 <span>/</span>
                 <span className="text-gray-900 font-medium">Compress PDF to 300KB</span>
               </div>
@@ -244,6 +244,7 @@ export default function CompressPdf300kbPage() {
               <div className="flex flex-wrap gap-2">
                 {PRESET_SIZES.map((preset) => (
                   <Link
+                    prefetch={false}
                     key={preset.label}
                     href={preset.href}
                     className={`px-3 py-1.5 rounded text-xs font-semibold transition-all ${
@@ -337,6 +338,7 @@ export default function CompressPdf300kbPage() {
                   if (!tool) return null;
                   return (
                     <Link
+                      prefetch={false}
                       key={slug}
                       href={`/tools/${slug}`}
                       className="group p-3 rounded-[4px] border border-gray-200 hover:border-[#414FA8] hover:bg-[#EEF1FB]/30 transition-all flex flex-col justify-between"

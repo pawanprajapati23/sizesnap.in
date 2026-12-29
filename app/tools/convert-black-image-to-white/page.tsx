@@ -176,11 +176,11 @@ export default function ConvertBlackImageToWhitePage() {
         <main className="flex-1 w-full max-w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
           {/* Breadcrumb Navigation */}
           <nav className="flex items-center gap-1.5 text-xs text-gray-500 mb-4" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">
+            <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3 w-3 text-gray-400" />
-            <Link href="/image-tools" className="hover:text-[#414FA8] font-medium transition-colors">
+            <Link prefetch={false} href="/image-tools" className="hover:text-[#414FA8] font-medium transition-colors">
               Image Tools
             </Link>
             <ChevronRight className="h-3 w-3 text-gray-400" />
@@ -286,7 +286,7 @@ export default function ConvertBlackImageToWhitePage() {
                 <div className="bg-white p-5 sm:p-6 rounded-xl border border-gray-200 shadow-xs">
                   <h2 className="text-base sm:text-lg font-bold text-gray-900 mb-4 flex items-center justify-between">
                     <span>Related Image Utilities</span>
-                    <Link href="/image-tools" className="text-xs text-[#414FA8] hover:underline flex items-center gap-1">
+                    <Link prefetch={false} href="/image-tools" className="text-xs text-[#414FA8] hover:underline flex items-center gap-1">
                       View All <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </h2>

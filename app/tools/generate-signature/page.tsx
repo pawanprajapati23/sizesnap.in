@@ -54,7 +54,7 @@ export default function GenerateSignaturePage() {
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <div className="flex items-center gap-2 text-xs text-gray-500 mb-4">
-          <Link href="/" className="hover:text-[#414FA8] flex items-center gap-1 font-medium">
+          <Link prefetch={false} href="/" className="hover:text-[#414FA8] flex items-center gap-1 font-medium">
             <ArrowLeft className="h-3.5 w-3.5" /> All Tools
           </Link>
           <span>/</span>
@@ -96,7 +96,7 @@ export default function GenerateSignaturePage() {
 
             <div className="p-3.5 bg-blue-50/80 border border-blue-200/80 rounded text-xs text-blue-900 mb-6">
               <strong>Need exact file size for SSC, UPSC or State PSC?</strong> Most official portals strictly require signatures between 10KB to 20KB. Resize your signature file to exact dimensions using our dedicated{' '}
-              <Link href="/tools/compress-image-to-10kb" className="font-semibold underline hover:text-[#414FA8]">
+              <Link prefetch={false} href="/tools/compress-image-to-10kb" className="font-semibold underline hover:text-[#414FA8]">
                 Compress Image to 10KB (Signature Tool)
               </Link>.
             </div>

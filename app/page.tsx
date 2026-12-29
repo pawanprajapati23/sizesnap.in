@@ -9,6 +9,7 @@ import { ExactPixelLinks } from '@/components/tool-ui/ExactPixelLinks';
 import { Sidebar } from '@/components/Sidebar';
 import { Footer } from '@/components/Footer';
 import FAQSection from '@/components/FAQSection';
+import { AdsterraBanner300x250, AdsterraNativeBanner } from '@/components/AdsterraAds';
 import { getServerToolDirectoryData } from '@/lib/tool-directory-data';
 import { EXAM_PRESETS } from '@/data/exam-presets';
 import { GUIDES_LIST } from '@/data/guides';
@@ -36,7 +37,7 @@ const FEATURED_EXAM_SLUGS = [
 ];
 
 const TRENDING_DEVICE_TOOLS = [
-  { name: 'Internet Speed & Ping Test', desc: 'Check Mbps, Ping & Jitter', href: '/tools/internet-speed-test' },
+  { name: 'Wi-Fi QR Code Generator', desc: 'Instant Scan-to-Connect', href: '/tools/wifi-qr-generator' },
   { name: 'UPI QR Code Generator', desc: 'Custom ₹ Amount QR Card', href: '/tools/upi-qr-generator' },
   { name: 'Speaker Water Ejector', desc: '165Hz Sound Cleaner', href: '/tools/speaker-water-ejector' },
   { name: 'On-Screen Digital Ruler', desc: 'Calibrated cm & inch', href: '/tools/online-ruler' },
@@ -98,6 +99,7 @@ export default async function HomePage() {
             <HeroQuickDropzone />
             <ToolDirectory popularTools={popularTools} categorizedTools={categorizedTools} hideHeroHeading />
             <ExactPixelLinks />
+            <AdsterraNativeBanner className="my-4" />
 
             {/* Showcase Hub 1: Trending Daily Utilities & Device Tools */}
             <section
@@ -115,6 +117,7 @@ export default async function HomePage() {
                   </p>
                 </div>
                 <Link
+                  prefetch={false}
                   href="/device-tools"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#414FA8] hover:underline"
                 >
@@ -125,6 +128,7 @@ export default async function HomePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                 {TRENDING_DEVICE_TOOLS.map((tool) => (
                   <Link
+                    prefetch={false}
                     key={tool.href}
                     href={tool.href}
                     className="group p-3 rounded-[4px] border border-gray-200 bg-gray-50/70 hover:bg-[#EEF1FB] hover:border-[#414FA8] transition-colors flex items-center justify-between gap-2"
@@ -159,6 +163,7 @@ export default async function HomePage() {
                   </p>
                 </div>
                 <Link
+                  prefetch={false}
                   href="/finance-calculators"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#414FA8] hover:underline"
                 >
@@ -169,6 +174,7 @@ export default async function HomePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {FINANCE_AND_PDF_TOOLS.map((tool) => (
                   <Link
+                    prefetch={false}
                     key={tool.href}
                     href={tool.href}
                     className="group p-3 rounded-[4px] border border-gray-200 bg-gray-50/70 hover:bg-[#EEF1FB] hover:border-[#414FA8] transition-colors flex items-center justify-between gap-2"
@@ -208,11 +214,11 @@ export default async function HomePage() {
                   </p>
                 </div>
                 <div className="flex items-center gap-3 text-xs font-semibold">
-                  <Link href="/business-tools" className="inline-flex items-center gap-1 text-[#414FA8] hover:underline">
+                  <Link prefetch={false} href="/business-tools" className="inline-flex items-center gap-1 text-[#414FA8] hover:underline">
                     <span>All Business Tools</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
-                  <Link href="/tools/buy-vs-rent-calculator" className="text-[#414FA8] hover:underline">
+                  <Link prefetch={false} href="/tools/buy-vs-rent-calculator" className="text-[#414FA8] hover:underline">
                     Buy vs Rent →
                   </Link>
                 </div>
@@ -220,6 +226,7 @@ export default async function HomePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                 {BUSINESS_EXAM_HEALTH_TOOLS.map((tool) => (
                   <Link
+                    prefetch={false}
                     key={tool.href}
                     href={tool.href}
                     className="group p-3 rounded-[4px] border border-gray-200 bg-gray-50/70 hover:bg-[#EEF1FB] hover:border-[#414FA8] transition-colors flex items-center justify-between gap-2"
@@ -259,6 +266,7 @@ export default async function HomePage() {
                   </p>
                 </div>
                 <Link
+                  prefetch={false}
                   href="/exams"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#414FA8] hover:underline"
                 >
@@ -274,6 +282,7 @@ export default async function HomePage() {
                     .join(' • ');
                   return (
                     <Link
+                      prefetch={false}
                       key={exam.slug}
                       href={`/exams/${exam.slug}`}
                       className="group p-3 rounded-[4px] border border-gray-200 bg-gray-50/70 hover:bg-[#EEF1FB] hover:border-[#414FA8] transition-colors flex items-center justify-between gap-2"
@@ -309,10 +318,10 @@ export default async function HomePage() {
                   </p>
                 </div>
                 <div className="flex items-center gap-3 text-xs font-semibold">
-                  <Link href="/guides" className="text-[#414FA8] hover:underline">
+                  <Link prefetch={false} href="/guides" className="text-[#414FA8] hover:underline">
                     All Guides →
                   </Link>
-                  <Link href="/blog" className="text-[#414FA8] hover:underline">
+                  <Link prefetch={false} href="/blog" className="text-[#414FA8] hover:underline">
                     Exam Blog →
                   </Link>
                 </div>
@@ -321,6 +330,7 @@ export default async function HomePage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {featuredGuides.map((guide) => (
                   <Link
+                    prefetch={false}
                     key={guide.slug}
                     href={`/guides/${guide.slug}`}
                     className="group p-3.5 rounded-[4px] border border-gray-200 hover:border-[#414FA8] bg-white transition-colors"
@@ -347,6 +357,7 @@ export default async function HomePage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {featuredArticles.map((article) => (
                       <Link
+                        prefetch={false}
                         key={article.slug}
                         href={`/blog/${article.slug}`}
                         className="text-xs font-medium text-gray-700 hover:text-[#414FA8] hover:underline py-1 flex items-start gap-1.5"
@@ -370,13 +381,18 @@ export default async function HomePage() {
 
       {/* SEO Rich Content Section */}
       <section className="w-full bg-white border-t border-gray-200 mt-6 py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">Why Choose SizeSnap?</h2>
-          <p className="text-gray-700 mb-6 leading-relaxed">
-            Welcome to SizeSnap, India&apos;s trusted suite of free online photo, PDF, and exam utilities for students, cyber cafes, and job applicants.
-            Whether you are applying for SSC, UPSC, CUET, Agniveer, Railway RRB, NEET, PAN Card, or Driving Licence (Sarathi Parivahan), matching strict file size rules (like 10KB–20KB signature, 20KB–50KB photo, or under 140KB PDF) is mandatory.
-            Unlike server-based websites, SizeSnap runs 100% locally inside your browser—your photos, signatures, and Aadhaar/ID documents never leave your device.
-          </p>
+        <div className="max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_326px] gap-6 items-start mb-8">
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Why Choose SizeSnap?</h2>
+              <p className="text-gray-700 leading-relaxed">
+                Welcome to SizeSnap, India&apos;s trusted suite of free online photo, PDF, and exam utilities for students, cyber cafes, and job applicants.
+                Whether you are applying for SSC, UPSC, CUET, Agniveer, Railway RRB, NEET, PAN Card, or Driving Licence (Sarathi Parivahan), matching strict file size rules (like 10KB–20KB signature, 20KB–50KB photo, or under 140KB PDF) is mandatory.
+                Unlike server-based websites, SizeSnap runs 100% locally inside your browser—your photos, signatures, and Aadhaar/ID documents never leave your device.
+              </p>
+            </div>
+            <AdsterraBanner300x250 className="md:items-end" />
+          </div>
 
           <div className="mb-8">
             <h3 className="text-lg font-bold text-gray-900 mb-3">
@@ -397,37 +413,37 @@ export default async function HomePage() {
                     <td className="py-2.5 px-3 font-medium text-gray-900">SSC (CGL / CHSL / GD / MTS)</td>
                     <td className="py-2.5 px-3">20 KB – 50 KB JPG</td>
                     <td className="py-2.5 px-3">10 KB – 20 KB JPG</td>
-                    <td className="py-2.5 px-3"><Link href="/exams/ssc-photo-signature-resizer" className="text-[#414FA8] font-medium hover:underline">SSC Resizer</Link></td>
+                    <td className="py-2.5 px-3"><Link prefetch={false} href="/exams/ssc-photo-signature-resizer" className="text-[#414FA8] font-medium hover:underline">SSC Resizer</Link></td>
                   </tr>
                   <tr>
                     <td className="py-2.5 px-3 font-medium text-gray-900">UPSC (OTR / CSE / NDA)</td>
                     <td className="py-2.5 px-3">20 KB – 300 KB JPG</td>
                     <td className="py-2.5 px-3">20 KB – 300 KB JPG</td>
-                    <td className="py-2.5 px-3"><Link href="/exams/upsc-photo-signature-resizer" className="text-[#414FA8] font-medium hover:underline">UPSC Resizer</Link></td>
+                    <td className="py-2.5 px-3"><Link prefetch={false} href="/exams/upsc-photo-signature-resizer" className="text-[#414FA8] font-medium hover:underline">UPSC Resizer</Link></td>
                   </tr>
                   <tr>
                     <td className="py-2.5 px-3 font-medium text-gray-900">NTA (NEET / JEE / CUET)</td>
                     <td className="py-2.5 px-3">10 KB – 200 KB JPG</td>
                     <td className="py-2.5 px-3">4 KB – 30 KB JPG</td>
-                    <td className="py-2.5 px-3"><Link href="/exams/neet-jee-photo-signature-resizer" className="text-[#414FA8] font-medium hover:underline">NEET / JEE Tool</Link></td>
+                    <td className="py-2.5 px-3"><Link prefetch={false} href="/exams/neet-jee-photo-signature-resizer" className="text-[#414FA8] font-medium hover:underline">NEET / JEE Tool</Link></td>
                   </tr>
                   <tr>
                     <td className="py-2.5 px-3 font-medium text-gray-900">RRB Railway (NTPC / Group D)</td>
                     <td className="py-2.5 px-3">30 KB – 70 KB JPG</td>
                     <td className="py-2.5 px-3">30 KB – 70 KB JPG</td>
-                    <td className="py-2.5 px-3"><Link href="/exams/rrb-railway-photo-signature-resizer" className="text-[#414FA8] font-medium hover:underline">RRB Resizer</Link></td>
+                    <td className="py-2.5 px-3"><Link prefetch={false} href="/exams/rrb-railway-photo-signature-resizer" className="text-[#414FA8] font-medium hover:underline">RRB Resizer</Link></td>
                   </tr>
                   <tr>
                     <td className="py-2.5 px-3 font-medium text-gray-900">PAN Card (NSDL / UTIITSL)</td>
                     <td className="py-2.5 px-3">Under 50 KB / 30 KB</td>
                     <td className="py-2.5 px-3">Under 30 KB JPG</td>
-                    <td className="py-2.5 px-3"><Link href="/exams/pan-card-nsdl-uti-photo-signature-resizer" className="text-[#414FA8] font-medium hover:underline">PAN Card Tool</Link></td>
+                    <td className="py-2.5 px-3"><Link prefetch={false} href="/exams/pan-card-nsdl-uti-photo-signature-resizer" className="text-[#414FA8] font-medium hover:underline">PAN Card Tool</Link></td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p className="text-[11px] text-gray-500 mt-2">
-              Note: Specs are provided for convenience and can change between recruitment cycles. Always verify final rules on the official exam portal before submission. Read more in our <Link href="/disclaimer" className="text-[#414FA8] hover:underline">Disclaimer</Link>.
+              Note: Specs are provided for convenience and can change between recruitment cycles. Always verify final rules on the official exam portal before submission. Read more in our <Link prefetch={false} href="/disclaimer" className="text-[#414FA8] hover:underline">Disclaimer</Link>.
             </p>
           </div>
 

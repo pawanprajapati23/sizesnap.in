@@ -101,6 +101,7 @@ export default function AdminBlogDashboard() {
             <span>Refresh</span>
           </button>
           <Link
+            prefetch={false}
             href="/admin/blog/edit/new"
             className="inline-flex items-center gap-1.5 bg-white hover:bg-slate-200 text-[#0B0F19] px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap"
           >
@@ -249,6 +250,7 @@ export default function AdminBlogDashboard() {
                       ) : (
                         <div className="inline-flex items-center justify-end gap-1.5">
                           <Link
+                            prefetch={false}
                             href={`/admin/blog/edit/${article.id}`}
                             className="p-1.5 text-slate-400 hover:text-white hover:bg-white/[0.08] rounded-md transition-colors"
                             title="Edit Article"
@@ -257,6 +259,7 @@ export default function AdminBlogDashboard() {
                           </Link>
                           {article.status === 'PUBLISHED' && (
                             <Link
+                              prefetch={false}
                               href={`/blog/${article.slug}`}
                               target="_blank"
                               className="p-1.5 text-slate-400 hover:text-white hover:bg-white/[0.08] rounded-md transition-colors"

@@ -41,17 +41,17 @@ export default function PdfToolsPage() {
               <tr>
                 <td className="py-2 px-3 font-medium text-gray-900">10th / 12th Marksheet &amp; Caste Certificate</td>
                 <td className="py-2 px-3">100 KB – 200 KB</td>
-                <td className="py-2 px-3"><Link href="/tools/compress-pdf-140kb" className="text-[#414FA8] hover:underline">Compress PDF to 140KB</Link></td>
+                <td className="py-2 px-3"><Link prefetch={false} href="/tools/compress-pdf-140kb" className="text-[#414FA8] hover:underline">Compress PDF to 140KB</Link></td>
               </tr>
               <tr>
                 <td className="py-2 px-3 font-medium text-gray-900">Multi-page Scan (Aadhaar + Degree + Resume)</td>
                 <td className="py-2 px-3">300 KB – 500 KB</td>
-                <td className="py-2 px-3"><Link href="/tools/compress-pdf-300kb" className="text-[#414FA8] hover:underline">Compress PDF to 300KB</Link></td>
+                <td className="py-2 px-3"><Link prefetch={false} href="/tools/compress-pdf-300kb" className="text-[#414FA8] hover:underline">Compress PDF to 300KB</Link></td>
               </tr>
               <tr>
                 <td className="py-2 px-3 font-medium text-gray-900">Combined Application Pack</td>
                 <td className="py-2 px-3">Under 1 MB – 2 MB</td>
-                <td className="py-2 px-3"><Link href="/tools/merge-pdf" className="text-[#414FA8] hover:underline">Merge PDF Online</Link></td>
+                <td className="py-2 px-3"><Link prefetch={false} href="/tools/merge-pdf" className="text-[#414FA8] hover:underline">Merge PDF Online</Link></td>
               </tr>
             </tbody>
           </table>
@@ -73,11 +73,11 @@ export default function PdfToolsPage() {
       </section>
 
       <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-        <Link href="/blog/how-to-compress-pdf-to-100kb-140kb-for-govt-portals" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
+        <Link prefetch={false} href="/blog/how-to-compress-pdf-to-100kb-140kb-for-govt-portals" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
           <strong className="block text-gray-900 mb-1">PDF Compression Guide (100KB–140KB) →</strong>
           <span className="text-gray-600">Step-by-step advice for keeping scanned text sharp while shrinking certificates under portal limits.</span>
         </Link>
-        <Link href="/blog/how-to-merge-pdf-files-online-free-guide" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
+        <Link prefetch={false} href="/blog/how-to-merge-pdf-files-online-free-guide" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
           <strong className="block text-gray-900 mb-1">How to Merge Multiple PDFs Cleanly →</strong>
           <span className="text-gray-600">Organize marksheets, experience letters, and ID proofs into one submission-ready document.</span>
         </Link>

@@ -138,8 +138,8 @@ export default function CompressTo50kbPage() {
           <li>Ensure both ears and full face are visible against a plain white or light-colored background.</li>
           <li>Never submit a PNG renamed to <code>.jpg</code>—use SizeSnap to export true JPEG encoding.</li>
           <li>Need a 3.5×4.5 cm crop or Name &amp; Date (DOP) strip too? Open our{' '}
-            <Link href="/tools/resize-image-3-5cm-4-5cm" className="text-[#414FA8] font-semibold underline">3.5×4.5 cm Resizer</Link> or{' '}
-            <Link href="/tools/add-name-and-date-on-photo" className="text-[#414FA8] font-semibold underline">Name &amp; Date Photo Maker</Link>.
+            <Link prefetch={false} href="/tools/resize-image-3-5cm-4-5cm" className="text-[#414FA8] font-semibold underline">3.5×4.5 cm Resizer</Link> or{' '}
+            <Link prefetch={false} href="/tools/add-name-and-date-on-photo" className="text-[#414FA8] font-semibold underline">Name &amp; Date Photo Maker</Link>.
           </li>
         </ul>
       </section>

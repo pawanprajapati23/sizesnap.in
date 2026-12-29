@@ -74,6 +74,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         'script[src*="quge5.com"]',
         'script[src*="nap5k.com"]',
         'script[src*="n6wxm.com"]',
+        'script[src*="bauval.org"]',
+        '[id^="container-3c50f070687ff"]',
         'script[src*="monetag"]',
         '[id^="zone-"]',
         '.ad-container',
@@ -129,6 +131,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               </button>
 
               <Link
+                prefetch={false}
                 href="/admin"
                 className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-white whitespace-nowrap shrink-0"
               >
@@ -155,6 +158,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             {/* Right: Public Site Link + Account + Sign Out */}
             <div className="flex items-center gap-3 sm:gap-4 shrink-0">
               <Link
+                prefetch={false}
                 href="/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -217,6 +221,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
                     return (
                       <Link
+                        prefetch={false}
                         key={item.href}
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}

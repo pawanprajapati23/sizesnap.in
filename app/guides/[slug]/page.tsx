@@ -151,11 +151,11 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 text-xs text-gray-500" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">
+          <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">
             Home
           </Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
-          <Link href="/guides" className="hover:text-[#414FA8] font-medium transition-colors">
+          <Link prefetch={false} href="/guides" className="hover:text-[#414FA8] font-medium transition-colors">
             Guides Hub
           </Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
@@ -201,6 +201,7 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
                   </p>
                 </div>
                 <Link
+                  prefetch={false}
                   href={guide.primaryToolHref}
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[4px] bg-[#414FA8] hover:bg-[#343f88] text-white text-xs font-bold shadow-xs transition-colors shrink-0"
                 >
@@ -315,6 +316,7 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
               </h3>
               <div className="space-y-1.5">
                 <Link
+                  prefetch={false}
                   href={guide.primaryToolHref}
                   className="p-2.5 rounded bg-[#414FA8] text-white text-xs font-bold flex items-center justify-between shadow-2xs"
                 >
@@ -323,6 +325,7 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
                 </Link>
                 {guide.secondaryTools.map((tool) => (
                   <Link
+                    prefetch={false}
                     key={tool.href}
                     href={tool.href}
                     className="p-2 rounded bg-gray-50 hover:bg-[#EEF1FB] hover:text-[#414FA8] text-xs font-medium text-gray-700 flex items-center justify-between transition-colors"
@@ -342,6 +345,7 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
               <div className="space-y-2">
                 {otherGuides.map((other) => (
                   <Link
+                    prefetch={false}
                     key={other.slug}
                     href={`/guides/${other.slug}`}
                     className="block p-2.5 rounded bg-gray-50 hover:bg-[#EEF1FB] border border-gray-100 transition-colors group"

@@ -88,11 +88,11 @@ export default function ShippingLabelToA4Page() {
         <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
           {/* Breadcrumbs */}
           <div className="flex items-center gap-2 text-xs text-gray-500 mb-4">
-            <Link href="/" className="hover:text-[#414FA8] flex items-center gap-1 font-medium">
+            <Link prefetch={false} href="/" className="hover:text-[#414FA8] flex items-center gap-1 font-medium">
               <ArrowLeft className="h-3.5 w-3.5" /> All Tools
             </Link>
             <span>/</span>
-            <Link href="/ecommerce-tools" className="hover:text-[#414FA8]">
+            <Link prefetch={false} href="/ecommerce-tools" className="hover:text-[#414FA8]">
               E-commerce Tools
             </Link>
             <span>/</span>
@@ -206,19 +206,19 @@ export default function ShippingLabelToA4Page() {
               Related Seller Utilities
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <Link href="/tools/meesho-shipping-label-to-a4" className="p-3 border border-gray-200 rounded hover:border-[#414FA8] transition-colors block">
+              <Link prefetch={false} href="/tools/meesho-shipping-label-to-a4" className="p-3 border border-gray-200 rounded hover:border-[#414FA8] transition-colors block">
                 <span className="font-bold text-gray-900 block mb-1">Meesho Shipping Label to A4</span>
                 <span className="text-gray-500">Dedicated Meesho 4-up arranger</span>
               </Link>
-              <Link href="/tools/product-image-resizer" className="p-3 border border-gray-200 rounded hover:border-[#414FA8] transition-colors block">
+              <Link prefetch={false} href="/tools/product-image-resizer" className="p-3 border border-gray-200 rounded hover:border-[#414FA8] transition-colors block">
                 <span className="font-bold text-gray-900 block mb-1">Product Image Resizer</span>
                 <span className="text-gray-500">Amazon &amp; Flipkart pixel specs</span>
               </Link>
-              <Link href="/tools/product-image-compressor" className="p-3 border border-gray-200 rounded hover:border-[#414FA8] transition-colors block">
+              <Link prefetch={false} href="/tools/product-image-compressor" className="p-3 border border-gray-200 rounded hover:border-[#414FA8] transition-colors block">
                 <span className="font-bold text-gray-900 block mb-1">Product Image Compressor</span>
                 <span className="text-gray-500">Fast listing image shrink</span>
               </Link>
-              <Link href="/tools/crop-image" className="p-3 border border-gray-200 rounded hover:border-[#414FA8] transition-colors block">
+              <Link prefetch={false} href="/tools/crop-image" className="p-3 border border-gray-200 rounded hover:border-[#414FA8] transition-colors block">
                 <span className="font-bold text-gray-900 block mb-1">Image Crop Tool</span>
                 <span className="text-gray-500">Custom ratios &amp; freehand crop</span>
               </Link>

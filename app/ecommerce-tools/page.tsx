@@ -80,7 +80,7 @@ export default function EcommerceToolsPage() {
       <section className="bg-white border-b border-gray-200 pt-8 pb-12 sm:pt-12 sm:pb-16 px-4">
         <div className="max-w-4xl mx-auto text-center">
           <nav className="flex items-center justify-center gap-1.5 text-xs text-gray-500 mb-6">
-            <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">Home</Link>
+            <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">Home</Link>
             <ChevronRight className="h-3 w-3 text-gray-400" />
             <span className="text-gray-800 font-semibold">Seller Workbench</span>
           </nav>
@@ -137,6 +137,7 @@ export default function EcommerceToolsPage() {
             </div>
             <div className="p-8 text-center bg-white border-t border-gray-100">
                <Link
+                  prefetch={false}
                   href="/tools/meesho-shipping-label-to-a4"
                   className="inline-flex items-center justify-center px-8 py-3.5 bg-[#414FA8] text-white font-medium rounded-xl hover:bg-[#344190] transition-colors shadow-sm gap-2"
                 >
@@ -160,7 +161,7 @@ export default function EcommerceToolsPage() {
             <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-shadow group">
                <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-[#414FA8] transition-colors">Meesho Shipping Label → A4</h3>
                <p className="text-sm text-gray-600 mb-6">Prepare Meesho shipping labels into a print-ready A4 PDF.</p>
-               <Link href="/tools/meesho-shipping-label-to-a4" className="inline-flex items-center text-sm font-medium text-[#414FA8] hover:text-[#344190]">
+               <Link prefetch={false} href="/tools/meesho-shipping-label-to-a4" className="inline-flex items-center text-sm font-medium text-[#414FA8] hover:text-[#344190]">
                  Open Tool <ChevronRight className="h-4 w-4 ml-1" />
                </Link>
             </div>
@@ -168,7 +169,7 @@ export default function EcommerceToolsPage() {
             <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-shadow group">
                <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-[#414FA8] transition-colors">Shipping Label → A4</h3>
                <p className="text-sm text-gray-600 mb-6">Arrange generic individual shipping labels onto A4 pages for easy printing.</p>
-               <Link href="/tools/shipping-label-to-a4" className="inline-flex items-center text-sm font-medium text-[#414FA8] hover:text-[#344190]">
+               <Link prefetch={false} href="/tools/shipping-label-to-a4" className="inline-flex items-center text-sm font-medium text-[#414FA8] hover:text-[#344190]">
                  Open Tool <ChevronRight className="h-4 w-4 ml-1" />
                </Link>
             </div>
@@ -195,6 +196,7 @@ export default function EcommerceToolsPage() {
                { title: 'Image Converter', desc: 'Convert JPG to PNG/WebP', slug: 'jpg-to-png' }
              ].map(tool => (
                <Link
+                 prefetch={false}
                  key={tool.slug}
                  href={`/tools/${tool.slug}`}
                  className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-[#414FA8]/30 transition-all group"
@@ -226,6 +228,7 @@ export default function EcommerceToolsPage() {
                { title: 'Rotate PDF', desc: 'Rotate PDF pages', slug: 'rotate-pdf' }
              ].map(tool => (
                <Link
+                 prefetch={false}
                  key={tool.slug}
                  href={`/tools/${tool.slug}`}
                  className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-[#414FA8]/30 transition-all group"
@@ -247,19 +250,19 @@ export default function EcommerceToolsPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Link href="/tools/meesho-shipping-label-to-a4" className="block bg-white border border-gray-200 rounded-xl p-4 hover:bg-[#F8F9FA] transition-colors">
+            <Link prefetch={false} href="/tools/meesho-shipping-label-to-a4" className="block bg-white border border-gray-200 rounded-xl p-4 hover:bg-[#F8F9FA] transition-colors">
               <span className="block text-sm font-medium text-gray-900 mb-1">Prepare Meesho labels for A4 printing</span>
               <span className="text-xs text-[#414FA8] flex items-center">Start workflow <ArrowRight className="h-3 w-3 ml-1" /></span>
             </Link>
-            <Link href="/tools/compress-pdf" className="block bg-white border border-gray-200 rounded-xl p-4 hover:bg-[#F8F9FA] transition-colors">
+            <Link prefetch={false} href="/tools/compress-pdf" className="block bg-white border border-gray-200 rounded-xl p-4 hover:bg-[#F8F9FA] transition-colors">
               <span className="block text-sm font-medium text-gray-900 mb-1">Compress a seller PDF</span>
               <span className="text-xs text-[#414FA8] flex items-center">Start workflow <ArrowRight className="h-3 w-3 ml-1" /></span>
             </Link>
-            <Link href="/tools/split-pdf" className="block bg-white border border-gray-200 rounded-xl p-4 hover:bg-[#F8F9FA] transition-colors">
+            <Link prefetch={false} href="/tools/split-pdf" className="block bg-white border border-gray-200 rounded-xl p-4 hover:bg-[#F8F9FA] transition-colors">
               <span className="block text-sm font-medium text-gray-900 mb-1">Split a large shipping PDF</span>
               <span className="text-xs text-[#414FA8] flex items-center">Start workflow <ArrowRight className="h-3 w-3 ml-1" /></span>
             </Link>
-            <Link href="/tools/merge-pdf" className="block bg-white border border-gray-200 rounded-xl p-4 hover:bg-[#F8F9FA] transition-colors">
+            <Link prefetch={false} href="/tools/merge-pdf" className="block bg-white border border-gray-200 rounded-xl p-4 hover:bg-[#F8F9FA] transition-colors">
               <span className="block text-sm font-medium text-gray-900 mb-1">Merge seller documents</span>
               <span className="text-xs text-[#414FA8] flex items-center">Start workflow <ArrowRight className="h-3 w-3 ml-1" /></span>
             </Link>

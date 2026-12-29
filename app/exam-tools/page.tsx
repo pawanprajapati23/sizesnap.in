@@ -37,11 +37,11 @@ export default function ExamToolsPage() {
       </section>
 
       <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-        <Link href="/exams" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
+        <Link prefetch={false} href="/exams" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
           <strong className="block text-gray-900 mb-1">Browse All Exam Photo Presets →</strong>
           <span className="text-gray-600">Dedicated photo &amp; signature resizers matched to major Indian recruitment boards.</span>
         </Link>
-        <Link href="/guides" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
+        <Link prefetch={false} href="/guides" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
           <strong className="block text-gray-900 mb-1">Hindi &amp; English Step-by-Step Guides →</strong>
           <span className="text-gray-600">Mobile tutorials explaining how to fix common upload rejection errors quickly.</span>
         </Link>

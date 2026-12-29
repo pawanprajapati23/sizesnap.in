@@ -3201,12 +3201,12 @@ Yes, religious headgear (such as a turban or hijab) is permitted, provided it do
     seoDescription:
       'Diagnose gaming lag, video call freezes, and 60Hz vs 120Hz display settings using free browser tests for Internet Speed, Ping/Jitter, Refresh Rate & Multi-Touch.',
     canonicalUrl: 'https://www.sizesnap.in/blog/how-to-check-true-wifi-5g-speed-ping-jitter-screen-refresh-rate',
-    relatedTools: ['internet-speed-test', 'refresh-rate-test', 'multi-touch-test', 'dead-pixel-test'],
+    relatedTools: ['refresh-rate-test', 'multi-touch-test', 'dead-pixel-test'],
     relatedArticles: ['how-to-eject-water-from-phone-speaker-165hz-guide'],
     content: `<p>Have you ever paid for a 100 Mbps JioFiber or Airtel Xstream plan—or bought a brand-new 120Hz/144Hz gaming monitor—only to notice choppy animations and sudden lag spikes during video calls or online games? Most people only look at Download Mbps, missing three critical metrics: <strong>Ping, Jitter, and actual Screen Refresh Rate (Hz)</strong>.</p>
 
-<h2>1. Check Real Download, Upload, Ping &amp; Jitter</h2>
-<p>Open our <a href="/tools/internet-speed-test">Online Internet Speed &amp; Ping/Jitter Test</a> and run a 10-second check. Pay special attention to:</p>
+<h2>1. Understand Download, Upload, Ping &amp; Jitter</h2>
+<p>When checking your broadband or 5G connection, pay special attention to these three metrics:</p>
 <ul>
   <li><strong>Ping (Latency):</strong> Under 30 ms feels instant for gaming and Zoom calls; above 100 ms introduces noticeable delay.</li>
   <li><strong>Jitter:</strong> Measures stability of your ping. If Ping jumps between 20 ms and 90 ms (high jitter), voice calls sound robotic even on a 200 Mbps connection. Switching from 2.4 GHz Wi-Fi to 5 GHz Wi-Fi usually cuts jitter dramatically.</li>

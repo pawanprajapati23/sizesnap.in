@@ -17,7 +17,7 @@ export default function TermsPage() {
     <div className="min-h-screen flex flex-col bg-[#F5F5F7]">
       <Navbar />
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8">
-        <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-medium text-[#414FA8] hover:underline mb-4">
+        <Link prefetch={false} href="/" className="inline-flex items-center gap-1.5 text-xs font-medium text-[#414FA8] hover:underline mb-4">
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Tools
         </Link>
         <div className="bg-white p-6 sm:p-8 rounded-[4px] border border-gray-200 shadow-xs">
@@ -39,7 +39,7 @@ export default function TermsPage() {
               <h2 className="text-base font-bold text-gray-900 mb-2">2. Independent Utility Platform (Non-Government Disclaimer)</h2>
               <p>
                 SizeSnap provides free online tools to resize, compress, and convert images and PDF files directly in your web browser. This service is provided <strong>&quot;as is&quot; and &quot;as available&quot;</strong> without any warranties of any kind. SizeSnap is an independent utility platform and is not affiliated with SSC, UPSC, NTA, IBPS, Indian Railways, Sarathi Parivahan, or any government authority. See our full{' '}
-                <Link href="/disclaimer" className="text-[#414FA8] font-semibold hover:underline">
+                <Link prefetch={false} href="/disclaimer" className="text-[#414FA8] font-semibold hover:underline">
                   Disclaimer
                 </Link>{' '}
                 for details.

@@ -76,7 +76,7 @@ export default function GuidesHubPage() {
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 text-xs text-gray-500" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">
+          <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">
             Home
           </Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
@@ -141,7 +141,7 @@ export default function GuidesHubPage() {
                     </span>
                   </div>
 
-                  <Link href={`/guides/${guide.slug}`} className="block group">
+                  <Link prefetch={false} href={`/guides/${guide.slug}`} className="block group">
                     <h3 className="text-base sm:text-lg font-bold text-gray-900 group-hover:text-[#414FA8] transition-colors leading-snug">
                       {guide.hindiTitle}
                     </h3>
@@ -157,6 +157,7 @@ export default function GuidesHubPage() {
 
                 <div className="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
                   <Link
+                    prefetch={false}
                     href={`/guides/${guide.slug}`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#414FA8] hover:underline"
                   >
@@ -165,6 +166,7 @@ export default function GuidesHubPage() {
                   </Link>
 
                   <Link
+                    prefetch={false}
                     href={guide.primaryToolHref}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-gray-900 hover:bg-[#414FA8] text-white text-[11px] font-semibold transition-colors"
                   >
@@ -187,7 +189,7 @@ export default function GuidesHubPage() {
                   </span>
                 </div>
 
-                <Link href="/guides/how-to-compress-image" className="block group">
+                <Link prefetch={false} href="/guides/how-to-compress-image" className="block group">
                   <h3 className="text-base sm:text-lg font-bold text-gray-900 group-hover:text-[#414FA8] transition-colors leading-snug">
                     How to Compress an Image Without Losing Quality
                   </h3>
@@ -203,6 +205,7 @@ export default function GuidesHubPage() {
 
               <div className="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
                 <Link
+                  prefetch={false}
                   href="/guides/how-to-compress-image"
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#414FA8] hover:underline"
                 >
@@ -211,6 +214,7 @@ export default function GuidesHubPage() {
                 </Link>
 
                 <Link
+                  prefetch={false}
                   href="/tools/compress-image"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-gray-900 hover:bg-[#414FA8] text-white text-[11px] font-semibold transition-colors"
                 >
@@ -234,6 +238,7 @@ export default function GuidesHubPage() {
               </p>
             </div>
             <Link
+              prefetch={false}
               href="/exams"
               className="inline-flex items-center gap-1 text-xs font-bold text-[#414FA8] hover:underline"
             >
@@ -261,6 +266,7 @@ export default function GuidesHubPage() {
               { label: 'PAN Card NSDL & UTI', href: '/exams/pan-card-nsdl-uti-photo-signature-resizer' },
             ].map((item) => (
               <Link
+                prefetch={false}
                 key={item.href}
                 href={item.href}
                 className="p-2.5 rounded border border-gray-200 bg-gray-50/70 hover:bg-[#EEF1FB] hover:border-[#414FA8] hover:text-[#414FA8] font-semibold text-gray-700 flex items-center justify-between transition-colors"

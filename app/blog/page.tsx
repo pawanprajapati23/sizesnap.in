@@ -99,6 +99,7 @@ export default async function BlogPage() {
             <div className="flex flex-wrap justify-center gap-2 max-w-3xl mx-auto mt-8">
               {BLOG_CATEGORIES.filter(c => allArticles.some(a => a.category === c.slug)).map(category => (
                 <Link
+                  prefetch={false}
                   key={category.slug}
                   href={`/blog/category/${category.slug}`}
                   className="px-4 py-2 bg-white border border-gray-200 hover:border-[#414FA8]/30 hover:bg-[#414FA8]/5 text-gray-700 hover:text-[#414FA8] text-sm font-medium rounded-full transition-all duration-300 shadow-sm hover:shadow"
@@ -123,7 +124,7 @@ export default async function BlogPage() {
             </div>
             
             <div className="bg-white rounded-3xl shadow-md shadow-gray-200/50 border border-gray-100 overflow-hidden group hover:shadow-xl transition-all duration-300">
-              <Link href={`/blog/${featuredArticle.slug}`} className="flex flex-col md:flex-row">
+              <Link prefetch={false} href={`/blog/${featuredArticle.slug}`} className="flex flex-col md:flex-row">
                 <div className="md:w-[55%] relative h-72 md:h-auto bg-gray-100 overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img

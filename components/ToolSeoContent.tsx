@@ -184,6 +184,7 @@ export function ToolSeoContent({
         {/* Internal Authority Cluster Strip (Exam Presets + Bilingual Guides) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-gray-100">
           <Link
+            prefetch={false}
             href="/exams"
             className="p-3.5 rounded-[4px] border border-gray-200 bg-gray-50/60 hover:bg-[#EEF1FB] hover:border-[#414FA8] transition-colors flex items-center justify-between group"
           >
@@ -202,6 +203,7 @@ export function ToolSeoContent({
           </Link>
 
           <Link
+            prefetch={false}
             href="/guides"
             className="p-3.5 rounded-[4px] border border-gray-200 bg-gray-50/60 hover:bg-[#EEF1FB] hover:border-[#414FA8] transition-colors flex items-center justify-between group"
           >

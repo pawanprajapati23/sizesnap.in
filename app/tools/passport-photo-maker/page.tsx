@@ -98,11 +98,11 @@ export default function PassportPhotoMakerPage() {
       <main className="flex-1 w-full max-w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-1.5 text-xs text-gray-500 mb-4" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">
+          <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">
             Home
           </Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
-          <Link href="/#directory" className="hover:text-[#414FA8] font-medium transition-colors">
+          <Link prefetch={false} href="/#directory" className="hover:text-[#414FA8] font-medium transition-colors">
             Image Tools
           </Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
@@ -139,6 +139,7 @@ export default function PassportPhotoMakerPage() {
                 </div>
               </div>
               <Link
+                prefetch={false}
                 href="/tools/cyber-cafe-passport-photo-maker"
                 className="shrink-0 px-3.5 py-2 rounded-lg bg-[#414FA8] hover:bg-[#343f88] text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs"
               >
@@ -158,18 +159,21 @@ export default function PassportPhotoMakerPage() {
               </span>
               <div className="flex flex-wrap gap-2 text-xs">
                 <Link
+                  prefetch={false}
                   href="/tools/reduce-image-size-in-kb"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
                   Compress to 20KB / 50KB for Govt Portals →
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/tools/resize-image-pixel"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
                   Resize Image by Pixels →
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/tools/compress-image"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
@@ -331,7 +335,7 @@ export default function PassportPhotoMakerPage() {
 
               <h3 className="text-base font-bold text-gray-800 mb-3">Essential File Size Adjustments</h3>
               <p className="text-sm mb-6 leading-relaxed">
-                While framing your photo to the exact 3.5cm × 4.5cm dimensions is crucial, most online application portals (like SSC, IBPS, and RRB) also require strict file size limits, usually between <strong>20KB and 50KB</strong>. Once you download your passport photo, you can instantly run it through our <Link href="/tools/compress-image-to-50kb" className="text-[#414FA8] hover:underline font-medium">Compress to 50KB Tool</Link> to ensure it meets exact web upload specifications.
+                While framing your photo to the exact 3.5cm × 4.5cm dimensions is crucial, most online application portals (like SSC, IBPS, and RRB) also require strict file size limits, usually between <strong>20KB and 50KB</strong>. Once you download your passport photo, you can instantly run it through our <Link prefetch={false} href="/tools/compress-image-to-50kb" className="text-[#414FA8] hover:underline font-medium">Compress to 50KB Tool</Link> to ensure it meets exact web upload specifications.
               </p>
 
               <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-3 border-b border-gray-100 pb-2">

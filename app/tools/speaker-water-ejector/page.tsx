@@ -162,11 +162,11 @@ export default function SpeakerWaterEjectorPage() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           <main className="lg:col-span-3 space-y-8">
             <nav className="flex items-center gap-2 text-xs text-gray-500 font-medium">
-              <Link href="/" className="hover:text-[#414FA8] transition-colors">
+              <Link prefetch={false} href="/" className="hover:text-[#414FA8] transition-colors">
                 Home
               </Link>
               <ChevronRight className="h-3 w-3 text-gray-400" />
-              <Link href="/tools" className="hover:text-[#414FA8] transition-colors">
+              <Link prefetch={false} href="/tools" className="hover:text-[#414FA8] transition-colors">
                 Tools
               </Link>
               <ChevronRight className="h-3 w-3 text-gray-400" />
@@ -247,7 +247,7 @@ export default function SpeakerWaterEjectorPage() {
                   <p>1. Wipe the outside of your phone immediately with a soft lint-free cloth.</p>
                   <p>2. Disconnect any charging cable until the USB-C or Lightning port is completely dry.</p>
                   <p>3. Hold the phone with the bottom speaker tilted downward and run 2 cycles of <strong>Water Eject Pulse (165 Hz)</strong>.</p>
-                  <p>4. Verify crisp stereo sound afterward using our <Link href="/tools/speaker-test" className="text-[#414FA8] font-semibold hover:underline">Speaker Test tool</Link>.</p>
+                  <p>4. Verify crisp stereo sound afterward using our <Link prefetch={false} href="/tools/speaker-test" className="text-[#414FA8] font-semibold hover:underline">Speaker Test tool</Link>.</p>
                 </div>
 
                 <div className="p-3.5 bg-rose-50/60 rounded border border-rose-100 space-y-1.5">

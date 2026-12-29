@@ -136,11 +136,11 @@ export default function CompressTo20kbPage() {
 
       <div className="p-3.5 bg-blue-50/70 border border-blue-200/80 rounded text-xs text-blue-900">
         Need strictly under 10KB or a 10–20KB signature crop with ink contrast boost? Try our{' '}
-        <Link href="/tools/signature-resizer-10kb-to-20kb" className="font-semibold underline hover:text-[#414FA8]">
+        <Link prefetch={false} href="/tools/signature-resizer-10kb-to-20kb" className="font-semibold underline hover:text-[#414FA8]">
           Signature Resizer (10KB–20KB)
         </Link>{' '}
         or{' '}
-        <Link href="/tools/compress-image-to-10kb" className="font-semibold underline hover:text-[#414FA8]">
+        <Link prefetch={false} href="/tools/compress-image-to-10kb" className="font-semibold underline hover:text-[#414FA8]">
           10KB Compressor
         </Link>
         .

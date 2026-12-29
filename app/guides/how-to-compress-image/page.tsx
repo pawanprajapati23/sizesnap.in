@@ -42,7 +42,7 @@ export default function HowToCompressImageGuide() {
             You don&apos;t need expensive software like Photoshop. You can use our free, privacy-focused online tool to compress images instantly in your browser:
           </p>
           <div className="bg-blue-50 border-l-4 border-[#414FA8] p-4 my-6">
-            <Link href="/tools/compress-image" className="text-[#414FA8] font-bold text-lg hover:underline">
+            <Link prefetch={false} href="/tools/compress-image" className="text-[#414FA8] font-bold text-lg hover:underline">
               Try the SizeSnap Image Compressor →
             </Link>
             <p className="text-sm text-gray-600 mt-1">Compress JPG, PNG, and WebP images with a customizable quality slider.</p>
@@ -64,7 +64,7 @@ export default function HowToCompressImageGuide() {
             In these cases, standard compression sliders involve too much guesswork. Instead, use a tool designed for exact target sizes:
           </p>
           <div className="bg-blue-50 border-l-4 border-[#414FA8] p-4 my-6">
-            <Link href="/tools/reduce-image-size-in-kb" className="text-[#414FA8] font-bold text-lg hover:underline">
+            <Link prefetch={false} href="/tools/reduce-image-size-in-kb" className="text-[#414FA8] font-bold text-lg hover:underline">
               Reduce Image Size in KB →
             </Link>
             <p className="text-sm text-gray-600 mt-1">Enter your target size (e.g., 50KB) and the tool will automatically calculate the best settings to achieve it.</p>

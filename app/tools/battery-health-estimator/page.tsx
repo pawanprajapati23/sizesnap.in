@@ -90,7 +90,6 @@ const CONFIG: UtilitySeoConfig = {
     },
   ],
   relatedSlugs: [
-    'internet-speed-test',
     'refresh-rate-test',
     'multi-touch-test',
     'dead-pixel-test',

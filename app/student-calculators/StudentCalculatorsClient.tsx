@@ -129,7 +129,7 @@ export default function StudentCalculatorsClient() {
       {filteredCalculators.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
           {filteredCalculators.map((calc, idx) => (
-            <Link 
+            <Link prefetch={false} 
               key={idx} 
               href={calc.url}
               className="flex flex-col bg-white border border-gray-200 rounded-lg p-5 hover:border-[#414FA8] hover:shadow-md transition-all group focus:outline-none focus:ring-2 focus:ring-[#414FA8]"

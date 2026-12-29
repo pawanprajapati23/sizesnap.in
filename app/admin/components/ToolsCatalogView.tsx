@@ -360,6 +360,7 @@ export function ToolsCatalogView({ initialMode = 'all' }: { initialMode?: ViewMo
                     </td>
                     <td className="px-5 py-3 text-right">
                       <Link
+                        prefetch={false}
                         href={s.route}
                         target="_blank"
                         className="inline-flex items-center gap-1 text-xs font-semibold text-[#818CF8] hover:text-indigo-300 hover:underline whitespace-nowrap transition-colors"

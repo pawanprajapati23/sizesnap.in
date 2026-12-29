@@ -77,7 +77,6 @@ const DEVICE_SECTIONS = [
     heading: 'Network, Keyboard, Mouse & Signal Utilities',
     subtitle: 'Check broadband speed, peripherals, battery charging rate, and QR/Morse signals.',
     items: [
-      { title: 'Internet Speed, Ping & Jitter Test', href: '/tools/internet-speed-test', meta: 'Download · Latency · Jitter', desc: 'Measure live broadband or 5G speed, ping stability, and jitter with zero bloat.' },
       { title: 'Live QR & Barcode Scanner', href: '/tools/qr-barcode-scanner', meta: 'Camera & Image Upload', desc: 'Scan UPI QR codes, product barcodes, and website links directly via camera or uploaded image.' },
       { title: 'Battery Health & Charging Speed Estimator', href: '/tools/battery-health-estimator', meta: 'Level · Charge Rate · ETA', desc: 'Inspect real-time battery status, discharge rate, and estimated time to 100% charge.' },
       { title: 'Morse Code Flashlight & Sound Transmitter', href: '/tools/morse-code-transmitter', meta: 'Text ↔ Morse · SOS Beacon', desc: 'Convert text into Morse audio beeps, screen flashes, or camera flashlight SOS signals.' },
@@ -150,7 +149,7 @@ export default function DeviceToolsHubPage() {
 
       <main className="flex-1 w-full max-w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
         <nav className="flex items-center gap-1.5 text-xs text-gray-500 mb-4" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">Home</Link>
+          <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">Home</Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
           <span className="text-gray-800 font-semibold">Device &amp; Sensor Tools</span>
         </nav>
@@ -183,6 +182,7 @@ export default function DeviceToolsHubPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   {section.items.map((item) => (
                     <Link
+                      prefetch={false}
                       key={item.href}
                       href={item.href}
                       className="group flex flex-col justify-between p-4 rounded-[4px] border border-gray-200 hover:border-[#414FA8] hover:bg-[#F9FAFF] transition-colors"

@@ -210,9 +210,9 @@ export default function CompressPdf200kbPage() {
 
               {/* Breadcrumb */}
               <div className="mb-4 flex items-center gap-2 text-xs sm:text-sm text-gray-500">
-                <Link href="/" className="hover:text-[#414FA8] transition-colors">Home</Link>
+                <Link prefetch={false} href="/" className="hover:text-[#414FA8] transition-colors">Home</Link>
                 <span>/</span>
-                <Link href="/pdf-tools" className="hover:text-[#414FA8] transition-colors">PDF Tools</Link>
+                <Link prefetch={false} href="/pdf-tools" className="hover:text-[#414FA8] transition-colors">PDF Tools</Link>
                 <span>/</span>
                 <span className="text-gray-900 font-medium">Compress PDF to 200KB</span>
               </div>
@@ -242,6 +242,7 @@ export default function CompressPdf200kbPage() {
                 <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {PRESET_SIZES.map((preset) => (
                     <Link
+                      prefetch={false}
                       key={preset.label}
                       href={preset.href}
                       className={`text-xs px-3 py-1.5 rounded-[4px] font-medium transition-all ${
@@ -360,6 +361,7 @@ export default function CompressPdf200kbPage() {
                   </p>
                 </div>
                 <Link
+                  prefetch={false}
                   href="/blog/how-to-compress-pdf-to-100kb-140kb-for-govt-portals"
                   className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 bg-[#414FA8] text-white text-xs font-semibold rounded-[4px] hover:bg-[#343F89] transition-colors shadow-xs"
                 >
@@ -378,6 +380,7 @@ export default function CompressPdf200kbPage() {
                   </h2>
                 </div>
                 <Link
+                  prefetch={false}
                   href="/pdf-tools"
                   className="text-xs font-semibold text-[#414FA8] hover:underline inline-flex items-center gap-1"
                 >
@@ -387,6 +390,7 @@ export default function CompressPdf200kbPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <Link
+                  prefetch={false}
                   href="/tools/compress-pdf-140kb"
                   className="p-3.5 rounded-[4px] border border-gray-200 hover:border-[#414FA8] hover:bg-[#F2F4FC] transition-all group"
                 >
@@ -399,6 +403,7 @@ export default function CompressPdf200kbPage() {
                 </Link>
 
                 <Link
+                  prefetch={false}
                   href="/tools/merge-pdf"
                   className="p-3.5 rounded-[4px] border border-gray-200 hover:border-[#414FA8] hover:bg-[#F2F4FC] transition-all group"
                 >
@@ -411,6 +416,7 @@ export default function CompressPdf200kbPage() {
                 </Link>
 
                 <Link
+                  prefetch={false}
                   href="/tools/image-to-pdf"
                   className="p-3.5 rounded-[4px] border border-gray-200 hover:border-[#414FA8] hover:bg-[#F2F4FC] transition-all group"
                 >

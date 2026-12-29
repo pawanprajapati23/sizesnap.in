@@ -127,6 +127,7 @@ export default function EditArticlePage({ params }: { params: Promise<{ id: stri
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/[0.08]">
         <div className="flex items-center gap-3">
           <Link
+            prefetch={false}
             href="/admin/blog"
             className="p-2 text-slate-400 hover:text-white hover:bg-white/[0.08] rounded-lg border border-white/[0.08] transition-colors"
             title="Back to Blog CMS"

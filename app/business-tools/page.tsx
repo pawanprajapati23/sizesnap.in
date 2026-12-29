@@ -135,7 +135,7 @@ export default function BusinessToolsHubPage() {
 
       <main className="flex-1 w-full max-w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
         <nav className="flex items-center gap-1.5 text-xs text-gray-500 mb-4" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">Home</Link>
+          <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">Home</Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
           <span className="text-gray-800 font-semibold">Business &amp; Office Tools</span>
         </nav>
@@ -168,6 +168,7 @@ export default function BusinessToolsHubPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {section.items.map((item) => (
                     <Link
+                      prefetch={false}
                       key={item.href}
                       href={item.href}
                       className="group flex flex-col justify-between p-4 rounded-[4px] border border-gray-200 hover:border-[#414FA8] hover:bg-[#F9FAFF] transition-colors"

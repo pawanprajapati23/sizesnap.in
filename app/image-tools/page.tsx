@@ -75,11 +75,11 @@ export default function ImageToolsPage() {
       </section>
 
       <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-        <Link href="/exams" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
+        <Link prefetch={false} href="/exams" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
           <strong className="block text-gray-900 mb-1">1-Click Govt Exam Photo Presets →</strong>
           <span className="text-gray-600">Pre-configured KB and dimension presets for SSC, UPSC, NEET, CUET, Railway, PAN, and Driving Licence.</span>
         </Link>
-        <Link href="/blog/how-to-reduce-image-size-in-kb-without-losing-quality" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
+        <Link prefetch={false} href="/blog/how-to-reduce-image-size-in-kb-without-losing-quality" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
           <strong className="block text-gray-900 mb-1">Read the Image Compression Guide →</strong>
           <span className="text-gray-600">Learn how quantization, EXIF metadata removal, and cropping keep compressed portraits sharp.</span>
         </Link>

@@ -73,6 +73,7 @@ export default function BlogSearch() {
               {results.map((article) => (
                 <li key={article.id}>
                   <Link
+                    prefetch={false}
                     href={`/blog/${article.slug}`}
                     onClick={() => setIsOpen(false)}
                     className="block px-4 py-3 hover:bg-gray-50 transition-colors"

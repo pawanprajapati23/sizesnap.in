@@ -58,7 +58,7 @@ export default function BlurBackgroundPage() {
       <Navbar />
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <div className="flex items-center gap-2 text-xs text-gray-500 mb-4">
-          <Link href="/" className="hover:text-[#414FA8] flex items-center gap-1 font-medium">
+          <Link prefetch={false} href="/" className="hover:text-[#414FA8] flex items-center gap-1 font-medium">
             <ArrowLeft className="h-3.5 w-3.5" /> All Tools
           </Link>
           <span>/</span>

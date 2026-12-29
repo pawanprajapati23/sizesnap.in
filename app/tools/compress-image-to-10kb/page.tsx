@@ -245,24 +245,28 @@ export default function CompressTo10kbPage() {
         </h4>
         <div className="flex flex-wrap gap-2 text-xs">
           <Link
+            prefetch={false}
             href="/tools/compress-image-to-20kb"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8] transition-colors"
           >
             Compress to 20KB (SSC/UPSC Photo &amp; Sign) <ArrowRight className="h-3 w-3" />
           </Link>
           <Link
+            prefetch={false}
             href="/tools/compress-image-to-50kb"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8] transition-colors"
           >
             Compress to 50KB (Exam Passport Photos) <ArrowRight className="h-3 w-3" />
           </Link>
           <Link
+            prefetch={false}
             href="/tools/reduce-image-size-in-kb"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8] transition-colors"
           >
             Custom KB Reducer (Any Target) <ArrowRight className="h-3 w-3" />
           </Link>
           <Link
+            prefetch={false}
             href="/exams/ssc-photo-signature-resizer"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8] transition-colors"
           >

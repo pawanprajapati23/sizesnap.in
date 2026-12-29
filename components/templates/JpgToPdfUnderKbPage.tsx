@@ -8,6 +8,7 @@ import { ALL_TOOLS } from '@/data/tools';
 import { ToolButton } from '@/components/ToolButton';
 import { ChevronRight, Lock, Zap, Shield, HelpCircle } from 'lucide-react';
 import { WhatsAppShareButton } from '@/components/WhatsAppShareButton';
+import { AdsterraBanner300x250, AdsterraNativeBanner } from '@/components/AdsterraAds';
 
 interface FaqItem {
   q: string;
@@ -115,7 +116,7 @@ export function JpgToPdfUnderKbPage({
               <React.Fragment key={idx}>
                 {idx > 0 && <ChevronRight className="h-3 w-3 text-gray-400" />}
                 {idx < breadcrumbs.length - 1 ? (
-                  <Link href={crumb.url} className="hover:text-[#414FA8] font-medium transition-colors">
+                  <Link prefetch={false} href={crumb.url} className="hover:text-[#414FA8] font-medium transition-colors">
                     {crumb.name}
                   </Link>
                 ) : (
@@ -174,6 +175,7 @@ export function JpgToPdfUnderKbPage({
                     { label: 'Document Scanner', href: '/tools/document-scanner', kb: 0 },
                   ].map((btn) => (
                     <Link
+                      prefetch={false}
                       key={btn.label}
                       href={btn.href}
                       className={`px-3 py-1.5 rounded-[4px] transition-all font-semibold border ${
@@ -192,6 +194,8 @@ export function JpgToPdfUnderKbPage({
               <div className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs">
                 <ImageToPdfConverter initialTargetMaxKb={targetKb} />
               </div>
+
+              <AdsterraBanner300x250 />
 
               {/* Share & Exam Cross-Links */}
               <div className="bg-white p-4 rounded-[4px] border border-gray-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
@@ -213,6 +217,8 @@ export function JpgToPdfUnderKbPage({
                   {articleHtml}
                 </article>
               )}
+
+              <AdsterraNativeBanner />
 
               {/* FAQ Section */}
               <div className="bg-white p-5 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs">

@@ -56,6 +56,7 @@ export function KbTargetPills({ type = 'image', activeSlug, className = '' }: Kb
           const isActive = activeSlug === pill.slug;
           return (
             <Link
+              prefetch={false}
               key={pill.slug}
               href={pill.href}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] transition-all font-medium border text-xs ${

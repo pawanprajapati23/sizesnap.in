@@ -124,24 +124,28 @@ export default function CompressTo150kbPage() {
         </h4>
         <div className="flex flex-wrap gap-2 text-xs">
           <Link
+            prefetch={false}
             href="/tools/compress-image-to-100kb"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8] transition-colors"
           >
             Compress to 100KB <ArrowRight className="h-3 w-3" />
           </Link>
           <Link
+            prefetch={false}
             href="/tools/compress-image-to-200kb"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8] transition-colors"
           >
             Compress to 200KB <ArrowRight className="h-3 w-3" />
           </Link>
           <Link
+            prefetch={false}
             href="/tools/compress-pdf-140kb"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8] transition-colors"
           >
             Compress PDF to 140KB <ArrowRight className="h-3 w-3" />
           </Link>
           <Link
+            prefetch={false}
             href="/tools/document-scanner"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8] transition-colors"
           >

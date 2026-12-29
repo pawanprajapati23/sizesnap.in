@@ -434,6 +434,7 @@ export function SpeakerWaterEjectorTool() {
                 Run Again
               </button>
               <Link
+                prefetch={false}
                 href="/tools/speaker-test"
                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#414FA8] text-white text-xs font-semibold hover:bg-[#35408D]"
               >

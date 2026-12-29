@@ -35,7 +35,7 @@ export default function ToolsDirectoryPage() {
 
         <main className="flex-1 w-full max-w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
           <nav className="flex items-center gap-1.5 text-xs text-gray-500 mb-6 max-w-7xl mx-auto" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">Home</Link>
+            <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">Home</Link>
             <ChevronRight className="h-3 w-3 text-gray-400" />
             <span className="text-gray-800 font-semibold">All Tools</span>
           </nav>
@@ -66,7 +66,7 @@ export default function ToolsDirectoryPage() {
                 <p className="text-gray-600 leading-relaxed">
                   Exact-KB photo &amp; signature compressors (5KB–200KB), passport templates, and name/date overlays built for Indian recruitment portals.
                 </p>
-                <Link href="/exams" className="inline-block text-[#414FA8] font-semibold hover:underline pt-1">
+                <Link prefetch={false} href="/exams" className="inline-block text-[#414FA8] font-semibold hover:underline pt-1">
                   Open Exam Presets →
                 </Link>
               </div>
@@ -75,7 +75,7 @@ export default function ToolsDirectoryPage() {
                 <p className="text-gray-600 leading-relaxed">
                   Compress marksheets under 100KB–140KB, merge or unlock Aadhaar/bank PDFs safely, and calculate CGPA, SGPA, percentages, and 75% attendance.
                 </p>
-                <Link href="/pdf-tools" className="inline-block text-[#414FA8] font-semibold hover:underline pt-1">
+                <Link prefetch={false} href="/pdf-tools" className="inline-block text-[#414FA8] font-semibold hover:underline pt-1">
                   Browse PDF Tools →
                 </Link>
               </div>
@@ -84,7 +84,7 @@ export default function ToolsDirectoryPage() {
                 <p className="text-gray-600 leading-relaxed">
                   Generate GST invoices, rent receipts, salary slips, UPI QR codes, Indian tax estimates, and quick browser-based display or speed checks.
                 </p>
-                <Link href="/blog" className="inline-block text-[#414FA8] font-semibold hover:underline pt-1">
+                <Link prefetch={false} href="/blog" className="inline-block text-[#414FA8] font-semibold hover:underline pt-1">
                   Read How-To Guides →
                 </Link>
               </div>

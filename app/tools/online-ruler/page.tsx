@@ -161,11 +161,11 @@ export default function OnlineRulerPage() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           <main className="lg:col-span-3 space-y-8">
             <nav className="flex items-center gap-2 text-xs text-gray-500 font-medium">
-              <Link href="/" className="hover:text-[#414FA8] transition-colors">
+              <Link prefetch={false} href="/" className="hover:text-[#414FA8] transition-colors">
                 Home
               </Link>
               <ChevronRight className="h-3 w-3 text-gray-400" />
-              <Link href="/tools" className="hover:text-[#414FA8] transition-colors">
+              <Link prefetch={false} href="/tools" className="hover:text-[#414FA8] transition-colors">
                 Tools
               </Link>
               <ChevronRight className="h-3 w-3 text-gray-400" />

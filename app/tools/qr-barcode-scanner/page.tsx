@@ -161,11 +161,11 @@ export default function QrBarcodeScannerPage() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           <main className="lg:col-span-3 space-y-8">
             <nav className="flex items-center gap-2 text-xs text-gray-500 font-medium">
-              <Link href="/" className="hover:text-[#414FA8] transition-colors">
+              <Link prefetch={false} href="/" className="hover:text-[#414FA8] transition-colors">
                 Home
               </Link>
               <ChevronRight className="h-3 w-3 text-gray-400" />
-              <Link href="/tools" className="hover:text-[#414FA8] transition-colors">
+              <Link prefetch={false} href="/tools" className="hover:text-[#414FA8] transition-colors">
                 Tools
               </Link>
               <ChevronRight className="h-3 w-3 text-gray-400" />
@@ -244,7 +244,7 @@ export default function QrBarcodeScannerPage() {
                   </span>
                   <p>1. Hold the code 15–25 cm away from your camera so autofocus locks cleanly.</p>
                   <p>2. Avoid strong screen glare on glossy plastic menus or laminated ID cards.</p>
-                  <p>3. Need to create your own short link with a downloadable QR code? Try our <Link href="/tools/url-shortener" className="text-[#414FA8] font-semibold hover:underline">URL Shortener &amp; QR Generator</Link>.</p>
+                  <p>3. Need to create your own short link with a downloadable QR code? Try our <Link prefetch={false} href="/tools/url-shortener" className="text-[#414FA8] font-semibold hover:underline">URL Shortener &amp; QR Generator</Link>.</p>
                 </div>
 
                 <div className="p-3.5 bg-gray-50 rounded border border-gray-100 space-y-1.5">

@@ -7,7 +7,7 @@ export default function BlogCard({ article }: { article: Article }) {
   const category = BLOG_CATEGORIES.find(c => c.slug === article.category);
 
   return (
-    <Link href={`/blog/${article.slug}`} className="group h-full flex flex-col bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all duration-300">
+    <Link prefetch={false} href={`/blog/${article.slug}`} className="group h-full flex flex-col bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all duration-300">
       <div className="relative aspect-[16/9] bg-gray-100 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

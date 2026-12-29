@@ -101,7 +101,7 @@ export default function ExamsHubPage() {
       <main className="flex-1 w-full max-w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 text-xs text-gray-500" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">
+          <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">
             Home
           </Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
@@ -156,6 +156,7 @@ export default function ExamsHubPage() {
             </div>
             <div className="flex-shrink-0">
               <Link
+                prefetch={false}
                 href="/exams/exam-application-kit"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-[4px] bg-[#414FA8] hover:bg-[#34408A] text-white text-xs sm:text-sm font-bold shadow-lg transition-all"
               >
@@ -227,6 +228,7 @@ export default function ExamsHubPage() {
 
                 <div className="pt-4 mt-4 border-t border-gray-100">
                   <Link
+                    prefetch={false}
                     href={`/exams/${exam.slug}`}
                     className="w-full inline-flex items-center justify-center gap-2 py-2 px-4 bg-[#414FA8] group-hover:bg-[#343f88] text-white text-xs font-semibold rounded-[4px] shadow-xs transition-colors"
                   >
@@ -246,6 +248,7 @@ export default function ExamsHubPage() {
               Quick Reference: India Govt Exam &amp; ID Portal Photo &amp; Signature Specs (2026)
             </h2>
             <Link
+              prefetch={false}
               href="/guides"
               className="text-xs font-bold text-[#414FA8] hover:underline inline-flex items-center gap-1"
             >
@@ -271,7 +274,7 @@ export default function ExamsHubPage() {
                   return (
                     <tr key={exam.id} className="hover:bg-gray-50/70">
                       <td className="py-2.5 px-3 font-semibold text-gray-900">
-                        <Link href={`/exams/${exam.slug}`} className="hover:text-[#414FA8] hover:underline">
+                        <Link prefetch={false} href={`/exams/${exam.slug}`} className="hover:text-[#414FA8] hover:underline">
                           {exam.shortTitle}
                         </Link>
                       </td>
@@ -289,6 +292,7 @@ export default function ExamsHubPage() {
                       </td>
                       <td className="py-2.5 px-3">
                         <Link
+                          prefetch={false}
                           href={`/exams/${exam.slug}`}
                           className="inline-flex items-center gap-1 text-[11px] font-bold text-[#414FA8] hover:underline"
                         >

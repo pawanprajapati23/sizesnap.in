@@ -105,11 +105,11 @@ export default function JpgToPdfUnder150KbPage() {
 
           <section className="text-xs sm:text-sm bg-indigo-50/50 border border-indigo-100 rounded p-3.5 text-gray-700">
             <strong>Hindi Quick Guide (JPG से 150 KB से कम PDF कैसे बनाएं):</strong> ऊपर अपना डॉक्यूमेंट या मार्कशीट फोटो चुनें — टार्गेट साइज पहले से <strong>150 KB</strong> पर सेट है। Convert पर क्लिक करते ही साफ़ और पढ़ने योग्य PDF बिना सर्वर अपलोड के तुरंत डाउनलोड हो जाएगी। अगर आपको 140 KB या 100 KB चाहिए तो{' '}
-            <Link href="/tools/compress-pdf-140kb" className="text-[#414FA8] font-semibold underline">
+            <Link prefetch={false} href="/tools/compress-pdf-140kb" className="text-[#414FA8] font-semibold underline">
               140KB PDF Tool
             </Link>{' '}
             या{' '}
-            <Link href="/tools/jpg-to-pdf-under-100kb" className="text-[#414FA8] font-semibold underline">
+            <Link prefetch={false} href="/tools/jpg-to-pdf-under-100kb" className="text-[#414FA8] font-semibold underline">
               JPG to PDF 100KB
             </Link>{' '}
             का उपयोग करें।
@@ -123,13 +123,13 @@ export default function JpgToPdfUnder150KbPage() {
             <ul className="list-disc pl-5 space-y-1 text-gray-700">
               <li>Take photos in bright daylight without phone shadows over the document text.</li>
               <li>Crop out wooden tables or bedsheets around your certificate first using our{' '}
-                <Link href="/tools/document-scanner" className="text-[#414FA8] font-semibold underline">Document Scanner</Link>.
+                <Link prefetch={false} href="/tools/document-scanner" className="text-[#414FA8] font-semibold underline">Document Scanner</Link>.
               </li>
               <li>Need a slightly tighter 140KB cap or larger 500KB limit? Switch to{' '}
-                <Link href="/tools/compress-pdf-140kb" className="text-[#414FA8] font-semibold underline inline-flex items-center gap-0.5">
+                <Link prefetch={false} href="/tools/compress-pdf-140kb" className="text-[#414FA8] font-semibold underline inline-flex items-center gap-0.5">
                   Compress PDF to 140KB <ArrowRight className="h-3 w-3" />
                 </Link>{' '}or{' '}
-                <Link href="/tools/jpg-to-pdf-under-500kb" className="text-[#414FA8] font-semibold underline">
+                <Link prefetch={false} href="/tools/jpg-to-pdf-under-500kb" className="text-[#414FA8] font-semibold underline">
                   JPG to PDF 500KB
                 </Link>.
               </li>

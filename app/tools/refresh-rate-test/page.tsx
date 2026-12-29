@@ -94,7 +94,6 @@ const CONFIG: UtilitySeoConfig = {
     'multi-touch-test',
     'mouse-test',
     'keyboard-test',
-    'internet-speed-test',
     'screen-ring-light',
   ],
 };

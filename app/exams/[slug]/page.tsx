@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { HindiExamGuide } from '@/components/HindiExamGuides';
 import { WhatsAppShareButton } from '@/components/WhatsAppShareButton';
+import { AdsterraBanner300x250, AdsterraNativeBanner } from '@/components/AdsterraAds';
 
 const LAST_VERIFIED_LABEL = 'December 2026';
 
@@ -337,11 +338,11 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
       <main className="flex-1 w-full max-w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-6">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 text-xs text-gray-500" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">
+          <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">
             Home
           </Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
-          <Link href="/exams" className="hover:text-[#414FA8] font-medium transition-colors">
+          <Link prefetch={false} href="/exams" className="hover:text-[#414FA8] font-medium transition-colors">
             Govt Exams
           </Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
@@ -404,6 +405,8 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
             {/* Interactive Resizing Engine */}
             <ExamPhotoResizer exam={exam} />
 
+            <AdsterraBanner300x250 />
+
             {/* Official Requirements Breakdown Card */}
             <div className="bg-white p-5 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">
               <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
@@ -447,6 +450,8 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
 
             {/* Custom Hindi/Hinglish Deep Content Guides */}
             <HindiExamGuide slug={slug} />
+
+            <AdsterraNativeBanner />
 
             {/* FAQs */}
             <div className="bg-white p-5 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">
@@ -498,6 +503,7 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
                   Read our full breakdown of notification rules, Name &amp; Date guidelines, and rejection fixes.
                 </p>
                 <Link
+                  prefetch={false}
                   href={EXAM_BLOG_GUIDES[exam.id].href}
                   className="inline-flex items-center gap-1 text-xs font-bold text-[#414FA8] hover:underline"
                 >
@@ -511,13 +517,14 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
             <div className="bg-white p-4 rounded-[4px] border border-gray-200 shadow-xs space-y-3">
               <h3 className="text-xs font-bold text-gray-900 flex items-center justify-between">
                 <span>Other Govt Exam Resizers</span>
-                <Link href="/exams" className="text-[10px] text-[#414FA8] font-normal hover:underline">
+                <Link prefetch={false} href="/exams" className="text-[10px] text-[#414FA8] font-normal hover:underline">
                   View All
                 </Link>
               </h3>
               <div className="space-y-1.5">
                 {otherExams.map((other) => (
                   <Link
+                    prefetch={false}
                     key={other.id}
                     href={`/exams/${other.slug}`}
                     className="p-2 rounded bg-gray-50 hover:bg-[#EEF1FB] hover:text-[#414FA8] text-xs font-medium text-gray-700 flex items-center justify-between transition-colors group"
@@ -536,6 +543,7 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
               </h3>
               <div className="space-y-1.5">
                 <Link
+                  prefetch={false}
                   href="/tools/compress-image-to-10kb"
                   className="p-2 rounded bg-gray-50 hover:bg-[#EEF1FB] hover:text-[#414FA8] text-xs font-medium text-gray-700 flex items-center justify-between transition-colors group"
                 >
@@ -543,6 +551,7 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
                   <ArrowRight className="h-3 w-3 text-gray-400 group-hover:text-[#414FA8] transition-colors" />
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/tools/compress-image-to-20kb"
                   className="p-2 rounded bg-gray-50 hover:bg-[#EEF1FB] hover:text-[#414FA8] text-xs font-medium text-gray-700 flex items-center justify-between transition-colors group"
                 >
@@ -550,6 +559,7 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
                   <ArrowRight className="h-3 w-3 text-gray-400 group-hover:text-[#414FA8] transition-colors" />
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/tools/compress-image-to-50kb"
                   className="p-2 rounded bg-gray-50 hover:bg-[#EEF1FB] hover:text-[#414FA8] text-xs font-medium text-gray-700 flex items-center justify-between transition-colors group"
                 >

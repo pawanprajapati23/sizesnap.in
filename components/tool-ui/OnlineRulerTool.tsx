@@ -531,6 +531,7 @@ export function OnlineRulerTool() {
                 <span>{selectedRefPreset.desc}</span>
                 {selectedRefPreset.href && (
                   <Link
+                    prefetch={false}
                     href={selectedRefPreset.href}
                     className="inline-flex items-center gap-1 font-bold text-[#414FA8] hover:underline"
                   >

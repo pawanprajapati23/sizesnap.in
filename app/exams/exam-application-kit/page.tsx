@@ -34,6 +34,7 @@ export default function ExamApplicationKitPage() {
         {/* Navigation Breadcrumb */}
         <div className="flex items-center justify-between">
           <Link
+            prefetch={false}
             href="/exams"
             className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-blue-600 transition-colors"
           >

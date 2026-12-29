@@ -154,7 +154,7 @@ export default function CompressTo15kbPage() {
           </table>
         </div>
         <p className="mt-3 text-xs sm:text-sm text-gray-600 bg-indigo-50/50 border border-indigo-100 rounded p-3">
-          <strong>Hindi Quick Guide (फोटो को 15KB कैसे बनाएं):</strong> ऊपर अपना फोटो या सिग्नेचर अपलोड करें — साइज पहले से <strong>15KB</strong> सेट है। कुछ ही सेकंड में बिना ब्लर के शार्प JPG तैयार हो जाएगी, जिसे आप सीधे डाउनलोड करके <Link href="/exams/up-police-photo-resizer" className="text-[#414FA8] font-semibold underline">UP Police</Link>, SSC, UPSC या Railway फॉर्म में अपलोड कर सकते हैं।
+          <strong>Hindi Quick Guide (फोटो को 15KB कैसे बनाएं):</strong> ऊपर अपना फोटो या सिग्नेचर अपलोड करें — साइज पहले से <strong>15KB</strong> सेट है। कुछ ही सेकंड में बिना ब्लर के शार्प JPG तैयार हो जाएगी, जिसे आप सीधे डाउनलोड करके <Link prefetch={false} href="/exams/up-police-photo-resizer" className="text-[#414FA8] font-semibold underline">UP Police</Link>, SSC, UPSC या Railway फॉर्म में अपलोड कर सकते हैं।
         </p>
       </section>
 
@@ -176,24 +176,28 @@ export default function CompressTo15kbPage() {
         </h4>
         <div className="flex flex-wrap gap-2 text-xs">
           <Link
+            prefetch={false}
             href="/tools/compress-image-to-10kb"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8] transition-colors"
           >
             Compress to 10KB <ArrowRight className="h-3 w-3" />
           </Link>
           <Link
+            prefetch={false}
             href="/tools/compress-image-to-12kb"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8] transition-colors"
           >
             Compress to 12KB <ArrowRight className="h-3 w-3" />
           </Link>
           <Link
+            prefetch={false}
             href="/tools/14kb-photo-size"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8] transition-colors"
           >
             14KB Photo Size Maker <ArrowRight className="h-3 w-3" />
           </Link>
           <Link
+            prefetch={false}
             href="/tools/compress-image-to-20kb"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8] transition-colors"
           >

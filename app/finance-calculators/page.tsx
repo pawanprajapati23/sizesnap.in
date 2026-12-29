@@ -210,7 +210,7 @@ export default function FinanceCalculatorsHubPage() {
 
       <main className="flex-1 w-full max-w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
         <nav className="flex items-center gap-1.5 text-xs text-gray-500 mb-4" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">Home</Link>
+          <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">Home</Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
           <span className="text-gray-800 font-semibold">Finance Calculators</span>
         </nav>
@@ -243,6 +243,7 @@ export default function FinanceCalculatorsHubPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {section.items.map((item) => (
                     <Link
+                      prefetch={false}
                       key={item.href}
                       href={item.href}
                       className="group flex flex-col justify-between p-4 rounded-[4px] border border-gray-200 hover:border-[#414FA8] hover:bg-[#F9FAFF] transition-colors"
@@ -270,19 +271,19 @@ export default function FinanceCalculatorsHubPage() {
                 <h2 className="text-base font-bold text-gray-900">Recommended Finance Reading &amp; Guides</h2>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                <Link href="/blog/income-tax-slab-fy-2026-27-old-vs-new-regime-guide" className="p-3.5 rounded-[4px] border border-gray-200 hover:border-[#414FA8] transition-colors">
+                <Link prefetch={false} href="/blog/income-tax-slab-fy-2026-27-old-vs-new-regime-guide" className="p-3.5 rounded-[4px] border border-gray-200 hover:border-[#414FA8] transition-colors">
                   <span className="font-semibold text-gray-900 block">Income Tax Slabs FY 2026–27: Old vs New Regime</span>
                   <span className="text-xs text-gray-500 mt-1 block">₹12.75 Lakh tax-free math, marginal relief &amp; breakeven table.</span>
                 </Link>
-                <Link href="/blog/sip-emi-fd-ppf-smart-financial-calculators-india-2026-guide" className="p-3.5 rounded-[4px] border border-gray-200 hover:border-[#414FA8] transition-colors">
+                <Link prefetch={false} href="/blog/sip-emi-fd-ppf-smart-financial-calculators-india-2026-guide" className="p-3.5 rounded-[4px] border border-gray-200 hover:border-[#414FA8] transition-colors">
                   <span className="font-semibold text-gray-900 block">SIP vs FD vs PPF &amp; Home Loan Prepayment Guide</span>
                   <span className="text-xs text-gray-500 mt-1 block">How 10% Step-Up SIP and 1 extra EMI/year save Lakhs.</span>
                 </Link>
-                <Link href="/blog/hra-rent-receipt-tax-saving-rules-india-2026" className="p-3.5 rounded-[4px] border border-gray-200 hover:border-[#414FA8] transition-colors">
+                <Link prefetch={false} href="/blog/hra-rent-receipt-tax-saving-rules-india-2026" className="p-3.5 rounded-[4px] border border-gray-200 hover:border-[#414FA8] transition-colors">
                   <span className="font-semibold text-gray-900 block">HRA Rent Receipt &amp; Tax Exemption Rules</span>
                   <span className="text-xs text-gray-500 mt-1 block">Landlord PAN rule, ₹1 revenue stamp &amp; exact 3-rule formula.</span>
                 </Link>
-                <Link href="/business-tools" className="p-3.5 rounded-[4px] border border-gray-200 hover:border-[#414FA8] transition-colors">
+                <Link prefetch={false} href="/business-tools" className="p-3.5 rounded-[4px] border border-gray-200 hover:border-[#414FA8] transition-colors">
                   <span className="font-semibold text-gray-900 block">Explore Business &amp; Billing PDF Tools</span>
                   <span className="text-xs text-gray-500 mt-1 block">GST Invoice PDF, Rent Receipts, Salary Slips &amp; UPI QR.</span>
                 </Link>

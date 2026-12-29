@@ -266,6 +266,7 @@ export function UserTrafficAnalytics() {
                         {idx + 1}.
                       </span>
                       <Link
+                        prefetch={false}
                         href={page.path}
                         target="_blank"
                         className="font-medium text-slate-200 hover:text-[#818CF8] hover:underline truncate transition-colors"
@@ -364,6 +365,7 @@ export function UserTrafficAnalytics() {
           <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs gap-2">
             <span className="text-slate-400">Need tool-by-tool diagnostics?</span>
             <Link
+              prefetch={false}
               href="/admin/tools"
               className="font-semibold text-[#818CF8] hover:text-indigo-300 hover:underline whitespace-nowrap transition-colors"
             >
@@ -383,6 +385,7 @@ export function UserTrafficAnalytics() {
             </p>
           </div>
           <Link
+            prefetch={false}
             href="/admin/tools"
             className="text-xs font-semibold text-[#818CF8] hover:text-indigo-300 hover:underline whitespace-nowrap transition-colors"
           >
@@ -408,6 +411,7 @@ export function UserTrafficAnalytics() {
                   <tr key={tool.slug} className="hover:bg-white/[0.03] transition-colors">
                     <td className="px-6 py-3.5 font-medium text-white">
                       <Link
+                        prefetch={false}
                         href={`/tools/${tool.slug}`}
                         target="_blank"
                         className="hover:text-[#818CF8] hover:underline inline-flex items-center gap-1 transition-colors"
@@ -453,6 +457,7 @@ export function UserTrafficAnalytics() {
             <p className="text-xs text-slate-400 mt-0.5">Latest 20 pageviews captured in real time</p>
           </div>
           <Link
+            prefetch={false}
             href="/admin/live-activity"
             className="text-xs font-semibold text-[#818CF8] hover:text-indigo-300 hover:underline whitespace-nowrap transition-colors"
           >
@@ -485,6 +490,7 @@ export function UserTrafficAnalytics() {
                       </td>
                       <td className="px-4 py-3 font-medium text-slate-200">
                         <Link
+                          prefetch={false}
                           href={visit.path}
                           target="_blank"
                           className="hover:text-[#818CF8] hover:underline inline-flex items-center gap-1 transition-colors"

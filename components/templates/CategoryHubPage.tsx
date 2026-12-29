@@ -76,7 +76,7 @@ export function CategoryHubPage({
               <React.Fragment key={idx}>
                 {idx > 0 && <ChevronRight className="h-3 w-3 text-gray-400" />}
                 {idx < breadcrumbs.length - 1 ? (
-                  <Link href={crumb.url} className="hover:text-[#414FA8] font-medium transition-colors">
+                  <Link prefetch={false} href={crumb.url} className="hover:text-[#414FA8] font-medium transition-colors">
                     {crumb.name}
                   </Link>
                 ) : (

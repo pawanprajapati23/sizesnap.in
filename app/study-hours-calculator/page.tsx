@@ -207,8 +207,8 @@ export default function StudyHoursCalculator() {
       <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-6 sm:p-8 mt-6">
         <h2 className="text-lg font-bold text-gray-900 mb-4">Related Calculators</h2>
         <div className="flex flex-wrap gap-3">
-          <Link href="/attendance-calculator" className="px-4 py-2 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-md text-sm font-medium text-gray-700 transition-colors">Attendance Calculator</Link>
-          <Link href="/required-marks-calculator" className="px-4 py-2 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-md text-sm font-medium text-gray-700 transition-colors">Required Marks Calculator</Link>
+          <Link prefetch={false} href="/attendance-calculator" className="px-4 py-2 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-md text-sm font-medium text-gray-700 transition-colors">Attendance Calculator</Link>
+          <Link prefetch={false} href="/required-marks-calculator" className="px-4 py-2 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-md text-sm font-medium text-gray-700 transition-colors">Required Marks Calculator</Link>
         </div>
       </div>
     </CalculatorLayout>

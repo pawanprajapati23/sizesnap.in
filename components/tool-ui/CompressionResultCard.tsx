@@ -296,30 +296,35 @@ export function CompressionResultCard({
         </span>
         <div className="flex flex-wrap gap-1.5 text-[11px]">
           <Link
+            prefetch={false}
             href="/tools/signature-resizer-10kb-to-20kb"
             className="px-2.5 py-1 rounded bg-white hover:bg-[#EEF1FB] border border-gray-200 hover:border-[#414FA8] text-gray-700 hover:text-[#414FA8] font-semibold transition-colors"
           >
             Resize Signature (10–20KB) →
           </Link>
           <Link
+            prefetch={false}
             href="/tools/add-name-and-date-on-photo"
             className="px-2.5 py-1 rounded bg-white hover:bg-[#EEF1FB] border border-gray-200 hover:border-[#414FA8] text-gray-700 hover:text-[#414FA8] font-semibold transition-colors"
           >
             Add Name &amp; Date (DOP) →
           </Link>
           <Link
+            prefetch={false}
             href="/tools/compress-pdf-140kb"
             className="px-2.5 py-1 rounded bg-white hover:bg-[#EEF1FB] border border-gray-200 hover:border-[#414FA8] text-gray-700 hover:text-[#414FA8] font-semibold transition-colors"
           >
             Shrink Marksheet PDF (140KB) →
           </Link>
           <Link
+            prefetch={false}
             href="/exams/indian-passport-seva-visa-photo-resizer"
             className="px-2.5 py-1 rounded bg-white hover:bg-[#EEF1FB] border border-gray-200 hover:border-[#414FA8] text-gray-700 hover:text-[#414FA8] font-semibold transition-colors"
           >
             Passport / Visa 2×2&quot; →
           </Link>
           <Link
+            prefetch={false}
             href="/exams"
             className="px-2.5 py-1 rounded bg-[#EEF1FB] border border-[#9AA3C8]/50 text-[#414FA8] font-bold hover:bg-[#414FA8] hover:text-white transition-colors"
           >
@@ -336,6 +341,7 @@ export function CompressionResultCard({
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Link
+            prefetch={false}
             href="/tools/cyber-cafe-passport-photo-maker"
             className="inline-flex items-center gap-1 font-semibold text-[#414FA8] hover:underline"
           >

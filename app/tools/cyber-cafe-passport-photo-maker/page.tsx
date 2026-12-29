@@ -166,11 +166,11 @@ export default function CyberCafePassportPhotoPage() {
         <main className="flex-1 w-full max-w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
           {/* Breadcrumb Navigation */}
           <nav className="flex items-center gap-1.5 text-xs text-gray-500 mb-4" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">
+            <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3 w-3 text-gray-400" />
-            <Link href="/image-tools" className="hover:text-[#414FA8] font-medium transition-colors">
+            <Link prefetch={false} href="/image-tools" className="hover:text-[#414FA8] font-medium transition-colors">
               Image Tools
             </Link>
             <ChevronRight className="h-3 w-3 text-gray-400" />
@@ -338,6 +338,7 @@ export default function CyberCafePassportPhotoPage() {
                 <div className="space-y-1.5">
                   {relatedTools.map((t) => (
                     <Link
+                      prefetch={false}
                       key={t.slug}
                       href={t.route || `/tools/${t.slug}`}
                       className="block p-2 rounded-lg hover:bg-blue-50/60 border border-transparent hover:border-blue-200 transition-colors"

@@ -13,6 +13,7 @@ import TableOfContents from '@/components/blog/TableOfContents';
 import RelatedToolsCTA from '@/components/blog/RelatedToolsCTA';
 import RelatedArticles from '@/components/blog/RelatedArticles';
 import { getOptimizedCloudinaryUrl } from '@/lib/cloudinary';
+import { AdsterraBanner300x250, AdsterraNativeBanner } from '@/components/AdsterraAds';
 
 export const revalidate = 3600;
 
@@ -190,13 +191,13 @@ export default async function ArticlePage({ params }: Props) {
         <div className="max-w-4xl mx-auto px-4 py-8 md:py-12">
           {/* Breadcrumbs */}
           <nav className="text-sm text-gray-500 mb-6 flex items-center gap-2 overflow-x-auto whitespace-nowrap">
-            <Link href="/" className="hover:text-[#414FA8]">Home</Link>
+            <Link prefetch={false} href="/" className="hover:text-[#414FA8]">Home</Link>
             <span>/</span>
-            <Link href="/blog" className="hover:text-[#414FA8]">Blog</Link>
+            <Link prefetch={false} href="/blog" className="hover:text-[#414FA8]">Blog</Link>
             <span>/</span>
             {category && (
               <>
-                <Link href={`/blog/category/${category.slug}`} className="hover:text-[#414FA8]">{category.title}</Link>
+                <Link prefetch={false} href={`/blog/category/${category.slug}`} className="hover:text-[#414FA8]">{category.title}</Link>
                 <span>/</span>
               </>
             )}
@@ -332,10 +333,13 @@ export default async function ArticlePage({ params }: Props) {
 
             if (!hasMidTools) {
               return (
-                <article
-                  className="prose prose-lg max-w-none prose-headings:font-bold prose-headings:text-gray-900 prose-a:text-[#414FA8] prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl prose-img:shadow-sm"
-                  dangerouslySetInnerHTML={{ __html: cleanContent }}
-                />
+                <>
+                  <article
+                    className="prose prose-lg max-w-none prose-headings:font-bold prose-headings:text-gray-900 prose-a:text-[#414FA8] prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl prose-img:shadow-sm"
+                    dangerouslySetInnerHTML={{ __html: cleanContent }}
+                  />
+                  <AdsterraBanner300x250 className="my-8" />
+                </>
               );
             }
 
@@ -348,6 +352,7 @@ export default async function ArticlePage({ params }: Props) {
                   className="prose prose-lg max-w-none prose-headings:font-bold prose-headings:text-gray-900 prose-a:text-[#414FA8] prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl prose-img:shadow-sm"
                   dangerouslySetInnerHTML={{ __html: firstPart }}
                 />
+                <AdsterraBanner300x250 className="my-8" />
                 <div className="my-10 rounded-xl border border-gray-200 bg-white p-5 shadow-xs">
                   <p className="text-xs font-bold uppercase tracking-wider text-[#414FA8] mb-3">
                     Try Matching SizeSnap Tools (100% Free &amp; Private)
@@ -383,6 +388,8 @@ export default async function ArticlePage({ params }: Props) {
           <div className="mt-12">
             <AuthorBox author={article.author} />
           </div>
+
+          <AdsterraNativeBanner className="mt-10" />
         </div>
       </div>
 

@@ -122,6 +122,7 @@ const ExamGuideHtml = (
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
         <Link
+          prefetch={false}
           href="/tools/passport-photo-maker"
           className="p-2 bg-white rounded border border-blue-100 hover:border-[#9AA3C8] text-gray-800 hover:text-[#414FA8] font-medium flex items-center justify-between transition-colors"
         >
@@ -129,6 +130,7 @@ const ExamGuideHtml = (
           <ArrowRight className="h-3 w-3 text-gray-400" />
         </Link>
         <Link
+          prefetch={false}
           href="/tools/generate-signature"
           className="p-2 bg-white rounded border border-blue-100 hover:border-[#9AA3C8] text-gray-800 hover:text-[#414FA8] font-medium flex items-center justify-between transition-colors"
         >

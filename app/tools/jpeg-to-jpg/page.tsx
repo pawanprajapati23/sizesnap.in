@@ -173,13 +173,13 @@ export default function JpegToJpgPage() {
         <nav aria-label="Breadcrumb" className="mb-4">
           <ol className="flex items-center gap-1.5 text-xs text-gray-500">
             <li>
-              <Link href="/" className="hover:text-[#414FA8] transition-colors">
+              <Link prefetch={false} href="/" className="hover:text-[#414FA8] transition-colors">
                 Home
               </Link>
             </li>
             <ChevronRight className="h-3 w-3 text-gray-400" />
             <li>
-              <Link href="/#directory" className="hover:text-[#414FA8] transition-colors">
+              <Link prefetch={false} href="/#directory" className="hover:text-[#414FA8] transition-colors">
                 Image Tools
               </Link>
             </li>

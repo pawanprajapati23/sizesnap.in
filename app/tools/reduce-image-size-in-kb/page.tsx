@@ -10,6 +10,7 @@ import { ToolButton } from '@/components/ToolButton';
 import { ChevronRight, HelpCircle, Lock, Zap, Shield, FileCheck, Bookmark } from 'lucide-react';
 import { KbTargetPills } from '@/components/KbTargetPills';
 import { WhatsAppShareButton } from '@/components/WhatsAppShareButton';
+import { AdsterraBanner300x250, AdsterraNativeBanner } from '@/components/AdsterraAds';
 
 export const metadata: Metadata = {
   title: 'Reduce Image Size in KB Free — Photo Size KB Decrease Tool',
@@ -161,11 +162,11 @@ export default function ReduceImageSizeKbPage() {
       <main className="flex-1 w-full max-w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 text-xs text-gray-500 mb-4" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">
+          <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">
             Home
           </Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
-          <Link href="/#directory" className="hover:text-[#414FA8] font-medium transition-colors">
+          <Link prefetch={false} href="/#directory" className="hover:text-[#414FA8] font-medium transition-colors">
             Image Tools
           </Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
@@ -192,6 +193,8 @@ export default function ReduceImageSizeKbPage() {
             <React.Suspense fallback={<div className="p-8 text-center text-sm text-gray-500">Loading SizeSnap Compressor...</div>}>
               <KbCompressor />
             </React.Suspense>
+
+            <AdsterraBanner300x250 />
 
             {/* Features */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white p-4 rounded-[4px] border border-gray-200 text-xs text-gray-700">
@@ -233,30 +236,35 @@ export default function ReduceImageSizeKbPage() {
               </span>
               <div className="flex flex-wrap gap-2 text-xs">
                 <Link
+                  prefetch={false}
                   href="/tools/compress-image-to-15kb"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
                   Resize Image to 15KB →
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/tools/compress-image-to-40kb"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
                   Compress to 40KB →
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/tools/compress-image-to-100kb"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
                   100KB Photo Size →
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/tools/jpg-to-kb"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
                   JPG to KB Converter →
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/tools/resize-image-3-5cm-4-5cm"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
@@ -393,6 +401,8 @@ export default function ReduceImageSizeKbPage() {
                 If your original image is massive (like a 5MB smartphone photo) and you try to compress it to 20KB, the algorithm may have to shrink the physical dimensions (width/height) slightly to achieve the target size while avoiding pixelation. For best results, crop out unnecessary background space before reducing the KB.
               </p>
             </article>
+
+            <AdsterraNativeBanner />
 
             {/* FAQ Section */}
             <div className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">

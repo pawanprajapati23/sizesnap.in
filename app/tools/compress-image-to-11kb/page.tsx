@@ -125,24 +125,28 @@ export default function CompressTo11kbPage() {
         </h4>
         <div className="flex flex-wrap gap-2 text-xs">
           <Link
+            prefetch={false}
             href="/tools/compress-image-to-10kb"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8] transition-colors"
           >
             Compress to 10KB <ArrowRight className="h-3 w-3" />
           </Link>
           <Link
+            prefetch={false}
             href="/tools/compress-image-to-12kb"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8] transition-colors"
           >
             Compress to 12KB <ArrowRight className="h-3 w-3" />
           </Link>
           <Link
+            prefetch={false}
             href="/tools/compress-image-to-13kb"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8] transition-colors"
           >
             Compress to 13KB <ArrowRight className="h-3 w-3" />
           </Link>
           <Link
+            prefetch={false}
             href="/tools/14kb-photo-size"
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8] transition-colors"
           >

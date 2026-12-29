@@ -55,9 +55,9 @@ export default function CompressPdf12kbPage() {
             <div className="bg-white p-6 sm:p-8 rounded-[4px] border border-gray-200 shadow-xs relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#414FA8]/5 to-transparent rounded-bl-full -z-10 pointer-events-none" />
               <div className="mb-4 flex items-center gap-2 text-sm text-gray-500">
-                <Link href="/" className="hover:text-[#414FA8] transition-colors">Home</Link>
+                <Link prefetch={false} href="/" className="hover:text-[#414FA8] transition-colors">Home</Link>
                 <span>/</span>
-                <Link href="/tools" className="hover:text-[#414FA8] transition-colors">Tools</Link>
+                <Link prefetch={false} href="/tools" className="hover:text-[#414FA8] transition-colors">Tools</Link>
                 <span>/</span>
                 <span className="text-gray-900 font-medium">Compress PDF to 12KB</span>
               </div>

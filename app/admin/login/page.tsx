@@ -171,6 +171,7 @@ export default function AdminLogin() {
         {/* Brand Header */}
         <div className="relative z-10 flex items-center justify-between">
           <Link
+            prefetch={false}
             href="/"
             className="inline-flex items-center gap-3 text-white hover:opacity-90 transition-opacity whitespace-nowrap"
           >
@@ -260,6 +261,7 @@ export default function AdminLogin() {
         {/* Clean Single-Row Top Bar */}
         <header className="relative z-10 flex items-center justify-between gap-4 px-6 sm:px-10 h-16 shrink-0">
           <Link
+            prefetch={false}
             href="/"
             className="inline-flex lg:hidden items-center gap-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0"
           >
@@ -277,6 +279,7 @@ export default function AdminLogin() {
           <span className="hidden lg:inline-block" />
 
           <Link
+            prefetch={false}
             href="/"
             className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white transition-colors whitespace-nowrap shrink-0"
           >

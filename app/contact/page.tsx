@@ -18,7 +18,7 @@ export default function ContactPage() {
     <div className="min-h-screen flex flex-col bg-[#F5F5F7]">
       <Navbar />
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8">
-        <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-medium text-[#414FA8] hover:underline mb-4">
+        <Link prefetch={false} href="/" className="inline-flex items-center gap-1.5 text-xs font-medium text-[#414FA8] hover:underline mb-4">
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Tools
         </Link>
         <div className="bg-white p-6 sm:p-8 rounded-[4px] border border-gray-200 shadow-xs space-y-6">

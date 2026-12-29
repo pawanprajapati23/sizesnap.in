@@ -476,18 +476,21 @@ export function UnlockPdfTool() {
             </span>
             <div className="flex flex-wrap gap-2 text-xs">
               <Link
+                prefetch={false}
                 href="/tools/compress-pdf-140kb"
                 className="px-2.5 py-1 rounded bg-white border border-gray-200 hover:border-[#414FA8] hover:text-[#414FA8] font-semibold text-gray-700 transition-colors"
               >
                 Compress PDF Under 140KB →
               </Link>
               <Link
+                prefetch={false}
                 href="/tools/sign-pdf"
                 className="px-2.5 py-1 rounded bg-white border border-gray-200 hover:border-[#414FA8] hover:text-[#414FA8] font-semibold text-gray-700 transition-colors"
               >
                 Sign This PDF Online →
               </Link>
               <Link
+                prefetch={false}
                 href="/tools/merge-pdf"
                 className="px-2.5 py-1 rounded bg-white border border-gray-200 hover:border-[#414FA8] hover:text-[#414FA8] font-semibold text-gray-700 transition-colors"
               >

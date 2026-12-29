@@ -517,18 +517,21 @@ export function ProtectPdfTool() {
             </span>
             <div className="flex flex-wrap gap-2 text-xs">
               <Link
+                prefetch={false}
                 href="/tools/unlock-pdf"
                 className="px-2.5 py-1 rounded bg-white border border-gray-200 hover:border-[#414FA8] hover:text-[#414FA8] font-semibold text-gray-700 transition-colors"
               >
                 Unlock / Remove PDF Password →
               </Link>
               <Link
+                prefetch={false}
                 href="/tools/sign-pdf"
                 className="px-2.5 py-1 rounded bg-white border border-gray-200 hover:border-[#414FA8] hover:text-[#414FA8] font-semibold text-gray-700 transition-colors"
               >
                 Sign PDF Online →
               </Link>
               <Link
+                prefetch={false}
                 href="/tools/add-watermark-pdf"
                 className="px-2.5 py-1 rounded bg-white border border-gray-200 hover:border-[#414FA8] hover:text-[#414FA8] font-semibold text-gray-700 transition-colors"
               >

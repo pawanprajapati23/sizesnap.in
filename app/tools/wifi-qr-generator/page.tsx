@@ -92,7 +92,6 @@ const CONFIG: UtilitySeoConfig = {
     'qr-barcode-scanner',
     'upi-qr-generator',
     'url-shortener',
-    'internet-speed-test',
     'screen-ring-light',
     'online-ruler',
   ],

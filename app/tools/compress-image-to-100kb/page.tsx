@@ -121,7 +121,7 @@ export default function CompressTo100kbPage() {
 
       <div className="p-3.5 rounded bg-[#EEF1FB]/60 border border-[#9AA3C8]/40 text-xs text-gray-800">
         Need a <strong>PDF under 100KB</strong> instead of a JPG? Switch directly to our{' '}
-        <Link href="/tools/compress-pdf-100kb" className="text-[#414FA8] font-bold underline">
+        <Link prefetch={false} href="/tools/compress-pdf-100kb" className="text-[#414FA8] font-bold underline">
           Compress PDF to 100KB Tool
         </Link>
         .

@@ -187,7 +187,6 @@ export const NAV_MENUS: NavMenu[] = [
     href: '/device-tools',
     items: [
       { name: 'All 25+ Device & Sensor Tools', slug: 'device-tools-hub', href: '/device-tools' },
-      { name: 'Internet Speed & Ping Test', slug: 'internet-speed-test' },
       { name: 'UPI QR Code Generator', slug: 'upi-qr-generator' },
       { name: 'Wi-Fi QR Code Generator', slug: 'wifi-qr-generator' },
       { name: 'Speaker Water & Dust Ejector', slug: 'speaker-water-ejector' },

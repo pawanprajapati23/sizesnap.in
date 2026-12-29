@@ -59,11 +59,11 @@ export default function StudentToolsPage() {
       </section>
 
       <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-        <Link href="/blog/aktu-cgpa-to-percentage-formula-conversion-guide" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
+        <Link prefetch={false} href="/blog/aktu-cgpa-to-percentage-formula-conversion-guide" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
           <strong className="block text-gray-900 mb-1">CGPA to Percentage Guide (AKTU / CBSE) →</strong>
           <span className="text-gray-600">Understand official university conversion rules before entering scores on job portals.</span>
         </Link>
-        <Link href="/blog/college-attendance-calculator-75-percent-rule-guide" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
+        <Link prefetch={false} href="/blog/college-attendance-calculator-75-percent-rule-guide" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
           <strong className="block text-gray-900 mb-1">75% College Attendance Rule Guide →</strong>
           <span className="text-gray-600">Plan how many lectures you need to attend to stay eligible for semester exams.</span>
         </Link>

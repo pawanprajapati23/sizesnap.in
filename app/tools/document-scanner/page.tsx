@@ -193,11 +193,11 @@ export default function DocumentScannerPage() {
       <main className="flex-1 w-full max-w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-1.5 text-xs text-gray-500 mb-4" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">
+          <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">
             Home
           </Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
-          <Link href="/#directory" className="hover:text-[#414FA8] font-medium transition-colors">
+          <Link prefetch={false} href="/#directory" className="hover:text-[#414FA8] font-medium transition-colors">
             Image Tools
           </Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
@@ -234,24 +234,28 @@ export default function DocumentScannerPage() {
               </span>
               <div className="flex flex-wrap gap-2 text-xs">
                 <Link
+                  prefetch={false}
                   href="/tools/image-to-pdf"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
                   Images to PDF →
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/tools/compress-pdf"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
                   Compress PDF →
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/tools/crop-image"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
                   Crop Image →
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/tools/merge-pdf"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >

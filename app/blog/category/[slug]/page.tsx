@@ -66,9 +66,9 @@ export default async function CategoryPage({ params }: Props) {
       <section className="bg-white border-b border-gray-200 pt-12 pb-10 px-4">
         <div className="max-w-5xl mx-auto">
           <nav className="text-sm text-gray-500 mb-6 flex items-center gap-2">
-            <Link href="/" className="hover:text-[#414FA8]">Home</Link>
+            <Link prefetch={false} href="/" className="hover:text-[#414FA8]">Home</Link>
             <span>/</span>
-            <Link href="/blog" className="hover:text-[#414FA8]">Blog</Link>
+            <Link prefetch={false} href="/blog" className="hover:text-[#414FA8]">Blog</Link>
             <span>/</span>
             <span className="text-gray-900 font-medium">{category.title}</span>
           </nav>
@@ -93,7 +93,7 @@ export default async function CategoryPage({ params }: Props) {
           <div className="text-center py-20 bg-white rounded-2xl border border-gray-100">
             <h3 className="text-xl font-semibold text-gray-900 mb-2">No articles found</h3>
             <p className="text-gray-500">We&apos;re still working on guides for this category. Check back soon!</p>
-            <Link href="/blog" className="inline-block mt-6 px-6 py-2 bg-[#414FA8] text-white rounded-lg font-medium hover:bg-[#344082] transition-colors">
+            <Link prefetch={false} href="/blog" className="inline-block mt-6 px-6 py-2 bg-[#414FA8] text-white rounded-lg font-medium hover:bg-[#344082] transition-colors">
               Back to Blog
             </Link>
           </div>

@@ -380,6 +380,21 @@ const nextConfig: NextConfig = {
         destination: '/study-hours-calculator',
         permanent: true,
       },
+      {
+        source: '/tools/internet-speed-test',
+        destination: '/device-tools',
+        permanent: true,
+      },
+      {
+        source: '/speedtest',
+        destination: '/device-tools',
+        permanent: true,
+      },
+      {
+        source: '/speed-test',
+        destination: '/device-tools',
+        permanent: true,
+      },
     ];
   },
   async headers() {

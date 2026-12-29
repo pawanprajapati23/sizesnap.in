@@ -49,7 +49,7 @@ export function ExactPixelLinks({ activeSlug }: { activeSlug?: string }) {
           <Maximize2 className="h-4 w-4 text-[#414FA8]" />
           <span>Popular Exact-Pixel Exam Resizers (1-Click Presets)</span>
         </h2>
-        <Link href="/tools/resize-image-pixel" className="text-[11px] font-semibold text-[#414FA8] hover:underline">
+        <Link prefetch={false} href="/tools/resize-image-pixel" className="text-[11px] font-semibold text-[#414FA8] hover:underline">
           Custom PX / CM / MM →
         </Link>
       </div>
@@ -58,6 +58,7 @@ export function ExactPixelLinks({ activeSlug }: { activeSlug?: string }) {
           const isCurrent = item.slug === activeSlug;
           return (
             <Link
+              prefetch={false}
               key={item.slug}
               href={item.href}
               className={`p-2.5 rounded-[4px] border text-xs flex items-center justify-between gap-2 transition-colors ${

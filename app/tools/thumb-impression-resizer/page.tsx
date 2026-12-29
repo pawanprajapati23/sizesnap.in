@@ -199,9 +199,9 @@ export default function ThumbImpressionResizerPage() {
 
               {/* Breadcrumb */}
               <div className="mb-4 flex items-center gap-2 text-xs sm:text-sm text-gray-500">
-                <Link href="/" className="hover:text-[#414FA8] transition-colors">Home</Link>
+                <Link prefetch={false} href="/" className="hover:text-[#414FA8] transition-colors">Home</Link>
                 <span>/</span>
-                <Link href="/exam-tools" className="hover:text-[#414FA8] transition-colors">Exam Tools</Link>
+                <Link prefetch={false} href="/exam-tools" className="hover:text-[#414FA8] transition-colors">Exam Tools</Link>
                 <span>/</span>
                 <span className="text-gray-900 font-medium">Thumb Impression Resizer</span>
               </div>
@@ -330,7 +330,7 @@ export default function ThumbImpressionResizerPage() {
                 </h4>
                 <p className="text-xs text-gray-600 leading-relaxed">
                   Need to format all 4 documents for your banking registration? Check out our dedicated{' '}
-                  <Link href="/exams/ibps-bank-photo-signature-resizer" className="text-[#414FA8] font-bold underline">
+                  <Link prefetch={false} href="/exams/ibps-bank-photo-signature-resizer" className="text-[#414FA8] font-bold underline">
                     IBPS &amp; SBI 4-in-1 Bank Exam Resizer
                   </Link>{' '}
                   for Passport Photo, Signature, Thumb Impression, and Handwritten Declaration.
@@ -349,6 +349,7 @@ export default function ThumbImpressionResizerPage() {
                   if (!tool) return null;
                   return (
                     <Link
+                      prefetch={false}
                       key={slug}
                       href={`/tools/${slug}`}
                       className="group p-3 rounded-[4px] border border-gray-200 hover:border-[#414FA8] hover:bg-[#EEF1FB]/30 transition-all flex flex-col justify-between"

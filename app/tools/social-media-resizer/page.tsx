@@ -36,7 +36,7 @@ export default function SocialMediaResizerPage() {
               <React.Fragment key={idx}>
                 {idx > 0 && <span className="text-gray-400">/</span>}
                 {idx < breadcrumbs.length - 1 ? (
-                  <Link href={crumb.url} className="hover:text-[#414FA8] transition-colors">{crumb.name}</Link>
+                  <Link prefetch={false} href={crumb.url} className="hover:text-[#414FA8] transition-colors">{crumb.name}</Link>
                 ) : (
                   <span className="text-gray-800 font-semibold">{crumb.name}</span>
                 )}

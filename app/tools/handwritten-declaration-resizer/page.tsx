@@ -206,9 +206,9 @@ export default function HandwrittenDeclarationResizerPage() {
 
               {/* Breadcrumb */}
               <div className="mb-4 flex items-center gap-2 text-xs sm:text-sm text-gray-500">
-                <Link href="/" className="hover:text-[#414FA8] transition-colors">Home</Link>
+                <Link prefetch={false} href="/" className="hover:text-[#414FA8] transition-colors">Home</Link>
                 <span>/</span>
-                <Link href="/exams" className="hover:text-[#414FA8] transition-colors">Exam Tools</Link>
+                <Link prefetch={false} href="/exams" className="hover:text-[#414FA8] transition-colors">Exam Tools</Link>
                 <span>/</span>
                 <span className="text-gray-900 font-medium">Handwritten Declaration Resizer</span>
               </div>
@@ -241,6 +241,7 @@ export default function HandwrittenDeclarationResizerPage() {
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <Link
+                  prefetch={false}
                   href="/tools/passport-photo-maker"
                   className="p-2.5 rounded bg-gray-50 hover:bg-[#EEF1FB] hover:border-[#414FA8] border border-gray-200 text-center transition-all group"
                 >
@@ -248,6 +249,7 @@ export default function HandwrittenDeclarationResizerPage() {
                   <span className="text-[10px] text-gray-500">200×230 px • 20–50 KB</span>
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/tools/14kb-photo-size"
                   className="p-2.5 rounded bg-gray-50 hover:bg-[#EEF1FB] hover:border-[#414FA8] border border-gray-200 text-center transition-all group"
                 >
@@ -255,6 +257,7 @@ export default function HandwrittenDeclarationResizerPage() {
                   <span className="text-[10px] text-gray-500">140×60 px • 10–20 KB</span>
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/tools/thumb-impression-resizer"
                   className="p-2.5 rounded bg-gray-50 hover:bg-[#EEF1FB] hover:border-[#414FA8] border border-gray-200 text-center transition-all group"
                 >
@@ -379,6 +382,7 @@ export default function HandwrittenDeclarationResizerPage() {
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {relatedTools.map((t) => (
                   <Link
+                    prefetch={false}
                     key={t.slug}
                     href={t.route || `/tools/${t.slug}`}
                     className="p-3 rounded border border-gray-200 hover:border-[#414FA8] hover:bg-[#EEF1FB]/30 transition-all flex flex-col justify-between group"

@@ -466,6 +466,7 @@ export default function LiveActivityPage() {
               Inspect Sessions
             </button>
             <Link
+              prefetch={false}
               href={`/tools/${dropOffAnalysis.worstTool.tool}`}
               target="_blank"
               className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#0B0F19]/60 border border-amber-500/30 text-amber-200 hover:bg-amber-500/20 transition-colors inline-flex items-center gap-1 whitespace-nowrap"
@@ -561,6 +562,7 @@ export default function LiveActivityPage() {
                     <tr key={item.id} className="hover:bg-white/[0.03] transition-colors">
                       <td className="px-5 py-3">
                         <Link
+                          prefetch={false}
                           href={`/tools/${item.tool}`}
                           target="_blank"
                           className="font-semibold text-white hover:text-[#818CF8] hover:underline transition-colors"

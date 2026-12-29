@@ -47,7 +47,7 @@ export default function StudentCalculatorsPage() {
       <main className="flex-1 w-full max-w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
         {/* Breadcrumb */}
         <nav className="mb-4 text-xs sm:text-sm text-gray-500 font-medium">
-          <Link href="/" className="hover:text-[#414FA8] transition-colors">Home</Link>
+          <Link prefetch={false} href="/" className="hover:text-[#414FA8] transition-colors">Home</Link>
           <span className="mx-2 text-gray-400">/</span>
           <span className="text-gray-900">Student Calculators</span>
         </nav>

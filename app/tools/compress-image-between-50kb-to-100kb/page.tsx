@@ -129,13 +129,13 @@ export default function CompressImageBetween50KbTo100KbPage() {
           </section>
 
           <div className="flex flex-wrap gap-2 text-xs pt-1">
-            <Link href="/tools/compress-image-to-50kb" className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8]">
+            <Link prefetch={false} href="/tools/compress-image-to-50kb" className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8]">
               Exact 50KB <ArrowRight className="h-3 w-3" />
             </Link>
-            <Link href="/tools/compress-image-to-100kb" className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8]">
+            <Link prefetch={false} href="/tools/compress-image-to-100kb" className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8]">
               Exact 100KB <ArrowRight className="h-3 w-3" />
             </Link>
-            <Link href="/tools/compress-image-to-150kb" className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8]">
+            <Link prefetch={false} href="/tools/compress-image-to-150kb" className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white border border-gray-300 font-medium text-gray-700 hover:text-[#414FA8] hover:border-[#414FA8]">
               Exact 150KB <ArrowRight className="h-3 w-3" />
             </Link>
           </div>

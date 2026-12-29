@@ -113,8 +113,8 @@ export default function CgpaToPercentage() {
       <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-6 sm:p-8">
         <h2 className="text-lg font-bold text-gray-900 mb-4">Related Calculators</h2>
         <div className="flex flex-wrap gap-3">
-          <Link href="/sgpa-to-percentage" className="px-4 py-2 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-md text-sm font-medium text-gray-700 transition-colors">SGPA to Percentage</Link>
-          <Link href="/cgpa-calculator" className="px-4 py-2 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-md text-sm font-medium text-gray-700 transition-colors">Calculate CGPA</Link>
+          <Link prefetch={false} href="/sgpa-to-percentage" className="px-4 py-2 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-md text-sm font-medium text-gray-700 transition-colors">SGPA to Percentage</Link>
+          <Link prefetch={false} href="/cgpa-calculator" className="px-4 py-2 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-md text-sm font-medium text-gray-700 transition-colors">Calculate CGPA</Link>
         </div>
       </div>
     </CalculatorLayout>

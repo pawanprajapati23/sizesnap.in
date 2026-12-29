@@ -41,9 +41,9 @@ export default async function LegacyToolRedirectOrExamPage({ params }: Props) {
 
       <main className="flex-1 w-full max-w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
         <nav className="flex items-center gap-1.5 text-xs text-gray-500 mb-4" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">Home</Link>
+          <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">Home</Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
-          <Link href="/exams" className="hover:text-[#414FA8] font-medium transition-colors">Govt Exams</Link>
+          <Link prefetch={false} href="/exams" className="hover:text-[#414FA8] font-medium transition-colors">Govt Exams</Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
           <span className="text-gray-800 font-semibold">{exam.name}</span>
         </nav>

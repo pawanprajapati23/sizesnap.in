@@ -20,6 +20,7 @@ export default function DisclaimerPage() {
       <Navbar />
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8">
         <Link
+          prefetch={false}
           href="/"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-[#414FA8] hover:underline mb-4"
         >
@@ -79,7 +80,7 @@ export default function DisclaimerPage() {
               </h2>
               <p>
                 To keep all tools and guides 100% free with zero watermarks or paywalls, SizeSnap participates in third-party advertising programs, including <strong>Google AdSense</strong>. Advertisements displayed on the site are served automatically by Google and its certified partners and do not constitute an endorsement by SizeSnap. Learn more in our{' '}
-                <Link href="/privacy-policy" className="text-[#414FA8] font-semibold hover:underline">
+                <Link prefetch={false} href="/privacy-policy" className="text-[#414FA8] font-semibold hover:underline">
                   Privacy Policy
                 </Link>
                 .
@@ -97,7 +98,7 @@ export default function DisclaimerPage() {
                   diplomawithbtech@gmail.com
                 </a>{' '}
                 or visit our{' '}
-                <Link href="/contact" className="text-[#414FA8] font-semibold hover:underline">
+                <Link prefetch={false} href="/contact" className="text-[#414FA8] font-semibold hover:underline">
                   Contact Us
                 </Link>{' '}
                 page. We review and update specifications promptly.

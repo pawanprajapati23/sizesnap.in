@@ -46,6 +46,7 @@ export default function NotFound() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
               {TOP_TOOLS.map((tool) => (
                 <Link
+                  prefetch={false}
                   key={tool.slug}
                   href={`/tools/${tool.slug}`}
                   className="p-3 rounded border border-gray-200 bg-[#FAFAFC] hover:border-[#414FA8] hover:bg-[#EEF1FB] transition-colors group flex flex-col justify-between"
@@ -65,6 +66,7 @@ export default function NotFound() {
           {/* Action Buttons */}
           <div className="pt-4 flex flex-wrap items-center justify-center gap-3 border-t border-gray-100">
             <Link
+              prefetch={false}
               href="/"
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#414FA8] hover:bg-[#343f88] text-white text-xs sm:text-sm font-semibold rounded-[4px] shadow-xs transition-colors"
             >

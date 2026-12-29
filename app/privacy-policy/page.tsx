@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
     <div className="min-h-screen flex flex-col bg-[#F5F5F7]">
       <Navbar />
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8">
-        <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-medium text-[#414FA8] hover:underline mb-4">
+        <Link prefetch={false} href="/" className="inline-flex items-center gap-1.5 text-xs font-medium text-[#414FA8] hover:underline mb-4">
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Tools
         </Link>
         <div className="bg-white p-6 sm:p-8 rounded-[4px] border border-gray-200 shadow-xs">
@@ -110,11 +110,11 @@ export default function PrivacyPolicyPage() {
               <h2 className="text-base font-bold text-gray-900 mb-2">7. Third-Party Links &amp; Disclaimer</h2>
               <p>
                 SizeSnap may link to external educational or official examination portals for reference. We are not responsible for the privacy practices of external websites. Please also review our{' '}
-                <Link href="/disclaimer" className="text-[#414FA8] font-semibold hover:underline">
+                <Link prefetch={false} href="/disclaimer" className="text-[#414FA8] font-semibold hover:underline">
                   Disclaimer
                 </Link>{' '}
                 and{' '}
-                <Link href="/terms" className="text-[#414FA8] font-semibold hover:underline">
+                <Link prefetch={false} href="/terms" className="text-[#414FA8] font-semibold hover:underline">
                   Terms of Service
                 </Link>.
               </p>
@@ -128,7 +128,7 @@ export default function PrivacyPolicyPage() {
                   diplomawithbtech@gmail.com
                 </a>{' '}
                 or visit our{' '}
-                <Link href="/contact" className="text-[#414FA8] hover:underline font-semibold">
+                <Link prefetch={false} href="/contact" className="text-[#414FA8] hover:underline font-semibold">
                   Contact Page
                 </Link>.
               </p>

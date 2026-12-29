@@ -184,11 +184,12 @@ export default function PhotoAndSignatureJoinerPage() {
           className="flex items-center gap-1.5 text-xs text-gray-500 mb-4"
           aria-label="Breadcrumb"
         >
-          <Link href="/" className="hover:text-[#414FA8] font-medium transition-colors">
+          <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">
             Home
           </Link>
           <ChevronRight className="h-3 w-3 text-gray-400" />
           <Link
+            prefetch={false}
             href="/#directory"
             className="hover:text-[#414FA8] font-medium transition-colors"
           >
@@ -226,24 +227,28 @@ export default function PhotoAndSignatureJoinerPage() {
               </span>
               <div className="flex flex-wrap gap-2 text-xs">
                 <Link
+                  prefetch={false}
                   href="/tools/add-name-and-date-on-photo"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
                   Name & Date on Photo →
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/tools/passport-photo-maker"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
                   Passport Photo Maker →
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/tools/compress-image-to-50kb"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >
                   Compress to 50KB →
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/exams/ssc-photo-signature-resizer"
                   className="px-3 py-1.5 rounded bg-[#EEF1FB] text-[#414FA8] hover:bg-[#E2E7F8] font-medium border border-[#9AA3C8]/40 transition-colors"
                 >

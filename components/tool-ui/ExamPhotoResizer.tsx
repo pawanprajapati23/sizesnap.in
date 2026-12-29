@@ -863,12 +863,14 @@ export function ExamPhotoResizer({ exam, initialDocId }: ExamPhotoResizerProps) 
                       </button>
                     )}
                     <Link
+                      prefetch={false}
                       href="/tools/id-card-front-back-merger"
                       className="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-gray-300 hover:border-[#414FA8] text-gray-800 hover:text-[#414FA8] text-xs font-semibold rounded-[4px] transition-colors"
                     >
                       <span>Aadhaar/PAN 1-Page Print</span>
                     </Link>
                     <Link
+                      prefetch={false}
                       href="/tools/compress-pdf-140kb"
                       className="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-gray-300 hover:border-[#414FA8] text-gray-800 hover:text-[#414FA8] text-xs font-semibold rounded-[4px] transition-colors"
                     >
@@ -892,6 +894,7 @@ export function ExamPhotoResizer({ exam, initialDocId }: ExamPhotoResizerProps) 
                   <span>100% Private Browser Processing</span>
                 </span>
                 <Link
+                  prefetch={false}
                   href="/tools/cyber-cafe-passport-photo-maker"
                   className="font-semibold text-[#414FA8] hover:underline"
                 >

@@ -833,18 +833,21 @@ export function SignPdfTool() {
             </span>
             <div className="flex flex-wrap gap-2 text-xs">
               <Link
+                prefetch={false}
                 href="/tools/protect-pdf"
                 className="px-2.5 py-1 rounded bg-white border border-gray-200 hover:border-[#414FA8] hover:text-[#414FA8] font-semibold text-gray-700 transition-colors"
               >
                 Lock Signed PDF with Password →
               </Link>
               <Link
+                prefetch={false}
                 href="/tools/compress-pdf"
                 className="px-2.5 py-1 rounded bg-white border border-gray-200 hover:border-[#414FA8] hover:text-[#414FA8] font-semibold text-gray-700 transition-colors"
               >
                 Compress PDF Size in KB →
               </Link>
               <Link
+                prefetch={false}
                 href="/tools/unlock-pdf"
                 className="px-2.5 py-1 rounded bg-white border border-gray-200 hover:border-[#414FA8] hover:text-[#414FA8] font-semibold text-gray-700 transition-colors"
               >

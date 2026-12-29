@@ -161,11 +161,11 @@ export default function ScreenRingLightPage() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           <main className="lg:col-span-3 space-y-8">
             <nav className="flex items-center gap-2 text-xs text-gray-500 font-medium">
-              <Link href="/" className="hover:text-[#414FA8] transition-colors">
+              <Link prefetch={false} href="/" className="hover:text-[#414FA8] transition-colors">
                 Home
               </Link>
               <ChevronRight className="h-3 w-3 text-gray-400" />
-              <Link href="/tools" className="hover:text-[#414FA8] transition-colors">
+              <Link prefetch={false} href="/tools" className="hover:text-[#414FA8] transition-colors">
                 Tools
               </Link>
               <ChevronRight className="h-3 w-3 text-gray-400" />
@@ -244,7 +244,7 @@ export default function ScreenRingLightPage() {
                   </span>
                   <p>1. Place the lit screen directly in front of your face—avoid bright windows behind you.</p>
                   <p>2. Wear eyeglasses? Use <strong>Softbox Glow</strong> or tilt the screen slightly higher to remove ring reflections.</p>
-                  <p>3. Preview how you look on camera first using our <Link href="/tools/webcam-test" className="text-[#414FA8] font-semibold hover:underline">Webcam Test tool</Link>.</p>
+                  <p>3. Preview how you look on camera first using our <Link prefetch={false} href="/tools/webcam-test" className="text-[#414FA8] font-semibold hover:underline">Webcam Test tool</Link>.</p>
                 </div>
 
                 <div className="p-3.5 bg-gray-50 rounded border border-gray-100 space-y-1.5">

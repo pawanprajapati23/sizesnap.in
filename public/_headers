@@ -1,0 +1,27 @@
+# Cloudflare Workers Static Assets cache headers
+# Hashed Next.js build artifacts (safe to cache permanently; filenames change every build)
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Static brand icons
+/logo.png
+  Cache-Control: public, max-age=31536000, immutable
+
+/favicon.png
+  Cache-Control: public, max-age=31536000, immutable
+
+# Unhashed public assets & PDF workers (30 days)
+/pdf.worker.min.js
+  Cache-Control: public, max-age=2592000
+
+/pdf.worker.min.mjs
+  Cache-Control: public, max-age=2592000
+
+/pawan.jpeg
+  Cache-Control: public, max-age=2592000
+
+/upi-qr.jpg
+  Cache-Control: public, max-age=2592000
+
+/assets/*
+  Cache-Control: public, max-age=2592000

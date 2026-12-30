@@ -32,6 +32,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/passport-photo-maker',
+    languages: {
+      'en-IN': 'https://www.sizesnap.in/tools/passport-photo-maker',
+      'hi-IN': 'https://www.sizesnap.in/hi/tools/passport-photo-maker',
+      'x-default': 'https://www.sizesnap.in/tools/passport-photo-maker',
+    },
   },
   openGraph: {
     title: 'Passport Photo Maker Online (3.5 x 4.5 cm) for SSC, UPSC, Govt Exams | SizeSnap',

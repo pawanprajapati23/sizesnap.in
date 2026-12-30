@@ -3,10 +3,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
-import { NAV_MENUS } from '@/data/navigation';
+import { NAV_MENUS, VISA_ISOLATED_NAV_MENUS } from '@/data/navigation';
 
-export function Navbar() {
+export function Navbar({ variant }: { variant?: 'default' | 'visa' }) {
+  const pathname = usePathname();
+  const isVisaMode = variant === 'visa' || Boolean(pathname?.startsWith('/visa'));
+  const activeMenus = isVisaMode ? VISA_ISOLATED_NAV_MENUS : NAV_MENUS;
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -81,10 +86,11 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center space-x-1" aria-label="Main Navigation">
-          {NAV_MENUS.map((menu) => {
+        <nav className="hidden lg:flex items-center space-x-0.5" aria-label="Main Navigation">
+          {activeMenus.map((menu) => {
             const hasSubmenu = Boolean(menu.items && menu.items.length > 0);
             const isOpen = activeDropdown === menu.label;
+            const isFeaturedHub = menu.label === 'Govt Exams' || menu.label === 'Visa & Passport';
 
             if (!hasSubmenu) {
               return (
@@ -92,7 +98,7 @@ export function Navbar() {
                   prefetch={false}
                   key={menu.label}
                   href={menu.href || '#'}
-                  className="px-3.5 py-2 text-[14px] font-medium text-gray-700 hover:text-[#414FA8] hover:bg-gray-50 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-[#414FA8]"
+                  className="px-3 py-2 text-[13.5px] font-medium text-gray-700 hover:text-[#414FA8] hover:bg-gray-50 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#414FA8]"
                 >
                   {menu.label}
                 </Link>
@@ -109,20 +115,19 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={() => toggleDropdown(menu.label)}
-                  className={`flex items-center gap-1.5 px-3 py-2 text-[14px] font-medium rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-[#414FA8] ${
-                    isOpen ? 'bg-[#EEF1FB] text-[#414FA8]' : 'text-gray-700 hover:text-[#414FA8] hover:bg-gray-50'
+                  className={`flex items-center gap-1 px-2.5 py-2 text-[13.5px] font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#414FA8] ${
+                    isOpen
+                      ? 'bg-[#EEF1FB] text-[#414FA8]'
+                      : isFeaturedHub
+                      ? 'text-[#414FA8] font-semibold hover:bg-[#EEF1FB]/70'
+                      : 'text-gray-700 hover:text-[#414FA8] hover:bg-gray-50'
                   }`}
                   aria-expanded={isOpen}
                   aria-haspopup="true"
                 >
                   <span>{menu.label}</span>
-                  {menu.label === 'Govt Exams' && (
-                    <span className="text-[10px] font-bold bg-amber-400 text-amber-950 px-1.5 py-0.5 rounded-sm leading-tight">
-                      NEW
-                    </span>
-                  )}
                   <ChevronDown
-                    className={`h-4 w-4 transition-transform duration-150 ${
+                    className={`h-3.5 w-3.5 transition-transform duration-150 ${
                       isOpen ? 'transform rotate-180 text-[#414FA8]' : 'text-gray-500'
                     }`}
                   />
@@ -134,10 +139,10 @@ export function Navbar() {
                     className="absolute left-0 mt-1 w-64 rounded-xl bg-white py-1.5 shadow-xl border border-gray-200 z-50 animate-in fade-in zoom-in-95 duration-100"
                     role="menu"
                   >
-                    <div className="px-3.5 py-2 border-b border-gray-100 text-[11px] font-semibold text-gray-400 uppercase tracking-wider flex items-center justify-between">
+                    <div className="px-3.5 py-2 border-b border-gray-100 text-[11px] font-semibold text-gray-500 uppercase tracking-wider flex items-center justify-between">
                       <span>{menu.label}</span>
-                      {menu.label === 'Govt Exams' && (
-                        <span className="text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded">
+                      {(menu.label === 'Govt Exams' || menu.label === 'Visa & Passport') && (
+                        <span className="text-[10px] font-semibold text-emerald-700">
                           Official Limits
                         </span>
                       )}
@@ -200,7 +205,7 @@ export function Navbar() {
             </div>
 
             <div className="p-4 space-y-4 flex-1">
-              {NAV_MENUS.map((menu) => (
+              {activeMenus.map((menu) => (
                 <div key={menu.label} className="bg-white rounded-xl border border-gray-200/80 p-3.5 shadow-xs">
                   <div className="font-bold text-xs text-[#414FA8] uppercase tracking-wider mb-2.5 flex items-center justify-between border-b pb-2 border-gray-100">
                     <span>{menu.label}</span>

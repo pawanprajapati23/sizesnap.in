@@ -38,6 +38,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/thumb-impression-resizer',
+    languages: {
+      'en-IN': 'https://www.sizesnap.in/tools/thumb-impression-resizer',
+      'hi-IN': 'https://www.sizesnap.in/hi/tools/thumb-impression-resizer',
+      'x-default': 'https://www.sizesnap.in/tools/thumb-impression-resizer',
+    },
   },
   openGraph: {
     title: 'Thumb Impression Resizer Online Free (Exact 240x240 px, 20KB-50KB) | SizeSnap',

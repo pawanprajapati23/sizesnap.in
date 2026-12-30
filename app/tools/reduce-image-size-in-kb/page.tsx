@@ -44,6 +44,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/reduce-image-size-in-kb',
+    languages: {
+      'en-IN': 'https://www.sizesnap.in/tools/reduce-image-size-in-kb',
+      'hi-IN': 'https://www.sizesnap.in/hi/tools/reduce-image-size-in-kb',
+      'x-default': 'https://www.sizesnap.in/tools/reduce-image-size-in-kb',
+    },
   },
   openGraph: {
     title: 'Reduce Image Size in KB Free — Photo Size KB Decrease Tool | SizeSnap',

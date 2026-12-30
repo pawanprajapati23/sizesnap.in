@@ -14,6 +14,7 @@ interface CategoryHubPageProps {
   breadcrumbs: { name: string; url: string }[];
   category: string; // E.g., 'image', 'pdf', 'Compress', 'Resize', 'exam-tools', 'student-tools'
   customSlugs?: string[];
+  topSlot?: React.ReactNode;
   editorialContent?: React.ReactNode;
 }
 
@@ -23,6 +24,7 @@ export function CategoryHubPage({
   breadcrumbs,
   category,
   customSlugs,
+  topSlot,
   editorialContent
 }: CategoryHubPageProps) {
 
@@ -96,6 +98,8 @@ export function CategoryHubPage({
                   {description}
                 </p>
               </div>
+
+              {topSlot}
 
               <div className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs">
                  <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">

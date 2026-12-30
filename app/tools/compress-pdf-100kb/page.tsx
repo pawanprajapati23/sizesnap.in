@@ -38,6 +38,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/compress-pdf-100kb',
+    languages: {
+      'en-IN': 'https://www.sizesnap.in/tools/compress-pdf-100kb',
+      'hi-IN': 'https://www.sizesnap.in/hi/tools/compress-pdf-100kb',
+      'x-default': 'https://www.sizesnap.in/tools/compress-pdf-100kb',
+    },
   },
   openGraph: {
     title: 'Compress PDF to 100KB Online Free - 100 KB PDF Converter & Resizer | SizeSnap',

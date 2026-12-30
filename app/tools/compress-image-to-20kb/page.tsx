@@ -20,6 +20,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/compress-image-to-20kb',
+    languages: {
+      'en-IN': 'https://www.sizesnap.in/tools/compress-image-to-20kb',
+      'hi-IN': 'https://www.sizesnap.in/hi/tools/compress-image-to-20kb',
+      'x-default': 'https://www.sizesnap.in/tools/compress-image-to-20kb',
+    },
   },
   openGraph: {
     title: 'Compress Image to 20KB Online Free (20KB Photo Size) | SizeSnap',

@@ -117,7 +117,9 @@ export const SYSTEM_ROUTES = new Set([
   'terms',
   'tools',
   's',
+  'hi',
   'exams',
+  'visa',
   'guides',
   'blog',
   'compress-image',
@@ -185,10 +187,8 @@ export function getSeoRedirect(pathname: string): string | null {
     return null;
   }
 
-  // Handle /hi/ localized URLs, /$, /&
-  if (cleanPath.startsWith('/hi/')) {
-    cleanPath = cleanPath.replace('/hi', '');
-  } else if (cleanPath === '/hi' || cleanPath === '/$' || cleanPath === '/&') {
+  // Handle legacy /$ and /& noise URLs
+  if (cleanPath === '/$' || cleanPath === '/&') {
     return '/';
   }
 

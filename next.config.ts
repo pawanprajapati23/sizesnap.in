@@ -48,6 +48,7 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react', 'motion'],
     cpus: 1,
+    memoryBasedWorkersCount: true,
   },
   transpilePackages: ['motion'],
   async redirects() {
@@ -70,6 +71,16 @@ const nextConfig: NextConfig = {
       {
         source: '/developer-tools',
         destination: '/device-tools',
+        permanent: true,
+      },
+      {
+        source: '/calculator-tools',
+        destination: '/finance-calculators',
+        permanent: true,
+      },
+      {
+        source: '/social-media-tools',
+        destination: '/tools/social-media-resizer',
         permanent: true,
       },
       {
@@ -184,11 +195,6 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/&',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/hi',
         destination: '/',
         permanent: true,
       },

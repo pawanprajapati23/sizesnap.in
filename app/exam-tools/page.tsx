@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { CategoryHubPage } from '@/components/templates/CategoryHubPage';
+import { CyberCafePresetBar } from '@/components/CyberCafePresetBar';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -36,7 +37,19 @@ export default function ExamToolsPage() {
         </ul>
       </section>
 
-      <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+        <Link prefetch={false} href="/tools/photo-compliance-checker" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
+          <strong className="block text-gray-900 mb-1">Exam Photo Compliance Checker →</strong>
+          <span className="text-gray-600">Test format, KB bounds, white background &amp; framing before portal upload.</span>
+        </Link>
+        <Link prefetch={false} href="/tools/upsc-triple-signature-maker" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
+          <strong className="block text-gray-900 mb-1">UPSC Triple Signature Maker →</strong>
+          <span className="text-gray-600">Stack 3 clean vertical signatures on white paper (20–100 KB JPG).</span>
+        </Link>
+        <Link prefetch={false} href="/tools/neet-finger-thumb-impression-maker" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
+          <strong className="block text-gray-900 mb-1">NEET Fingers &amp; Thumb Maker →</strong>
+          <span className="text-gray-600">Clean or join Left &amp; Right hand impressions (10–200 KB JPG).</span>
+        </Link>
         <Link prefetch={false} href="/exams" className="p-3.5 rounded bg-gray-50 border border-gray-200 hover:border-[#414FA8] transition-colors">
           <strong className="block text-gray-900 mb-1">Browse All Exam Photo Presets →</strong>
           <span className="text-gray-600">Dedicated photo &amp; signature resizers matched to major Indian recruitment boards.</span>
@@ -55,6 +68,7 @@ export default function ExamToolsPage() {
       description="Prepare for your exams effectively with our collection of online tools designed to track deadlines, check eligibility, and format application files."
       breadcrumbs={breadcrumbs}
       category="exam-tools"
+      topSlot={<CyberCafePresetBar locale="en" />}
       editorialContent={editorialContent}
     />
   );

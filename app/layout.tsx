@@ -17,13 +17,11 @@ export const metadata: Metadata = {
   description:
     'Compress photos to exact 10KB, 20KB, 50KB or 140KB PDFs online free. 1-click SSC, UPSC, CUET, Railway & PAN photo/signature resizer with 100% browser privacy.',
   keywords: [
-    'compress image to 20kb',
-    'compress image to 50kb',
-    'reduce image size in kb',
-    'ssc photo and signature resizer',
-    'upsc photo resizer with name and date',
-    'compress pdf to 140kb',
-    'passport photo maker online free',
+    'image compressor',
+    'photo resizer',
+    'passport photo maker',
+    'pdf compressor',
+    '300 dpi converter',
     'sizesnap',
   ],
   robots: {
@@ -105,12 +103,12 @@ export default function RootLayout({
           height: 269,
         },
         description:
-          'India-focused privacy-first online toolkit for exact-KB photo compression, government exam photo & signature resizing, and PDF optimization.',
+          'Privacy-first browser-based image compression, passport and document photo resizing, and PDF utility toolkit.',
         contactPoint: {
           '@type': 'ContactPoint',
           contactType: 'customer support',
           url: 'https://www.sizesnap.in/contact',
-          availableLanguage: ['English', 'Hindi'],
+          availableLanguage: ['English'],
         },
       },
       {
@@ -118,8 +116,8 @@ export default function RootLayout({
         '@id': 'https://www.sizesnap.in/#website',
         url: 'https://www.sizesnap.in/',
         name: 'SizeSnap',
-        alternateName: ['SizeSnap.in', 'Size Snap', 'SizeSnap India'],
-        description: 'Free Online Exact-KB Image Compressor, Govt Exam Photo Resizer & PDF Tools',
+        alternateName: ['SizeSnap.in', 'Size Snap'],
+        description: 'Free Online Image Compressor, Document Photo Resizer & PDF Toolkit',
         publisher: {
           '@id': 'https://www.sizesnap.in/#organization',
         },
@@ -130,83 +128,6 @@ export default function RootLayout({
             urlTemplate: 'https://www.sizesnap.in/?q={search_term_string}',
           },
           'query-input': 'required name=search_term_string',
-        },
-      },
-      {
-        '@type': 'ItemList',
-        '@id': 'https://www.sizesnap.in/#sitelinks',
-        name: 'SizeSnap Core Tools & Hubs',
-        itemListElement: [
-          {
-            '@type': 'SiteNavigationElement',
-            position: 1,
-            name: 'Compress Image to 20KB',
-            url: 'https://www.sizesnap.in/tools/compress-image-to-20kb',
-          },
-          {
-            '@type': 'SiteNavigationElement',
-            position: 2,
-            name: 'Compress Image to 50KB',
-            url: 'https://www.sizesnap.in/tools/compress-image-to-50kb',
-          },
-          {
-            '@type': 'SiteNavigationElement',
-            position: 3,
-            name: 'Compress PDF to 140KB',
-            url: 'https://www.sizesnap.in/tools/compress-pdf-140kb',
-          },
-          {
-            '@type': 'SiteNavigationElement',
-            position: 4,
-            name: 'SSC Photo & Signature Resizer',
-            url: 'https://www.sizesnap.in/exams/ssc-photo-signature-resizer',
-          },
-          {
-            '@type': 'SiteNavigationElement',
-            position: 5,
-            name: 'UPSC OTR Photo Resizer',
-            url: 'https://www.sizesnap.in/exams/upsc-photo-signature-resizer',
-          },
-          {
-            '@type': 'SiteNavigationElement',
-            position: 6,
-            name: 'Passport Photo Maker',
-            url: 'https://www.sizesnap.in/tools/passport-photo-maker',
-          },
-          {
-            '@type': 'SiteNavigationElement',
-            position: 7,
-            name: 'Govt Exam Tools Hub',
-            url: 'https://www.sizesnap.in/exams',
-          },
-          {
-            '@type': 'SiteNavigationElement',
-            position: 8,
-            name: 'Hindi & English Exam Guides',
-            url: 'https://www.sizesnap.in/guides',
-          },
-          {
-            '@type': 'SiteNavigationElement',
-            position: 9,
-            name: 'SizeSnap Exam Blog',
-            url: 'https://www.sizesnap.in/blog',
-          },
-        ],
-      },
-      {
-        '@type': 'WebApplication',
-        name: 'SizeSnap Image, Exam Photo & PDF Toolkit',
-        url: 'https://www.sizesnap.in/',
-        applicationCategory: 'UtilitiesApplication',
-        operatingSystem: 'All',
-        browserRequirements: 'Requires JavaScript. Requires HTML5.',
-        publisher: {
-          '@id': 'https://www.sizesnap.in/#organization',
-        },
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'INR',
         },
       },
     ],

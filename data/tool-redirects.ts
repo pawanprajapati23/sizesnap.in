@@ -250,4 +250,13 @@ export const TOOL_REDIRECT_MAP: Record<string, string> = {
   'image-compression': '/tools/compress-image',
   'png-image-to-jpg': '/tools/png-to-jpg',
   'png-jpeg-jpg': '/tools/png-to-jpg',
+  // Exam rejection-killer tool aliases
+  'triple-signature-maker': '/tools/upsc-triple-signature-maker',
+  'upsc-triple-signature': '/tools/upsc-triple-signature-maker',
+  'upsc-signature-3-times': '/tools/upsc-triple-signature-maker',
+  'exam-photo-checker': '/tools/photo-compliance-checker',
+  'upsc-photo-validator': '/tools/photo-compliance-checker',
+  'ssc-photo-validator': '/tools/photo-compliance-checker',
+  'neet-finger-impression': '/tools/neet-finger-thumb-impression-maker',
+  'neet-thumb-impression': '/tools/neet-finger-thumb-impression-maker',
 };

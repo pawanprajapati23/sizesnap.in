@@ -25,6 +25,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/id-card-front-back-merger',
+    languages: {
+      'en-IN': 'https://www.sizesnap.in/tools/id-card-front-back-merger',
+      'hi-IN': 'https://www.sizesnap.in/hi/tools/id-card-front-back-merger',
+      'x-default': 'https://www.sizesnap.in/tools/id-card-front-back-merger',
+    },
   },
   openGraph: {
     title: 'ID Card A4 Print Maker & Front-Back Merger (300 DPI) | SizeSnap',

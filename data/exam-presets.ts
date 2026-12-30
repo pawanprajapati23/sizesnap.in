@@ -15,6 +15,29 @@ export interface ExamDocumentSpec {
   instructions: string[];
 }
 
+export type ExamCategoryId =
+  | 'central'
+  | 'defence-police'
+  | 'bank-railway'
+  | 'teaching-medical-ug'
+  | 'state-psc'
+  | 'govt-id';
+
+export interface ExamCategoryInfo {
+  id: ExamCategoryId | 'all';
+  label: string;
+}
+
+export const EXAM_CATEGORIES: ExamCategoryInfo[] = [
+  { id: 'all', label: 'All Exams' },
+  { id: 'central', label: 'SSC & UPSC' },
+  { id: 'defence-police', label: 'Police & Defence' },
+  { id: 'bank-railway', label: 'Bank, Post & Railway' },
+  { id: 'teaching-medical-ug', label: 'Medical, Teaching & Entrance' },
+  { id: 'state-psc', label: 'State PSC & CET' },
+  { id: 'govt-id', label: 'PAN, Voter ID & Portals' },
+];
+
 export interface ExamPreset {
   id: string;
   slug: string;
@@ -22,6 +45,7 @@ export interface ExamPreset {
   shortTitle: string;
   authority: string;
   badge: string;
+  category?: ExamCategoryId;
   metaTitle: string;
   metaDescription: string;
   summary: string;
@@ -29,6 +53,49 @@ export interface ExamPreset {
   documents: ExamDocumentSpec[];
   generalGuidelines: string[];
   faqs: { q: string; a: string }[];
+}
+
+const EXAM_CATEGORY_MAP: Record<string, ExamCategoryId> = {
+  ssc: 'central',
+  upsc: 'central',
+  'delhi-police': 'defence-police',
+  'up-police': 'defence-police',
+  agniveer: 'defence-police',
+  afcat: 'defence-police',
+  'nda-cds': 'defence-police',
+  'indian-coast-guard': 'defence-police',
+  'ibps-bank': 'bank-railway',
+  'rrb-railway': 'bank-railway',
+  'india-post-gds': 'bank-railway',
+  'epfo-nsp': 'govt-id',
+  'rbi-lic': 'bank-railway',
+  'neet-jee': 'teaching-medical-ug',
+  'ctet-kvs': 'teaching-medical-ug',
+  'gate-jam': 'teaching-medical-ug',
+  cuet: 'teaching-medical-ug',
+  'ugc-net': 'teaching-medical-ug',
+  'cat-mba': 'teaching-medical-ug',
+  'clat-law': 'teaching-medical-ug',
+  'mht-cet': 'teaching-medical-ug',
+  'aiims-norcet': 'teaching-medical-ug',
+  dsssb: 'state-psc',
+  'bihar-bpsc': 'state-psc',
+  'rajasthan-rsmssb': 'state-psc',
+  'mpesb-vyapam': 'state-psc',
+  'upsssc-pet': 'state-psc',
+  mpsc: 'state-psc',
+  tnpsc: 'state-psc',
+  'kerala-psc': 'state-psc',
+  'hssc-cet': 'state-psc',
+  'wbpsc-wbp': 'state-psc',
+  'pan-card-nsdl': 'govt-id',
+  'sarathi-dl': 'govt-id',
+  'passport-visa': 'govt-id',
+  'voter-id-nvsp': 'govt-id',
+};
+
+export function getExamCategory(exam: ExamPreset): ExamCategoryId {
+  return exam.category || EXAM_CATEGORY_MAP[exam.id] || 'central';
 }
 
 export const EXAM_PRESETS: ExamPreset[] = [
@@ -2357,6 +2424,449 @@ export const EXAM_PRESETS: ExamPreset[] = [
       {
         q: 'What works for West Bengal Police (WBP / WBPRB) forms?',
         a: 'WBP Police Constable, SI, and Jail Warder portals accept white-background JPG photos and signatures strictly between 10 KB and 50 KB.',
+      },
+    ],
+  },
+  {
+    id: 'dsssb',
+    slug: 'dsssb-photo-signature-resizer',
+    name: 'DSSSB Postcard Photo (480×672), Signature & Thumb Resizer',
+    shortTitle: 'DSSSB (OARS Delhi)',
+    authority: 'Delhi Subordinate Services Selection Board (dsssbonline.nic.in)',
+    badge: 'Postcard 480×672',
+    category: 'state-psc',
+    metaTitle: 'DSSSB Photo (480×672 px, 50-300KB), Sign & Thumb Resizer | SizeSnap',
+    metaDescription:
+      'Free DSSSB OARS postcard photo resizer (480×672 px, 5×7 inch, 50-300KB) plus signature (140×110 px, 10-40KB) and left/right thumb impression maker online.',
+    summary:
+      'DSSSB OARS requires a unique 5×7 inch (480×672 px, 50–300 KB) postcard upper-half photograph alongside 140×110 px (max 40 KB) signature and left/right thumb impressions.',
+    popularFor: [
+      'DSSSB TGT / PGT / PRT Teacher',
+      'DSSSB LDC / Stenographer / Patwari',
+      'DSSSB Nursing Officer & Pharmacist',
+      'DSSSB MTS & Jail Warder',
+    ],
+    documents: [
+      {
+        id: 'photo',
+        title: 'Postcard Photo (480×672, 50-300 KB)',
+        minKb: 50,
+        maxKb: 300,
+        recommendedKb: 120,
+        widthPx: 480,
+        heightPx: 672,
+        aspectRatioLabel: '480 × 672 px (5 × 7 inch Postcard)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Plain white or light background showing upper half body, both ears & shoulders',
+        instructions: [
+          'Must be a postcard-size portrait (480 × 672 px) showing face, both ears, and shoulders clearly.',
+          'Keep file size strictly between 50 KB and 300 KB in JPEG format (96+ DPI).',
+        ],
+      },
+      {
+        id: 'signature',
+        title: 'DSSSB Signature (140×110, 10-40 KB)',
+        minKb: 10,
+        maxKb: 40,
+        recommendedKb: 22,
+        widthPx: 140,
+        heightPx: 110,
+        aspectRatioLabel: '140 × 110 px (Max 40 KB JPG)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Plain white paper, black or blue pen (no capital/block letters)',
+        instructions: [
+          'Sign cleanly on unruled white paper; avoid signing in ALL CAPS.',
+          'Output JPEG matches 140 × 110 px under 40 KB for OARS.',
+        ],
+      },
+      {
+        id: 'thumb',
+        title: 'Left / Right Thumb (140×110, 10-40 KB)',
+        minKb: 10,
+        maxKb: 40,
+        recommendedKb: 22,
+        widthPx: 140,
+        heightPx: 110,
+        aspectRatioLabel: '140 × 110 px (Max 40 KB JPG)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Clear blue or black stamp pad ink impression on clean white paper',
+        instructions: [
+          'Avoid smudging ridges so biometric ridges stay readable inside 140 × 110 px.',
+          'Upload separate files for Left Thumb (LTI) and Right Thumb (RTI) on OARS.',
+        ],
+      },
+    ],
+    generalGuidelines: [
+      'DSSSB OARS strictly checks minimum width/height pixels — avoid manually cropping in phone gallery after resizing.',
+      'Re-use the exact same postcard photo during document verification.',
+    ],
+    faqs: [
+      {
+        q: 'What is the DSSSB Postcard Photo pixel size and KB limit?',
+        a: 'DSSSB OARS specifies a 5 × 7 inch postcard photo at 480 pixels wide × 672 pixels tall, saved as a JPG between 50 KB and 300 KB.',
+      },
+      {
+        q: 'What size are DSSSB signature and thumb impressions?',
+        a: 'Both signature and Left/Right thumb impressions must be JPG files up to 40 KB with compact 140 × 110 / 110 × 140 px dimensions.',
+      },
+    ],
+  },
+  {
+    id: 'mht-cet',
+    slug: 'mahacet-mht-cet-photo-signature-resizer',
+    name: 'MHT-CET / MAH-CET Photo & Signature Resizer',
+    shortTitle: 'MHT-CET / MAH-CET',
+    authority: 'State Common Entrance Test Cell, Maharashtra (cetcell.mahacet.org)',
+    badge: 'CET Cell MH',
+    category: 'teaching-medical-ug',
+    metaTitle: 'MHT-CET & MAH-CET Photo (15-200KB) & Signature (4-30KB) Resizer | SizeSnap',
+    metaDescription:
+      'Free online MHT-CET & MAH-CET (Engineering, Pharmacy, MBA, MCA, LLB, B.Ed) photo (200×230 px) and signature (140×60 px) resizer for cetcell.mahacet.org.',
+    summary:
+      'Prepare crisp, portal-compliant passport photos (200×230 px, 15–50 KB safe window) and signatures (140×60 px, 4–30 KB) for Maharashtra Engineering, Pharmacy, MBA/MMS, MCA, and Law CET portals.',
+    popularFor: [
+      'MHT-CET (PCM / PCB Engineering & Pharmacy)',
+      'MAH-MBA / MMS CET',
+      'MAH-MCA & LLB (3/5 Year) CET',
+      'MAH-B.Ed / Nursing CET & CAP Rounds',
+    ],
+    documents: [
+      {
+        id: 'photo',
+        title: 'CET Passport Photo (15-50 KB)',
+        minKb: 15,
+        maxKb: 100,
+        recommendedKb: 38,
+        widthPx: 200,
+        heightPx: 230,
+        widthCm: 3.5,
+        heightCm: 4.5,
+        aspectRatioLabel: '200 × 230 px (3.5 × 4.5 cm JPG)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Plain white or very light background without shadows',
+        instructions: [
+          'Recent color passport photo with both ears and eyes clearly visible (no dark glasses).',
+          'Keeping photo around 30–45 KB satisfies both 15–50 KB and up-to-200 KB CET portal builds.',
+        ],
+      },
+      {
+        id: 'signature',
+        title: 'CET Candidate Signature (4-30 KB)',
+        minKb: 4,
+        maxKb: 30,
+        recommendedKb: 16,
+        widthPx: 140,
+        heightPx: 60,
+        aspectRatioLabel: '140 × 60 px (4–30 KB JPG)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Plain white paper, black or dark blue pen (running hand)',
+        instructions: [
+          'Do not sign in all-caps block letters; crop neatly around the ink.',
+          'Output JPG is safely within 4 KB – 30 KB.',
+        ],
+      },
+    ],
+    generalGuidelines: [
+      'Save clear high-res PDF copies of marksheets and caste/validity certificates under 500 KB for CAP counselling.',
+      'Check cetcell.mahacet.org live preview before locking your CET form.',
+    ],
+    faqs: [
+      {
+        q: 'What are the photo and signature limits for MHT-CET & MAH-CET?',
+        a: 'Standard Maharashtra CET Cell forms use a 200 × 230 px passport photo (safe 15–50 KB JPG, though newer CAP forms allow up to 200 KB) and a 140 × 60 px signature (4–30 KB JPG).',
+      },
+      {
+        q: 'Can I use this for MAH-MBA CET and MAH-LLB CET too?',
+        a: 'Yes! All State CET Cell Maharashtra portals share the same underlying document upload validator.',
+      },
+    ],
+  },
+  {
+    id: 'aiims-norcet',
+    slug: 'aiims-norcet-photo-signature-resizer',
+    name: 'AIIMS NORCET / INI-CET Photo, Signature & Thumb Resizer',
+    shortTitle: 'AIIMS NORCET / INI-CET',
+    authority: 'All India Institute of Medical Sciences (aiimsexams.ac.in)',
+    badge: 'PAAR Portal Specs',
+    category: 'teaching-medical-ug',
+    metaTitle: 'AIIMS NORCET Photo (50-100KB), Signature & Thumb (10-50KB) Resizer | SizeSnap',
+    metaDescription:
+      'Free AIIMS NORCET, INI-CET & Nursing Officer PAAR portal resizer. Exact 50-100KB white-background photo plus 10-50KB signature and left thumb impression online.',
+    summary:
+      'AIIMS PAAR registration (NORCET, INI-CET, B.Sc Nursing, CRE) rejects photos below 50 KB or with dark walls. Resize Photo (50–100 KB), Signature (10–50 KB), and Left Thumb (10–50 KB) accurately.',
+    popularFor: [
+      'AIIMS NORCET Nursing Officer',
+      'AIIMS INI-CET PG Medical',
+      'AIIMS CRE & B.Sc Nursing',
+      'AIIMS Paramedical Entrance',
+    ],
+    documents: [
+      {
+        id: 'photo',
+        title: 'AIIMS Passport Photo (50-100 KB)',
+        minKb: 50,
+        maxKb: 100,
+        recommendedKb: 75,
+        widthPx: 350,
+        heightPx: 450,
+        widthCm: 3.5,
+        heightCm: 4.5,
+        aspectRatioLabel: '3.5 × 4.5 cm (350 × 450 px, 50–100 KB)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Strictly plain bright white background (use AI White BG button if needed)',
+        instructions: [
+          'Face must cover roughly 75–80% of the frame with both ears clearly visible and zero glare on spectacles.',
+          'Output stays safely between 50 KB and 100 KB (minimum 50 KB enforced by PAAR).',
+        ],
+      },
+      {
+        id: 'signature',
+        title: 'AIIMS Signature (10-50 KB)',
+        minKb: 10,
+        maxKb: 50,
+        recommendedKb: 28,
+        widthPx: 280,
+        heightPx: 120,
+        widthCm: 3.5,
+        heightCm: 1.5,
+        aspectRatioLabel: '280 × 120 px (10–50 KB JPG)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Black ink ballpoint/gel pen on clean unruled white paper',
+        instructions: [
+          'Draw a 3.5×1.5 cm box or sign cleanly without capital-letter block signatures.',
+          'Maintains sharp contrast strictly within 10 KB – 50 KB.',
+        ],
+      },
+      {
+        id: 'thumb',
+        title: 'Left Thumb Impression (10-50 KB)',
+        minKb: 10,
+        maxKb: 50,
+        recommendedKb: 28,
+        widthPx: 240,
+        heightPx: 240,
+        aspectRatioLabel: '240 × 240 px (3×3 cm, 10–50 KB)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Clear blue or black ink pad impression on plain white paper',
+        instructions: [
+          'Press left thumb gently without sliding so lines are sharp, not dark ink blobs.',
+          'Fits neatly inside 240 × 240 px and 10 KB – 50 KB.',
+        ],
+      },
+    ],
+    generalGuidelines: [
+      'AIIMS PAAR portal checks white-background uniformity automatically during basic registration.',
+      'Ensure signature and thumb files are not blurry or sideways before locking Basic Registration.',
+    ],
+    faqs: [
+      {
+        q: 'Why does AIIMS NORCET reject photos under 50 KB?',
+        a: 'AIIMS PAAR enforces a strict minimum threshold of 50 KB (50–100 KB range) for passport photos. SizeSnap targets 75 KB by default so your image never fails the minimum KB check.',
+      },
+      {
+        q: 'Is black or blue ink required for AIIMS NORCET thumb impression and signature?',
+        a: 'Signature should strictly be in black ink on white paper; Left Thumb Impression (LTI) is accepted in clear blue or black stamp pad ink between 10 KB and 50 KB.',
+      },
+    ],
+  },
+  {
+    id: 'rbi-lic',
+    slug: 'rbi-grade-b-lic-aao-photo-signature-resizer',
+    name: 'RBI Grade B, NABARD & LIC AAO 4-in-1 Photo, Sign, Thumb & Declaration Resizer',
+    shortTitle: 'RBI Grade B / NABARD / LIC AAO',
+    authority: 'RBI / NABARD / LIC / Insurance Recruitment Portals',
+    badge: '4-Document Suite',
+    category: 'bank-railway',
+    metaTitle: 'RBI Grade B, NABARD & LIC AAO Photo, Sign, Thumb & Declaration Resizer | SizeSnap',
+    metaDescription:
+      'Complete 4-in-1 resizer for RBI Grade B, RBI Assistant, NABARD Grade A & LIC AAO/ADO. Exact 20-50KB photo, 10-20KB sign, 20-50KB thumb & 50-100KB handwritten declaration.',
+    summary:
+      'RBI Grade B, RBI Assistant, NABARD Grade A, and LIC AAO/ADO portals all follow the strict 4-file IBPS upload specification: Photo, Black-Ink Signature, Left Thumb Impression, and Handwritten Declaration.',
+    popularFor: [
+      'RBI Grade B & RBI Assistant',
+      'LIC AAO / ADO / Assistant',
+      'NABARD Grade A & B',
+      'NIACL / UIIC / OICL AO',
+    ],
+    documents: [
+      {
+        id: 'photo',
+        title: 'Passport Photo (20-50 KB)',
+        minKb: 20,
+        maxKb: 50,
+        recommendedKb: 35,
+        widthPx: 200,
+        heightPx: 230,
+        aspectRatioLabel: '200 × 230 px (20–50 KB JPG)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Light-colored or plain white background',
+        instructions: [
+          'Must be 200 × 230 px JPG cleanly compressed between 20 KB and 50 KB.',
+          'Avoid red-eye, flash reflections on spectacles, or shadows.',
+        ],
+      },
+      {
+        id: 'signature',
+        title: 'Black-Ink Signature (10-20 KB)',
+        minKb: 10,
+        maxKb: 20,
+        recommendedKb: 15,
+        widthPx: 140,
+        heightPx: 60,
+        aspectRatioLabel: '140 × 60 px (10–20 KB JPG)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Plain white paper, strictly BLACK ink pen',
+        instructions: [
+          'Signature in CAPITAL/BLOCK letters is rejected on RBI & LIC portals.',
+          'Exact 140 × 60 px JPG between 10 KB and 20 KB.',
+        ],
+      },
+      {
+        id: 'thumb',
+        title: 'Left Thumb Impression (20-50 KB)',
+        minKb: 20,
+        maxKb: 50,
+        recommendedKb: 35,
+        widthPx: 240,
+        heightPx: 240,
+        aspectRatioLabel: '240 × 240 px (20–50 KB JPG)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'White paper with black or blue ink pad',
+        instructions: [
+          'Clean left thumb imprint without smudges (use Right Thumb only if left thumb is missing).',
+          'Exact 240 × 240 px JPG locked between 20 KB and 50 KB.',
+        ],
+      },
+      {
+        id: 'declaration',
+        title: 'Handwritten Declaration (50-100 KB)',
+        minKb: 50,
+        maxKb: 100,
+        recommendedKb: 72,
+        widthPx: 800,
+        heightPx: 400,
+        aspectRatioLabel: '800 × 400 px (50–100 KB JPG)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Plain white paper, black ink in candidate own handwriting (English)',
+        instructions: [
+          'Write the exact notification declaration text in English running hand (not all capitals).',
+          'Sized to 800 × 400 px (50–100 KB) so every word stays crisp and readable.',
+        ],
+      },
+    ],
+    generalGuidelines: [
+      'Do not interchange Left Thumb Impression and Handwritten Declaration upload slots during RBI/LIC submission.',
+      'Check live preview after upload to verify declaration text can be zoomed cleanly.',
+    ],
+    faqs: [
+      {
+        q: 'What are the 4 document sizes for RBI Grade B and LIC AAO?',
+        a: 'Photo: 200×230 px (20–50 KB), Signature: 140×60 px (10–20 KB), Left Thumb Impression: 240×240 px (20–50 KB), and Handwritten Declaration: 800×400 px (50–100 KB) in JPEG format.',
+      },
+      {
+        q: 'Must the RBI / LIC handwritten declaration be in black ink?',
+        a: 'Yes — black ink on crisp white unruled paper in your own English handwriting (no ALL CAPS) ensures instant portal and invigilator acceptance.',
+      },
+    ],
+  },
+  {
+    id: 'indian-coast-guard',
+    slug: 'indian-coast-guard-photo-signature-resizer',
+    name: 'Indian Coast Guard (Navik GD/DB & Yantrik) Photo, Sign & Thumb Resizer',
+    shortTitle: 'Indian Coast Guard (ICG)',
+    authority: 'Join Indian Coast Guard C-DAC (joinindiancoastguard.cdac.in)',
+    badge: 'ICG Navik / Yantrik',
+    category: 'defence-police',
+    metaTitle: 'Indian Coast Guard Photo (Slate DOP), Signature & Thumb Resizer | SizeSnap',
+    metaDescription:
+      'Free Indian Coast Guard Navik GD, DB & Yantrik photo (10-100KB, Name & Date DOP), signature (10-50KB) and left thumb impression resizer for joinindiancoastguard.cdac.in.',
+    summary:
+      'Resize Passport Photo (with optional Name & Date strip), Running Signature, and Left Thumb Impression to exact Indian Coast Guard C-DAC portal KB limits (10–100 KB JPG) in seconds.',
+    popularFor: [
+      'ICG Navik (GD) General Duty',
+      'ICG Navik (DB) Domestic Branch',
+      'ICG Yantrik (Mechanical/Electrical)',
+      'Coast Guard Assistant Commandant (CGCAT)',
+    ],
+    documents: [
+      {
+        id: 'photo',
+        title: 'ICG Passport Photo (10-100 KB)',
+        minKb: 10,
+        maxKb: 100,
+        recommendedKb: 45,
+        widthPx: 350,
+        heightPx: 450,
+        widthCm: 3.5,
+        heightCm: 4.5,
+        aspectRatioLabel: '350 × 450 px (10–100 KB JPG)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Light/white background (or holding black slate with Name & DOP in white chalk)',
+        instructions: [
+          'Check current ICG C-DAC cycle: hold a black slate in front of chest with Name & Date, or use clean passport format as specified.',
+          'Output 350 × 450 px JPG stays safely around 45 KB (valid for both 10–50 KB and 10–100 KB windows).',
+        ],
+      },
+      {
+        id: 'signature',
+        title: 'ICG Signature (10-50 KB)',
+        minKb: 10,
+        maxKb: 50,
+        recommendedKb: 25,
+        widthPx: 276,
+        heightPx: 118,
+        aspectRatioLabel: '276 × 118 px (10–50 KB JPG)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Plain white paper with black or dark blue pen',
+        instructions: [
+          'Sign in running hand (no block capitals) on clean unruled white paper.',
+          'Compact 276 × 118 px JPEG compressed smoothly inside 10–50 KB.',
+        ],
+      },
+      {
+        id: 'thumb',
+        title: 'Left Thumb Impression (10-50 KB)',
+        minKb: 10,
+        maxKb: 50,
+        recommendedKb: 25,
+        widthPx: 240,
+        heightPx: 240,
+        aspectRatioLabel: '240 × 240 px (10–50 KB JPG)',
+        allowedFormats: ['image/jpeg', 'image/jpg'],
+        requiresNameDate: false,
+        backgroundRequirement: 'Blue or black stamp pad ink impression on clean white paper',
+        instructions: [
+          'Ensure thumb ridges are crisp and not smudged.',
+          'Output 240 × 240 px JPG sits safely inside 10–50 KB.',
+        ],
+      },
+    ],
+    generalGuidelines: [
+      'C-DAC portals require clean JPEG files without PNG extensions renamed manually.',
+      'For 10th Marksheet, Aadhaar Card & Domicile PDF/JPG uploads (50–150 KB), use SizeSnap Compress Image 100KB tool.',
+    ],
+    faqs: [
+      {
+        q: 'Does Indian Coast Guard require a slate photo with Name and Date?',
+        a: 'Historically ICG CGEPT notifications ask candidates to hold a black slate with their full name and Date of Photograph (DOP) written in white chalk. Always verify your active C-DAC notification instructions.',
+      },
+      {
+        q: 'What is the safe file size range for Indian Coast Guard photo, signature, and thumb?',
+        a: 'Keeping your photo around 40–50 KB and signature/thumb around 20–30 KB in JPEG format satisfies both 10–50 KB and 10–100 KB ICG C-DAC limits.',
       },
     ],
   },

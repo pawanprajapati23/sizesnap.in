@@ -23,6 +23,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/unlock-pdf',
+    languages: {
+      'en-IN': 'https://www.sizesnap.in/tools/unlock-pdf',
+      'hi-IN': 'https://www.sizesnap.in/hi/tools/unlock-pdf',
+      'x-default': 'https://www.sizesnap.in/tools/unlock-pdf',
+    },
   },
   openGraph: {
     title: 'Unlock PDF Online Free — Remove Aadhaar & Bank PDF Password | SizeSnap',

@@ -27,6 +27,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/add-name-and-date-on-photo',
+    languages: {
+      'en-IN': 'https://www.sizesnap.in/tools/add-name-and-date-on-photo',
+      'hi-IN': 'https://www.sizesnap.in/hi/tools/add-name-and-date-on-photo',
+      'x-default': 'https://www.sizesnap.in/tools/add-name-and-date-on-photo',
+    },
   },
   openGraph: {
     title: 'Add Name and Date on Photo Online Free - DOP Photo Maker | SizeSnap',

@@ -273,6 +273,91 @@ const HINDI_EXAM_GUIDES_MAP: Record<string, HindiGuideData> = {
     proTipText:
       'PAN Card form me Aadhaar PDF upload karne ke liye humara Compress PDF to 200KB tool use karein.',
   },
+  'dsssb-photo-signature-resizer': {
+    heading: 'DSSSB OARS Postcard Photo (480×672 px), Signature & Thumb Size Guide (Hindi)',
+    intro:
+      'DSSSB (Delhi TGT, PGT, PRT, LDC, Nursing Officer) ke OARS portal par normal passport photo nahi balki 5×7 inch Postcard photo (480×672 px) aur 40KB ke andar signature/thumb maange jate hain:',
+    photoTitle: '1. DSSSB Postcard Photo Size (480 × 672 px, 50KB - 300KB)',
+    photoRules: [
+      'Dimension strictly 480 × 672 pixels (5×7 inch upper-half portrait) hona chahiye.',
+      'File size 50KB se 300KB ke beech (recommended 120KB) aur plain white background rakhein.',
+    ],
+    signTitle: '2. Signature & Left/Right Thumb (140 × 110 px, <40KB)',
+    signRules: [
+      'Signature aur LTI/RTI dono 40KB se kam (140 × 110 px JPG) me upload karne hote hain.',
+      'Upar tool me "Full Fit (No Crop)" aur "Ink Boost" on karke clean paper print paayein.',
+    ],
+    proTipTitle: 'Postcard Photo Me Kandhe Aur Kaan Dikhna Zaroori Hai',
+    proTipText:
+      'DSSSB guidelines ke anusar upar aadha shareer (dono kaan aur shoulders) saaf dikhna chahiye. SizeSnap ek click me 480×672 px PNG/JPG ko exact KB me set kar deta hai.',
+  },
+  'mahacet-mht-cet-photo-signature-resizer': {
+    heading: 'MHT-CET / MAH-CET Photo & Signature Size Rules (Maharashtra CET Cell Guide)',
+    intro:
+      'Maharashtra State CET Cell (Engineering, Pharmacy, MBA, MCA, LLB CET) portals par clean passport photo (200×230 px) aur running signature (140×60 px) bina edge katega upload hona zaroori hai:',
+    photoTitle: '1. MHT-CET Photo Specs (200 × 230 px, 15KB - 50KB Safe)',
+    photoRules: [
+      'Plain white/light background wali latest color passport photo use karein.',
+      '35KB–45KB ka size purane aur naye dono CAP portal builds par smoothly upload hota hai.',
+    ],
+    signTitle: '2. MHT-CET Signature Specs (140 × 60 px, 4KB - 30KB)',
+    signRules: [
+      'Safed paper par Black ya Dark Blue ink se running hand me sign karein (CAPITAL letters na likhein).',
+    ],
+    proTipTitle: 'Mobile Photo Ko Bina Crop Kiye Exact CET Box Me Kaise Fit Karein?',
+    proTipText:
+      'Signature tab me SizeSnap default "Full Fit (No Crop)" use karta hai taaki aapke signature ka koi bhi akshar side se na kate.',
+  },
+  'aiims-norcet-photo-signature-resizer': {
+    heading: 'AIIMS NORCET / INI-CET PAAR Photo (50-100KB), Sign & Thumb Size Guide',
+    intro:
+      'AIIMS PAAR portal (NORCET Nursing Officer, INI-CET, B.Sc Nursing, CRE) par minimum 50KB photo limit aur pure white background rule sabse strict hota hai:',
+    photoTitle: '1. AIIMS PAAR Photo Rule (50KB - 100KB, White Background)',
+    photoRules: [
+      'Dhyan dein: AIIMS portal 50KB se choti photo turant reject kar deta hai—SizeSnap default 75KB output deta hai.',
+      '75%–80% face coverage aur bina glare/shadow wala plain white background rakhein.',
+    ],
+    signTitle: '2. AIIMS Signature & Left Thumb (10KB - 50KB)',
+    signRules: [
+      'Signature black ink pen se safed paper par aur Left Thumb Impression (LTI) saaf blue/black ink pad se banayein.',
+    ],
+    proTipTitle: 'AI White Background Se Basic Registration Rejection Hatayein',
+    proTipText:
+      'Agar aapki photo ghar ki wall ke piche hai toh upar "Make Background White (AI 1-Click)" dabakar turant studio-grade white background banayein.',
+  },
+  'rbi-grade-b-lic-aao-photo-signature-resizer': {
+    heading: 'RBI Grade B, NABARD & LIC AAO 4-in-1 Photo, Sign, Thumb & Declaration Guide',
+    intro:
+      'RBI Grade B, RBI Assistant, NABARD Grade A aur LIC AAO forms me IBPS pattern par 4 alag JPEG files (Photo, Black-Ink Sign, Left Thumb, Handwritten Declaration) lagti hain:',
+    photoTitle: '1. Photo (200×230, 20-50KB) & Left Thumb (240×240, 20-50KB)',
+    photoRules: [
+      'Photo 20KB se 50KB ke beech aur Left Thumb Impression (240×240 px) 20KB se 50KB me upload karein.',
+    ],
+    signTitle: '2. Black-Ink Sign (10-20KB) & Handwritten Declaration (50-100KB)',
+    signRules: [
+      'Signature (140×60 px) aur English Handwritten Declaration (800×400 px) dono safed paper par BLACK PEN se likhein.',
+    ],
+    proTipTitle: 'Charo Files Ek Sath 1 Minute Me Banayein',
+    proTipText:
+      'Upar diye gaye 4 tabs par bari-bari click karke Photo, Sign, Thumb aur Declaration download karein—har file portal limit ke andar lock hogi.',
+  },
+  'indian-coast-guard-photo-signature-resizer': {
+    heading: 'Indian Coast Guard (Navik GD/DB & Yantrik) Photo, Sign & Thumb Size Guide',
+    intro:
+      'Join Indian Coast Guard C-DAC portal (joinindiancoastguard.cdac.in) par passport photo (aksar black slate par Name & Date sahit), running signature aur Left Thumb Impression maanga jata hai:',
+    photoTitle: '1. ICG Photo Rules (10KB - 100KB, Optional Slate DOP)',
+    photoRules: [
+      'Notification ke anusar agar slate photo mandatory ho toh black slate par white chalk se apna Name & DOP likhkar photo khinchein, ya Name & Date (DOP) toggle ka upyog karein.',
+      'Recommended 45KB target size 10–50 KB aur 10–100 KB dono C-DAC portals par pass hota hai.',
+    ],
+    signTitle: '2. ICG Signature (276×118 px) & Left Thumb (240×240 px)',
+    signRules: [
+      'Dono files 10KB se 50KB ke beech clean JPEG format me upload karein.',
+    ],
+    proTipTitle: '10th Marksheet aur Aadhaar Proof Size Kam Karein',
+    proTipText:
+      'Marksheet aur ID proof (50–150 KB) ke liye niche diye "Compress Marksheet PDF" ya Image 100KB Compressor ka upyog karein.',
+  },
 };
 
 export function HindiExamGuide({ slug }: { slug: string }) {

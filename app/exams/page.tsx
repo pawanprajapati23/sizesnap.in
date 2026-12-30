@@ -3,30 +3,32 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { ExamsHubDirectory } from '@/components/ExamsHubDirectory';
 import { EXAM_PRESETS } from '@/data/exam-presets';
 import {
-  FileCheck,
   ChevronRight,
-  ShieldCheck,
-  Zap,
   ArrowRight,
   Sparkles,
   HelpCircle,
   Award,
-  Layers,
+  CheckCircle2,
+  ShieldCheck,
+  FileSignature,
+  Fingerprint,
+  Languages,
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Govt Exam Photo & Signature Resizer (SSC, UPSC, MPSC, TNPSC, AFCAT) | SizeSnap',
+  title: 'Indian Govt Exam Photo & Signature Resizer Hub (36+ Official Presets) | SizeSnap',
   description:
-    'Free 1-click photo & signature resizer for SSC, UPSC, NDA/CDS, AFCAT, MPSC, TNPSC, UPSSSC PET, UGC NET, CAT, CLAT, CUET, Police, Railway, Bank, PAN & Voter ID Form 6.',
+    'Free 1-click photo & signature resizer for SSC, UPSC, DSSSB, AIIMS NORCET, MHT-CET, RBI Grade B, Coast Guard, Police, Railway, Bank, PAN & Voter ID. 100% browser private.',
   alternates: {
     canonical: 'https://www.sizesnap.in/exams',
   },
   openGraph: {
     title: 'Govt Exam Photo & Signature Resizer Hub (2026–27) | SizeSnap',
     description:
-      'Official presets for SSC, UPSC, NDA/CDS, AFCAT, MPSC, TNPSC, UPSSSC PET, UGC NET, CAT, CLAT, CUET, Police, Bank, PAN & Voter ID Form 6. 100% free & private.',
+      'Official presets for 36+ Indian exams including SSC, UPSC, DSSSB, NORCET, MHT-CET, RBI, IBPS, RRB, NDA/CDS, Police, PAN & Voter ID Form 6.',
     url: 'https://www.sizesnap.in/exams',
     siteName: 'SizeSnap',
     type: 'website',
@@ -35,9 +37,36 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Govt Exam Photo & Signature Resizer Hub (2026–27) | SizeSnap',
     description:
-      '1-click presets for SSC, UPSC, NDA/CDS, AFCAT, MPSC, TNPSC, UPSSSC PET, Railway, PAN & Voter ID Form 6.',
+      '1-click presets for SSC, UPSC, DSSSB, AIIMS NORCET, MHT-CET, RBI, Railway, Police, PAN & Voter ID Form 6.',
   },
 };
+
+const SPECIALIZED_EXAM_TOOLS = [
+  {
+    title: 'Exam Photo Compliance Checker',
+    description: 'Check aspect ratio, KB limit, brightness & white background before portal upload.',
+    href: '/tools/photo-compliance-checker',
+    icon: 'shield' as const,
+  },
+  {
+    title: 'UPSC Triple Signature Maker',
+    description: 'Stitch 3 identical signatures vertically into a single UPSC IAS/NDA/CDS column.',
+    href: '/tools/upsc-triple-signature-maker',
+    icon: 'signature' as const,
+  },
+  {
+    title: 'NEET Fingers & Thumb Sheet',
+    description: 'Combine Left & Right 10-finger impressions cleanly for NTA NEET UG forms.',
+    href: '/tools/neet-finger-thumb-impression-maker',
+    icon: 'thumb' as const,
+  },
+  {
+    title: 'Hindi Exam Tools Hub (/hi)',
+    description: 'हिंदी में फोटो (20KB/50KB), सिग्नेचर, DOP नाम-तारीख और PDF साइज कम करें।',
+    href: '/hi',
+    icon: 'hindi' as const,
+  },
+];
 
 export default function ExamsHubPage() {
   const jsonLd = {
@@ -48,7 +77,7 @@ export default function ExamsHubPage() {
         name: 'Indian Govt Exam Photo & Signature Resizer Hub',
         url: 'https://www.sizesnap.in/exams',
         description:
-          'Official 2026–27 dimension and KB presets for SSC, UPSC, NDA/CDS, AFCAT, MPSC, TNPSC, UPSSSC PET, UGC NET, CAT, CLAT, CUET, Agniveer, Railway RRB, Police, IBPS, PAN, Voter ID Form 6, and Sarathi Parivahan portals.',
+          'Official 2026–27 dimension and KB presets for 36+ Indian recruitment & entrance portals including SSC, UPSC, DSSSB, AIIMS NORCET, MHT-CET, RBI Grade B, Coast Guard, Railway RRB, Police, IBPS, PAN, and Voter ID.',
         mainEntity: {
           '@type': 'ItemList',
           itemListElement: EXAM_PRESETS.map((exam, idx) => ({
@@ -71,18 +100,34 @@ export default function ExamsHubPage() {
         mainEntity: [
           {
             '@type': 'Question',
-            name: 'Can I resize my signature on mobile phone?',
+            name: 'Can I resize my signature on a mobile phone without losing clarity?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes! SizeSnap runs 100% locally in your mobile browser. Take a photo of your signature with your phone camera, upload it here, and our tool auto-crops and compresses it to the exact 10KB-20KB limit.',
+              text: 'Yes! SizeSnap runs 100% locally in your mobile browser. Upload a clear picture of your black/blue ink signature and our tool fits it inside the exact pixel box (such as 140×60 px or 280×120 px) and locks it between 10KB and 20KB without clipping edges.',
             },
           },
           {
             '@type': 'Question',
-            name: 'How does SizeSnap add Name & Date of Photo (DOP)?',
+            name: 'How does SizeSnap add Name & Date of Photo (DOP) for UPSC, SSC, and Coast Guard?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Our tool draws a crisp white bar across the bottom of your photograph and writes your full name and date in bold black uppercase text, meeting official UPSC OTR, NEET, and State Commission norms.',
+              text: 'Enable the Name & Date (DOP) toggle inside any exam photo resizer to automatically render a clean white bottom strip with your uppercase name and capture date, satisfying UPSC OTR, Kerala PSC, MPESB, and NTA norms.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Does DSSSB or NEET require a 4×6 or 5×7 postcard photograph?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. NEET UG requires a 4×6 inch (1200×1800 px) postcard photo alongside a 3.5×4.5 cm passport photo, while DSSSB OARS requires a 5×7 inch (480×672 px, 50–300 KB) postcard upper-half portrait. Both have dedicated pre-configured tabs on SizeSnap.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Are my Aadhaar, signature, or passport photos uploaded to a server?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Never. Every image crop, white-background removal, DOP stamp, and JPEG KB compression executes strictly in your browser canvas memory. Your documents never leave your device.',
             },
           },
         ],
@@ -98,7 +143,7 @@ export default function ExamsHubPage() {
       />
       <Navbar />
 
-      <main className="flex-1 w-full max-w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+      <main className="flex-1 w-full max-w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-7">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 text-xs text-gray-500" aria-label="Breadcrumb">
           <Link prefetch={false} href="/" className="hover:text-[#414FA8] font-medium transition-colors">
@@ -109,143 +154,101 @@ export default function ExamsHubPage() {
         </nav>
 
         {/* Hero Header */}
-        <div className="bg-white p-6 sm:p-8 rounded-[4px] border border-gray-200 shadow-xs relative overflow-hidden">
-          <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#EEF1FB] text-[#414FA8] text-xs font-bold uppercase tracking-wider">
-              <Award className="h-3.5 w-3.5" />
-              <span>Official Recruitment Specifications 2026–27</span>
+        <section className="bg-white p-6 sm:p-8 rounded-[4px] border border-gray-200 shadow-xs space-y-4">
+          <div className="max-w-3xl space-y-2.5">
+            <div className="flex items-center gap-1.5 text-[#414FA8] text-xs font-bold uppercase tracking-wider">
+              <Award className="h-4 w-4 shrink-0" />
+              <span>Official Recruitment &amp; Entrance Specifications 2026–27</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#333333] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#333333] tracking-tight text-balance">
               Indian Govt Exam Photo &amp; Signature Resizer Hub
             </h1>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              Every month, thousands of SSC, UPSC, and State Police job application forms get rejected due to incorrect photo dimensions, blurry signatures, or missing Date of Photo (DOP). SizeSnap provides 1-click official presets guaranteed to pass online portal validation.
+              Every cycle, thousands of SSC, UPSC, DSSSB, State Police, and Medical entrance applications get rejected for wrong pixel dimensions, cropped signatures, or missing Date of Photo (DOP). Pick your exam board below for 1-click portal-compliant JPEG output.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-gray-100 text-xs text-gray-600">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-gray-100 text-xs text-gray-700">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-              <span>Zero Rejection Guarantee</span>
+              <span>{EXAM_PRESETS.length} Pre-Configured Exam Boards</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-              <span>Name &amp; Date (DOP) Stamp Generator</span>
+              <span>Name &amp; Date (DOP) + AI White Background</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-              <span>100% In-Browser Privacy</span>
+              <span>100% Private Browser Processing</span>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* 1-Click Multi-Document Exam Kit Banner */}
-        <div className="bg-gradient-to-r from-[#1E293B] via-[#0F172A] to-[#1E293B] text-white p-6 sm:p-7 rounded-[4px] border border-slate-700 shadow-md relative overflow-hidden">
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <section className="bg-gradient-to-r from-[#1E293B] via-[#0F172A] to-[#1E293B] text-white p-6 sm:p-7 rounded-[4px] border border-slate-700 shadow-sm">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 text-xs font-semibold border border-blue-400/30">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>New Multi-Document Suite</span>
+              <div className="flex items-center gap-1.5 text-blue-300 text-xs font-semibold">
+                <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                <span>Multi-Document Suite · Ideal for Cyber Cafes &amp; Batch Forms</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
                 1-Click Multi-Document Exam Application Kit
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Resize your <strong>Photo, Signature, and Left Thumb Impression</strong> together in a single window. No need to visit separate pages. Official portal dimensions with individual 1-click downloads.
+                Resize your <strong>Photo, Signature, and Left Thumb Impression</strong> together in one workspace without switching pages. Official dimensions with instant individual downloads.
               </p>
             </div>
             <div className="flex-shrink-0">
               <Link
                 prefetch={false}
                 href="/exams/exam-application-kit"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-[4px] bg-[#414FA8] hover:bg-[#34408A] text-white text-xs sm:text-sm font-bold shadow-lg transition-all"
+                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-3 rounded-[4px] bg-[#414FA8] hover:bg-[#34408A] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
               >
                 <span>Open Multi-Document Kit</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Exam Cards Grid */}
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-              <Layers className="h-5 w-5 text-[#414FA8]" /> Select Your Target Examination
-            </h2>
-            <span className="text-xs text-gray-500 font-medium">
-              {EXAM_PRESETS.length} Official Presets Available
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {EXAM_PRESETS.map((exam) => (
-              <div
-                key={exam.id}
-                className="bg-white rounded-[4px] border border-gray-200 hover:border-[#414FA8] hover:shadow-md transition-all flex flex-col justify-between group p-5"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#EEF1FB] text-[#414FA8]">
-                      {exam.badge}
-                    </span>
-                    <span className="text-[10px] text-gray-400 font-mono">
-                      {exam.documents.length} Formats
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="text-base font-bold text-gray-900 group-hover:text-[#414FA8] transition-colors">
-                      {exam.name}
-                    </h3>
-                    <p className="text-xs text-gray-500 mt-0.5 font-medium">
-                      {exam.authority}
-                    </p>
-                  </div>
-
-                  <p className="text-xs text-gray-600 leading-normal line-clamp-2">
-                    {exam.summary}
-                  </p>
-
-                  {/* Documents Summary Chips */}
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {exam.documents.map((doc) => (
-                      <span
-                        key={doc.id}
-                        className="text-[10px] bg-gray-50 border border-gray-200 text-gray-700 px-2 py-0.5 rounded font-mono"
-                      >
-                        {doc.title}: {doc.minKb}-{doc.maxKb}KB
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Popular For */}
-                  <div className="text-[11px] text-gray-500 pt-2 border-t border-gray-100">
-                    <span className="font-semibold text-gray-700">Covers:</span>{' '}
-                    {exam.popularFor.join(', ')}
-                  </div>
+        {/* Specialized Companion Exam Utilities */}
+        <section aria-label="Specialized Exam Utilities" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {SPECIALIZED_EXAM_TOOLS.map((tool) => (
+            <Link
+              key={tool.href}
+              prefetch={false}
+              href={tool.href}
+              className="bg-white p-4 rounded-[4px] border border-gray-200 hover:border-[#414FA8] hover:shadow-sm transition-all flex flex-col justify-between gap-2 group"
+            >
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#414FA8]">
+                  {tool.icon === 'shield' && <ShieldCheck className="h-4 w-4 shrink-0" />}
+                  {tool.icon === 'signature' && <FileSignature className="h-4 w-4 shrink-0" />}
+                  {tool.icon === 'thumb' && <Fingerprint className="h-4 w-4 shrink-0" />}
+                  {tool.icon === 'hindi' && <Languages className="h-4 w-4 shrink-0" />}
+                  <span className="group-hover:underline text-gray-900 group-hover:text-[#414FA8]">
+                    {tool.title}
+                  </span>
                 </div>
-
-                <div className="pt-4 mt-4 border-t border-gray-100">
-                  <Link
-                    prefetch={false}
-                    href={`/exams/${exam.slug}`}
-                    className="w-full inline-flex items-center justify-center gap-2 py-2 px-4 bg-[#414FA8] group-hover:bg-[#343f88] text-white text-xs font-semibold rounded-[4px] shadow-xs transition-colors"
-                  >
-                    <span>Open {exam.shortTitle} Resizer</span>
-                    <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
-                  </Link>
-                </div>
+                <p className="text-[11px] text-gray-600 leading-relaxed">{tool.description}</p>
               </div>
-            ))}
-          </div>
-        </div>
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#414FA8]">
+                <span>Open Tool</span>
+                <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
+              </span>
+            </Link>
+          ))}
+        </section>
 
-        {/* Official Dimension Reference Table */}
-        <div className="bg-white p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">
+        {/* Interactive Exam Search, Category Filter & Cards */}
+        <ExamsHubDirectory />
+
+        {/* Official Dimension Reference Table (Full SSR for SEO & Quick Comparison) */}
+        <section className="bg-white p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h2 className="text-base sm:text-lg font-bold text-gray-900">
-              Quick Reference: India Govt Exam &amp; ID Portal Photo &amp; Signature Specs (2026)
+              Quick Reference: India Govt Exam &amp; ID Portal Photo &amp; Signature Specs (2026–27)
             </h2>
             <Link
               prefetch={false}
@@ -306,53 +309,51 @@ export default function ExamsHubPage() {
               </tbody>
             </table>
           </div>
-        </div>
+        </section>
 
         {/* Common FAQs */}
-        <div className="bg-white p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">
+        <section className="bg-white p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4">
           <h2 className="text-base sm:text-lg font-bold text-gray-900 flex items-center gap-2">
             <HelpCircle className="h-5 w-5 text-[#414FA8]" /> Frequently Asked Questions
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div className="p-3 bg-gray-50 rounded border border-gray-100 space-y-1">
-              <h3 className="font-bold text-gray-800">
-                Can I resize my signature on mobile phone?
+            <div className="p-3.5 bg-gray-50 rounded border border-gray-100 space-y-1">
+              <h3 className="font-bold text-gray-900">
+                Can I resize my signature on a mobile phone without losing clarity?
               </h3>
-              <p className="text-gray-600">
-                Yes! SizeSnap runs 100% locally in your mobile browser. Simply take a photo of your signature with your phone camera, upload it here, and our tool auto-crops and compresses it to the exact 10KB-20KB limit.
+              <p className="text-gray-600 leading-relaxed">
+                Yes! SizeSnap runs 100% locally in your mobile browser. Upload a clear photo of your black or blue ink signature and our tool fits it neatly inside the exact pixel dimensions (such as 140×60 px or 280×120 px) at 10–20 KB without cutting off edges.
               </p>
             </div>
-            <div className="p-3 bg-gray-50 rounded border border-gray-100 space-y-1">
-              <h3 className="font-bold text-gray-800">
+            <div className="p-3.5 bg-gray-50 rounded border border-gray-100 space-y-1">
+              <h3 className="font-bold text-gray-900">
                 How does SizeSnap add Name &amp; Date of Photo (DOP)?
               </h3>
-              <p className="text-gray-600">
-                Our tool draws a crisp white bar across the bottom 20% of your photograph and writes your full name and date in bold black uppercase text, meeting official UPSC OTR and State Commission norms.
+              <p className="text-gray-600 leading-relaxed">
+                Our tool draws a crisp white bar across the bottom of your photograph and writes your full name and capture date in bold uppercase text, meeting official UPSC OTR, Kerala PSC, MPESB, and State Commission norms.
+              </p>
+            </div>
+            <div className="p-3.5 bg-gray-50 rounded border border-gray-100 space-y-1">
+              <h3 className="font-bold text-gray-900">
+                Does DSSSB or NEET require a 4×6 or 5×7 postcard photograph?
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Yes. NEET UG requires a 4×6 inch (1200×1800 px) postcard photo alongside a 3.5×4.5 cm passport photo, while DSSSB OARS requires a 5×7 inch (480×672 px, 50–300 KB) postcard upper-half portrait. Both have pre-configured tabs here.
+              </p>
+            </div>
+            <div className="p-3.5 bg-gray-50 rounded border border-gray-100 space-y-1">
+              <h3 className="font-bold text-gray-900">
+                Are my Aadhaar, signature, or passport photos uploaded to a server?
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Never. Every image crop, white-background conversion, DOP stamp, and JPEG compression executes strictly inside your browser memory. Zero files ever leave your phone or PC.
               </p>
             </div>
           </div>
-        </div>
+        </section>
       </main>
 
       <Footer />
     </div>
-  );
-}
-
-function CheckCircle2({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className || 'h-4 w-4'}
-    >
-      <circle cx="12" cy="12" r="10" />
-      <path d="m9 12 2 2 4-4" />
-    </svg>
   );
 }

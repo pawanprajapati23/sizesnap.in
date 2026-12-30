@@ -45,6 +45,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/compress-pdf-140kb',
+    languages: {
+      'en-IN': 'https://www.sizesnap.in/tools/compress-pdf-140kb',
+      'hi-IN': 'https://www.sizesnap.in/hi/tools/compress-pdf-140kb',
+      'x-default': 'https://www.sizesnap.in/tools/compress-pdf-140kb',
+    },
   },
   openGraph: {
     title: 'Compress PDF to 140KB Online Free - 140 KB PDF Converter & Resizer | SizeSnap',

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { EXAM_PRESETS, getExamBySlug } from '@/data/exam-presets';
+import { EXAM_PRESETS, getExamBySlug, getExamCategory } from '@/data/exam-presets';
 import { ExamPhotoResizer } from '@/components/tool-ui/ExamPhotoResizer';
 import {
   ChevronRight,
@@ -57,6 +57,11 @@ const EXAM_OFFICIAL_SOURCES: Record<string, { label: string; url: string }> = {
   'kerala-psc': { label: 'thulasi.psc.kerala.gov.in', url: 'https://thulasi.psc.kerala.gov.in/' },
   'hssc-cet': { label: 'hssc.gov.in', url: 'https://hssc.gov.in/' },
   'wbpsc-wbp': { label: 'psc.wb.gov.in', url: 'https://psc.wb.gov.in/' },
+  dsssb: { label: 'dsssbonline.nic.in', url: 'https://dsssbonline.nic.in/' },
+  'mht-cet': { label: 'cetcell.mahacet.org', url: 'https://cetcell.mahacet.org/' },
+  'aiims-norcet': { label: 'aiimsexams.ac.in', url: 'https://www.aiimsexams.ac.in/' },
+  'rbi-lic': { label: 'opportunities.rbi.org.in', url: 'https://opportunities.rbi.org.in/' },
+  'indian-coast-guard': { label: 'joinindiancoastguard.cdac.in', url: 'https://joinindiancoastguard.cdac.in/' },
 };
 
 const EXAM_BLOG_GUIDES: Record<string, { title: string; href: string }> = {
@@ -183,6 +188,26 @@ const EXAM_BLOG_GUIDES: Record<string, { title: string; href: string }> = {
   'wbpsc-wbp': {
     title: 'WBPSC & WB Police 2027: 138×177 Photo & Signature Guide',
     href: '/blog/wbpsc-wbp-police-photo-signature-size-guidelines-2027',
+  },
+  dsssb: {
+    title: 'Photo & Signature Size 10KB–40KB Without Blur Guide',
+    href: '/guides/signature-size-10kb-to-20kb-kaise-banaye',
+  },
+  'mht-cet': {
+    title: 'Mobile Se Photo Ka Size 20KB–50KB Kaise Kare Guide',
+    href: '/guides/photo-ka-size-20kb-kaise-kare-mobile-se',
+  },
+  'aiims-norcet': {
+    title: 'AIIMS PAAR Photo & Signature Compliance Rules',
+    href: '/guides/photo-ka-size-20kb-kaise-kare-mobile-se',
+  },
+  'rbi-lic': {
+    title: 'IBPS, RBI & LIC Upload: Photo, Signature, Thumb & Declaration',
+    href: '/blog/ibps-sbi-photo-signature-thumb-declaration-guidelines',
+  },
+  'indian-coast-guard': {
+    title: 'Photo Par Naam Aur Date (DOP) Kaise Likhe Guide',
+    href: '/guides/ssc-upsc-photo-par-naam-aur-date-kaise-likhe',
   },
 };
 
@@ -322,7 +347,14 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
     ],
   };
 
-  const otherExams = EXAM_PRESETS.filter((e) => e.slug !== exam.slug);
+  const currentCat = getExamCategory(exam);
+  const sameCategory = EXAM_PRESETS.filter(
+    (e) => e.slug !== exam.slug && getExamCategory(e) === currentCat
+  );
+  const popularFallback = EXAM_PRESETS.filter(
+    (e) => e.slug !== exam.slug && getExamCategory(e) !== currentCat
+  );
+  const sidebarExams = [...sameCategory, ...popularFallback].slice(0, 10);
   const officialSource = EXAM_OFFICIAL_SOURCES[exam.id];
 
   return (
@@ -474,7 +506,7 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
           <aside className="w-full lg:col-span-4 xl:col-span-3 space-y-4">
             {/* Quick Actions Card */}
             <div className="bg-white p-4 rounded-[4px] border border-gray-200 shadow-xs space-y-3">
-              <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider text-[#414FA8]">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#414FA8]">
                 Recruitment Board
               </h3>
               <p className="text-xs text-gray-600">
@@ -482,13 +514,9 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
               </p>
               <div className="pt-2 border-t border-gray-100 text-xs text-gray-600 space-y-1.5">
                 <div className="font-semibold text-gray-800">Popular Post Categories:</div>
-                <div className="flex flex-wrap gap-1">
-                  {exam.popularFor.map((item, i) => (
-                    <span key={i} className="text-[10px] bg-gray-100 text-gray-700 px-2 py-0.5 rounded">
-                      {item}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-[11px] text-gray-600 leading-relaxed">
+                  {exam.popularFor.join(' · ')}
+                </p>
               </div>
             </div>
 
@@ -497,7 +525,7 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
               <div className="bg-[#EEF1FB] p-4 rounded-[4px] border border-[#414FA8]/20 space-y-2">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[#414FA8]">
                   <BookOpen className="h-4 w-4" />
-                  <span>Official Guide & Instructions</span>
+                  <span>Official Guide &amp; Instructions</span>
                 </div>
                 <p className="text-[11px] text-gray-600 leading-relaxed">
                   Read our full breakdown of notification rules, Name &amp; Date guidelines, and rejection fixes.
@@ -508,29 +536,84 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
                   className="inline-flex items-center gap-1 text-xs font-bold text-[#414FA8] hover:underline"
                 >
                   <span>{EXAM_BLOG_GUIDES[exam.id].title}</span>
-                  <ArrowRight className="h-3 w-3" />
+                  <ArrowRight className="h-3 w-3 shrink-0" />
                 </Link>
               </div>
             )}
 
-            {/* Other Exams Links */}
+            {/* Contextual Specialized Utilities */}
+            <div className="bg-white p-4 rounded-[4px] border border-gray-200 shadow-xs space-y-2.5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#414FA8]">
+                Companion Exam Utilities
+              </h3>
+              <div className="space-y-1.5">
+                {(exam.id === 'upsc' || exam.id === 'nda-cds') && (
+                  <Link
+                    prefetch={false}
+                    href="/tools/upsc-triple-signature-maker"
+                    className="p-2 rounded bg-[#EEF1FB] hover:bg-[#e1e6f8] text-xs font-semibold text-[#414FA8] flex items-center justify-between transition-colors group"
+                  >
+                    <span>UPSC Triple Signature Maker</span>
+                    <ArrowRight className="h-3 w-3 shrink-0" />
+                  </Link>
+                )}
+                {(exam.id === 'neet-jee' || exam.id === 'aiims-norcet') && (
+                  <Link
+                    prefetch={false}
+                    href="/tools/neet-finger-thumb-impression-maker"
+                    className="p-2 rounded bg-[#EEF1FB] hover:bg-[#e1e6f8] text-xs font-semibold text-[#414FA8] flex items-center justify-between transition-colors group"
+                  >
+                    <span>NEET Fingers &amp; Thumb Sheet</span>
+                    <ArrowRight className="h-3 w-3 shrink-0" />
+                  </Link>
+                )}
+                {(exam.id === 'ibps-bank' || exam.id === 'rbi-lic') && (
+                  <Link
+                    prefetch={false}
+                    href="/tools/handwritten-declaration-resizer"
+                    className="p-2 rounded bg-[#EEF1FB] hover:bg-[#e1e6f8] text-xs font-semibold text-[#414FA8] flex items-center justify-between transition-colors group"
+                  >
+                    <span>Handwritten Declaration Resizer</span>
+                    <ArrowRight className="h-3 w-3 shrink-0" />
+                  </Link>
+                )}
+                <Link
+                  prefetch={false}
+                  href="/tools/photo-compliance-checker"
+                  className="p-2 rounded bg-gray-50 hover:bg-[#EEF1FB] hover:text-[#414FA8] text-xs font-medium text-gray-700 flex items-center justify-between transition-colors group"
+                >
+                  <span>Exam Photo Compliance Checker</span>
+                  <ArrowRight className="h-3 w-3 text-gray-400 group-hover:text-[#414FA8] transition-colors" />
+                </Link>
+                <Link
+                  prefetch={false}
+                  href="/hi"
+                  className="p-2 rounded bg-gray-50 hover:bg-[#EEF1FB] hover:text-[#414FA8] text-xs font-medium text-gray-700 flex items-center justify-between transition-colors group"
+                >
+                  <span>हिंदी में एग्जाम टूल्स (Hindi Hub)</span>
+                  <ArrowRight className="h-3 w-3 text-gray-400 group-hover:text-[#414FA8] transition-colors" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Related Exams Links (Capped cleanly at 10) */}
             <div className="bg-white p-4 rounded-[4px] border border-gray-200 shadow-xs space-y-3">
               <h3 className="text-xs font-bold text-gray-900 flex items-center justify-between">
-                <span>Other Govt Exam Resizers</span>
-                <Link prefetch={false} href="/exams" className="text-[10px] text-[#414FA8] font-normal hover:underline">
-                  View All
+                <span>Related Exam Resizers</span>
+                <Link prefetch={false} href="/exams" className="text-[11px] text-[#414FA8] font-semibold hover:underline">
+                  All {EXAM_PRESETS.length} →
                 </Link>
               </h3>
               <div className="space-y-1.5">
-                {otherExams.map((other) => (
+                {sidebarExams.map((other) => (
                   <Link
                     prefetch={false}
                     key={other.id}
                     href={`/exams/${other.slug}`}
                     className="p-2 rounded bg-gray-50 hover:bg-[#EEF1FB] hover:text-[#414FA8] text-xs font-medium text-gray-700 flex items-center justify-between transition-colors group"
                   >
-                    <span>{other.shortTitle}</span>
-                    <ArrowRight className="h-3 w-3 text-gray-400 group-hover:text-[#414FA8] transition-colors" />
+                    <span className="truncate pr-2">{other.shortTitle}</span>
+                    <ArrowRight className="h-3 w-3 text-gray-400 group-hover:text-[#414FA8] transition-colors shrink-0" />
                   </Link>
                 ))}
               </div>
@@ -538,7 +621,7 @@ export default async function DedicatedExamPage({ params }: ExamPageProps) {
 
             {/* Exact KB Resizers for Exams */}
             <div className="bg-white p-4 rounded-[4px] border border-gray-200 shadow-xs space-y-3">
-              <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider text-[#414FA8]">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#414FA8]">
                 Exact KB Compressors
               </h3>
               <div className="space-y-1.5">

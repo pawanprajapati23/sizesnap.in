@@ -5,7 +5,9 @@ import { TOOL_REDIRECT_MAP } from '@/data/tool-redirects';
 import { SITE_URL } from '@/lib/site';
 import { getPublishedArticles } from '@/lib/blog';
 import { EXAM_PRESETS } from '@/data/exam-presets';
+import { VISA_PRESETS } from '@/data/visa-presets';
 import { GUIDES_LIST } from '@/data/guides';
+import { HINDI_TOOLS } from '@/data/hindi-tools';
 
 // Stable real content update timestamp so Googlebot trusts lastmod signals
 // instead of seeing every URL reset to "now" on each hourly revalidation.
@@ -107,6 +109,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/study-hours-calculator',
     '/exams',
     '/exams/exam-application-kit',
+    '/visa',
     '/guides',
     '/guides/how-to-compress-image',
     '/about',
@@ -147,9 +150,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     pushEntry(`${baseUrl}/exams/${exam.slug}`, 0.92, BUILD_LASTMOD, 'weekly');
   });
 
+  // Global High-CPM Visa, Passport & Standardized Test routes
+  VISA_PRESETS.forEach((visa) => {
+    pushEntry(`${baseUrl}/visa/${visa.slug}`, 0.90, BUILD_LASTMOD, 'weekly');
+  });
+
   // Bilingual Guides Hub routes
   GUIDES_LIST.forEach((guide) => {
     pushEntry(`${baseUrl}/guides/${guide.slug}`, 0.88, BUILD_LASTMOD, 'weekly');
+  });
+
+  // Dedicated Hindi Hub & Tool routes (/hi)
+  pushEntry(`${baseUrl}/hi`, 0.92, BUILD_LASTMOD, 'weekly');
+  HINDI_TOOLS.forEach((tool) => {
+    pushEntry(`${baseUrl}/hi/tools/${tool.slug}`, 0.85, BUILD_LASTMOD, 'weekly');
   });
 
   try {

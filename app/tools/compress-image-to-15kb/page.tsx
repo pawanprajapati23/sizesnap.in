@@ -25,6 +25,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/compress-image-to-15kb',
+    languages: {
+      'en-IN': 'https://www.sizesnap.in/tools/compress-image-to-15kb',
+      'hi-IN': 'https://www.sizesnap.in/hi/tools/compress-image-to-15kb',
+      'x-default': 'https://www.sizesnap.in/tools/compress-image-to-15kb',
+    },
   },
   openGraph: {
     title: 'Resize Image to 15KB Online Free — 15KB Photo & Signature Resizer | SizeSnap',

@@ -21,6 +21,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/compress-image-to-100kb',
+    languages: {
+      'en-IN': 'https://www.sizesnap.in/tools/compress-image-to-100kb',
+      'hi-IN': 'https://www.sizesnap.in/hi/tools/compress-image-to-100kb',
+      'x-default': 'https://www.sizesnap.in/tools/compress-image-to-100kb',
+    },
   },
   openGraph: {
     title: '100 KB Photo Size Converter — Compress Image to 100KB Free | SizeSnap',

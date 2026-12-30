@@ -20,6 +20,11 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.sizesnap.in/',
+    languages: {
+      'en-IN': 'https://www.sizesnap.in/',
+      'hi-IN': 'https://www.sizesnap.in/hi',
+      'x-default': 'https://www.sizesnap.in/',
+    },
   },
 };
 
@@ -57,7 +62,7 @@ const FINANCE_AND_PDF_TOOLS = [
 const BUSINESS_EXAM_HEALTH_TOOLS = [
   { name: 'Free GST Invoice Generator', desc: 'A4 Tax Bill PDF + UPI QR', href: '/tools/gst-invoice-generator', badge: 'Business' },
   { name: 'Indian Marriage Biodata PDF', desc: 'Traditional Frame + Photo', href: '/tools/marriage-biodata-maker', badge: 'Biodata' },
-  { name: 'Visa & Passport Photo Maker', desc: 'US 2×2, UK, Schengen, UAE', href: '/tools/visa-photo-maker', badge: 'Visa 300DPI' },
+  { name: 'Visa & Passport Photo Hub', desc: 'US 2×2, UK, Canada, Schengen, IELTS', href: '/visa', badge: '300 DPI' },
   { name: 'Typing Speed Test (WPM)', desc: 'SSC CGL/CHSL & CPCT Mode', href: '/tools/typing-speed-test', badge: 'Exam Prep' },
   { name: 'ID Card A4 Print & Merger', desc: 'Aadhaar, PAN, Voter ID (1–4 Copies)', href: '/tools/id-card-front-back-merger', badge: 'Cyber Cafe' },
   { name: 'Monthly Salary Slip PDF', desc: 'Corporate Payslip + UAN/EPF', href: '/tools/salary-slip-generator', badge: 'Payroll' },
@@ -101,49 +106,81 @@ export default async function HomePage() {
             <ExactPixelLinks />
             <AdsterraNativeBanner className="my-4" />
 
-            {/* Showcase Hub 1: Trending Daily Utilities & Device Tools */}
+            {/* High-Authority Internal Link Hub: 2026 Indian Exam & Portal Presets */}
             <section
               className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4"
-              style={{ contentVisibility: 'auto', containIntrinsicSize: '0 260px' }}
+              style={{ contentVisibility: 'auto', containIntrinsicSize: '0 320px' }}
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
                 <div>
                   <h2 className="text-base sm:text-lg font-bold text-[#333333] flex items-center gap-2">
-                    <Smartphone className="h-4 w-4 text-[#414FA8]" />
-                    Trending Daily Utilities &amp; Device Tools
+                    <Award className="h-4 w-4 text-[#414FA8]" />
+                    2026 Govt Exam &amp; Portal Photo Resizers
                   </h2>
                   <p className="text-xs text-gray-500 mt-0.5">
-                    Zero-download browser utilities for Wi-Fi speed, UPI QR, speaker water ejection, sensors &amp; display tests.
+                    1-click official KB, pixel &amp; DPI presets verified for Indian recruitment portals.
                   </p>
                 </div>
                 <Link
                   prefetch={false}
-                  href="/device-tools"
+                  href="/exams"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#414FA8] hover:underline"
                 >
-                  <span>All 25+ Device Tools</span>
+                  <span>View All {EXAM_PRESETS.length} Exams</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                {TRENDING_DEVICE_TOOLS.map((tool) => (
-                  <Link
-                    prefetch={false}
-                    key={tool.href}
-                    href={tool.href}
-                    className="group p-3 rounded-[4px] border border-gray-200 bg-gray-50/70 hover:bg-[#EEF1FB] hover:border-[#414FA8] transition-colors flex items-center justify-between gap-2"
-                  >
-                    <div className="min-w-0">
-                      <span className="block text-xs font-bold text-gray-900 group-hover:text-[#414FA8] truncate">
-                        {tool.name}
-                      </span>
-                      <span className="block text-[11px] text-gray-500 truncate mt-0.5">
-                        {tool.desc}
-                      </span>
-                    </div>
-                    <ArrowRight className="h-3.5 w-3.5 text-gray-400 group-hover:text-[#414FA8] shrink-0" />
-                  </Link>
-                ))}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {featuredExams.map((exam) => {
+                  const specsLabel = exam.documents
+                    .slice(0, 2)
+                    .map((d) => `${d.title.split(' ')[0]}: ${d.minKb}-${d.maxKb}KB`)
+                    .join(' • ');
+                  return (
+                    <Link
+                      prefetch={false}
+                      key={exam.slug}
+                      href={`/exams/${exam.slug}`}
+                      className="group p-3 rounded-[4px] border border-gray-200 bg-gray-50/70 hover:bg-[#EEF1FB] hover:border-[#414FA8] transition-colors flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <span className="block text-xs sm:text-sm font-bold text-gray-900 group-hover:text-[#414FA8] truncate">
+                          {exam.shortTitle}
+                        </span>
+                        <span className="block text-[11px] text-gray-500 truncate mt-0.5">
+                          {specsLabel || exam.authority}
+                        </span>
+                      </div>
+                      <ArrowRight className="h-3.5 w-3.5 text-gray-400 group-hover:text-[#414FA8] shrink-0" />
+                    </Link>
+                  );
+                })}
+              </div>
+              <div className="pt-2 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <Link
+                  prefetch={false}
+                  href="/tools/upsc-triple-signature-maker"
+                  className="p-2.5 rounded-[4px] border border-gray-200 bg-white hover:border-[#414FA8] hover:bg-[#EEF1FB] transition-colors flex items-center justify-between gap-2"
+                >
+                  <span className="text-xs font-bold text-gray-900 truncate">UPSC Triple Signature</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#414FA8] shrink-0" />
+                </Link>
+                <Link
+                  prefetch={false}
+                  href="/tools/photo-compliance-checker"
+                  className="p-2.5 rounded-[4px] border border-gray-200 bg-white hover:border-[#414FA8] hover:bg-[#EEF1FB] transition-colors flex items-center justify-between gap-2"
+                >
+                  <span className="text-xs font-bold text-gray-900 truncate">Photo Compliance Checker</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#414FA8] shrink-0" />
+                </Link>
+                <Link
+                  prefetch={false}
+                  href="/tools/neet-finger-thumb-impression-maker"
+                  className="p-2.5 rounded-[4px] border border-gray-200 bg-white hover:border-[#414FA8] hover:bg-[#EEF1FB] transition-colors flex items-center justify-between gap-2"
+                >
+                  <span className="text-xs font-bold text-gray-900 truncate">NEET Fingers &amp; Thumb Maker</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#414FA8] shrink-0" />
+                </Link>
               </div>
             </section>
 
@@ -250,55 +287,49 @@ export default async function HomePage() {
               </div>
             </section>
 
-            {/* High-Authority Internal Link Hub: 2026 Indian Exam & Portal Presets */}
+            {/* Showcase Hub 4: Daily QR & Device Utilities */}
             <section
               className="bg-white p-4 sm:p-6 rounded-[4px] border border-gray-200 shadow-xs space-y-4"
-              style={{ contentVisibility: 'auto', containIntrinsicSize: '0 320px' }}
+              style={{ contentVisibility: 'auto', containIntrinsicSize: '0 260px' }}
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
                 <div>
                   <h2 className="text-base sm:text-lg font-bold text-[#333333] flex items-center gap-2">
-                    <Award className="h-4 w-4 text-[#414FA8]" />
-                    2026 Govt Exam &amp; Portal Photo Resizers
+                    <Smartphone className="h-4 w-4 text-[#414FA8]" />
+                    Daily QR &amp; Browser Device Utilities
                   </h2>
                   <p className="text-xs text-gray-500 mt-0.5">
-                    1-click official KB, pixel &amp; DPI presets verified for Indian recruitment portals.
+                    Zero-download browser utilities for UPI QR, Wi-Fi QR, speaker water ejection, digital ruler &amp; display tests.
                   </p>
                 </div>
                 <Link
                   prefetch={false}
-                  href="/exams"
+                  href="/device-tools"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#414FA8] hover:underline"
                 >
-                  <span>View All {EXAM_PRESETS.length} Exams</span>
+                  <span>All 25+ Device Tools</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {featuredExams.map((exam) => {
-                  const specsLabel = exam.documents
-                    .slice(0, 2)
-                    .map((d) => `${d.title.split(' ')[0]}: ${d.minKb}-${d.maxKb}KB`)
-                    .join(' • ');
-                  return (
-                    <Link
-                      prefetch={false}
-                      key={exam.slug}
-                      href={`/exams/${exam.slug}`}
-                      className="group p-3 rounded-[4px] border border-gray-200 bg-gray-50/70 hover:bg-[#EEF1FB] hover:border-[#414FA8] transition-colors flex items-center justify-between gap-2"
-                    >
-                      <div className="min-w-0">
-                        <span className="block text-xs sm:text-sm font-bold text-gray-900 group-hover:text-[#414FA8] truncate">
-                          {exam.shortTitle}
-                        </span>
-                        <span className="block text-[11px] text-gray-500 truncate mt-0.5">
-                          {specsLabel || exam.authority}
-                        </span>
-                      </div>
-                      <ArrowRight className="h-3.5 w-3.5 text-gray-400 group-hover:text-[#414FA8] shrink-0" />
-                    </Link>
-                  );
-                })}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {TRENDING_DEVICE_TOOLS.map((tool) => (
+                  <Link
+                    prefetch={false}
+                    key={tool.href}
+                    href={tool.href}
+                    className="group p-3 rounded-[4px] border border-gray-200 bg-gray-50/70 hover:bg-[#EEF1FB] hover:border-[#414FA8] transition-colors flex items-center justify-between gap-2"
+                  >
+                    <div className="min-w-0">
+                      <span className="block text-xs font-bold text-gray-900 group-hover:text-[#414FA8] truncate">
+                        {tool.name}
+                      </span>
+                      <span className="block text-[11px] text-gray-500 truncate mt-0.5">
+                        {tool.desc}
+                      </span>
+                    </div>
+                    <ArrowRight className="h-3.5 w-3.5 text-gray-400 group-hover:text-[#414FA8] shrink-0" />
+                  </Link>
+                ))}
               </div>
             </section>
 
@@ -318,6 +349,9 @@ export default async function HomePage() {
                   </p>
                 </div>
                 <div className="flex items-center gap-3 text-xs font-semibold">
+                  <Link prefetch={false} href="/hi" className="text-[#414FA8] hover:underline">
+                    हिंदी Tools →
+                  </Link>
                   <Link prefetch={false} href="/guides" className="text-[#414FA8] hover:underline">
                     All Guides →
                   </Link>
@@ -453,39 +487,86 @@ export default async function HomePage() {
             dangerouslySetInnerHTML={{
               __html: JSON.stringify({
                 '@context': 'https://schema.org',
-                '@type': 'FAQPage',
-                mainEntity: [
+                '@graph': [
                   {
-                    '@type': 'Question',
-                    name: 'Is SizeSnap really free to use?',
-                    acceptedAnswer: {
-                      '@type': 'Answer',
-                      text: 'Yes! SizeSnap is completely free. No hidden fees, no premium subscriptions, and no watermarks added to your exported files.',
-                    },
+                    '@type': 'ItemList',
+                    '@id': 'https://www.sizesnap.in/#sitelinks',
+                    name: 'SizeSnap Core Tools & Hubs',
+                    itemListElement: [
+                      {
+                        '@type': 'SiteNavigationElement',
+                        position: 1,
+                        name: 'Compress Image to 20KB',
+                        url: 'https://www.sizesnap.in/tools/compress-image-to-20kb',
+                      },
+                      {
+                        '@type': 'SiteNavigationElement',
+                        position: 2,
+                        name: 'Compress Image to 50KB',
+                        url: 'https://www.sizesnap.in/tools/compress-image-to-50kb',
+                      },
+                      {
+                        '@type': 'SiteNavigationElement',
+                        position: 3,
+                        name: 'Compress PDF to 140KB',
+                        url: 'https://www.sizesnap.in/tools/compress-pdf-140kb',
+                      },
+                      {
+                        '@type': 'SiteNavigationElement',
+                        position: 4,
+                        name: 'Govt Exam Tools Hub',
+                        url: 'https://www.sizesnap.in/exams',
+                      },
+                      {
+                        '@type': 'SiteNavigationElement',
+                        position: 5,
+                        name: 'Visa & Passport Photo Hub',
+                        url: 'https://www.sizesnap.in/visa',
+                      },
+                      {
+                        '@type': 'SiteNavigationElement',
+                        position: 6,
+                        name: 'SSC Photo & Signature Resizer',
+                        url: 'https://www.sizesnap.in/exams/ssc-photo-signature-resizer',
+                      },
+                    ],
                   },
                   {
-                    '@type': 'Question',
-                    name: 'Do any files get uploaded to a server?',
-                    acceptedAnswer: {
-                      '@type': 'Answer',
-                      text: 'No. All processing happens 100% in the browser using WebAssembly and HTML5 APIs. Your files never leave your device.',
-                    },
-                  },
-                  {
-                    '@type': 'Question',
-                    name: 'Can I use SizeSnap for government exam photo requirements?',
-                    acceptedAnswer: {
-                      '@type': 'Answer',
-                      text: 'Absolutely. We provide exact-KB presets (10KB-50KB) to meet the strict size limits required by SSC, UPSC, CUET, Agniveer, Railway, NEET, and other Indian examination portals.',
-                    },
-                  },
-                  {
-                    '@type': 'Question',
-                    name: 'Is it safe for professional use?',
-                    acceptedAnswer: {
-                      '@type': 'Answer',
-                      text: 'Yes. All file compression, resizing, and PDF processing runs locally in your browser so your documents are never uploaded to our servers. Standard analytics and advertising cookies used to keep the site free are detailed in our Privacy Policy.',
-                    },
+                    '@type': 'FAQPage',
+                    mainEntity: [
+                      {
+                        '@type': 'Question',
+                        name: 'Is SizeSnap really free to use?',
+                        acceptedAnswer: {
+                          '@type': 'Answer',
+                          text: 'Yes! SizeSnap is completely free. No hidden fees, no premium subscriptions, and no watermarks added to your exported files.',
+                        },
+                      },
+                      {
+                        '@type': 'Question',
+                        name: 'Do any files get uploaded to a server?',
+                        acceptedAnswer: {
+                          '@type': 'Answer',
+                          text: 'No. All processing happens 100% in the browser using WebAssembly and HTML5 APIs. Your files never leave your device.',
+                        },
+                      },
+                      {
+                        '@type': 'Question',
+                        name: 'Can I use SizeSnap for government exam photo requirements?',
+                        acceptedAnswer: {
+                          '@type': 'Answer',
+                          text: 'Absolutely. We provide exact-KB presets (10KB-50KB) to meet the strict size limits required by SSC, UPSC, CUET, Agniveer, Railway, NEET, and other Indian examination portals.',
+                        },
+                      },
+                      {
+                        '@type': 'Question',
+                        name: 'Is it safe for professional use?',
+                        acceptedAnswer: {
+                          '@type': 'Answer',
+                          text: 'Yes. All file compression, resizing, and PDF processing runs locally in your browser so your documents are never uploaded to our servers. Standard analytics and advertising cookies used to keep the site free are detailed in our Privacy Policy.',
+                        },
+                      },
+                    ],
                   },
                 ],
               }),

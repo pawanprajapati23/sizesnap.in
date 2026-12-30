@@ -47,9 +47,41 @@ export function ExamPhotoResizer({ exam, initialDocId }: ExamPhotoResizerProps) 
     initialDocId || exam.documents[0]?.id || 'photo'
   );
 
+  // Sync ?type= or ?doc= URL query param on client mount (e.g. ?type=signature)
+  useEffect(() => {
+    if (initialDocId || typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const requested = (params.get('type') || params.get('doc') || '').trim().toLowerCase();
+    if (!requested) return;
+    const matched =
+      exam.documents.find((d) => d.id.toLowerCase() === requested) ||
+      exam.documents.find(
+        (d) =>
+          d.id.toLowerCase().includes(requested) ||
+          d.title.toLowerCase().includes(requested)
+      );
+    if (!matched) return;
+    const rafId = requestAnimationFrame(() => {
+      setSelectedDocId(matched.id);
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [exam.documents, initialDocId]);
+
   const activeDoc: ExamDocumentSpec = useMemo(() => {
     return exam.documents.find((d) => d.id === selectedDocId) || exam.documents[0];
   }, [exam.documents, selectedDocId]);
+
+  const isDocumentScanTab =
+    activeDoc.id === 'signature' ||
+    activeDoc.id === 'thumb' ||
+    activeDoc.id === 'declaration';
+
+  // Fit mode: contain by default for signatures/thumbs/declarations so edges never crop; cover for photos
+  const [userFitMode, setUserFitMode] = useState<'cover' | 'contain' | null>(null);
+  const fitMode: 'cover' | 'contain' = userFitMode ?? (isDocumentScanTab ? 'contain' : 'cover');
+
+  // Optional clean white-paper contrast boost for phone-captured signatures/thumbs
+  const [enhancePaperContrast, setEnhancePaperContrast] = useState<boolean>(false);
 
   // Target KB setting (derived from activeDoc.recommendedKb unless overridden)
   const [userTargetKb, setUserTargetKb] = useState<number | null>(null);
@@ -232,12 +264,15 @@ export function ExamPhotoResizer({ exam, initialDocId }: ExamPhotoResizerProps) 
       const srcW = img.naturalWidth || img.width;
       const srcH = img.naturalHeight || img.height;
 
-      // If Name and Date bar is needed, reserve bottom ~18-22% of height for the strip
+      // If Name and Date bar is needed, reserve bottom ~20% of height for the strip
       const nameBarHeight = addNameDate ? Math.round(targetH * 0.20) : 0;
       const photoAreaH = targetH - nameBarHeight;
 
-      // Cover scaling for the photo area
-      const scale = Math.max(targetW / srcW, photoAreaH / srcH);
+      // Apply Cover (auto-crop fill) or Contain (fit entire image inside white frame without clipping)
+      const scale =
+        fitMode === 'contain'
+          ? Math.min(targetW / srcW, photoAreaH / srcH)
+          : Math.max(targetW / srcW, photoAreaH / srcH);
       const drawW = srcW * scale;
       const drawH = srcH * scale;
       const drawX = (targetW - drawW) / 2;
@@ -247,7 +282,11 @@ export function ExamPhotoResizer({ exam, initialDocId }: ExamPhotoResizerProps) 
       ctx.beginPath();
       ctx.rect(0, 0, targetW, photoAreaH);
       ctx.clip();
+      if (isDocumentScanTab && enhancePaperContrast && 'filter' in ctx) {
+        ctx.filter = 'contrast(1.38) brightness(1.12)';
+      }
       ctx.drawImage(img, drawX, drawY, drawW, drawH);
+      ctx.filter = 'none';
       ctx.restore();
 
       // If Name & Date is requested, draw bottom strip
@@ -380,6 +419,9 @@ export function ExamPhotoResizer({ exam, initialDocId }: ExamPhotoResizerProps) 
     targetKb,
     useWhiteBg,
     cutoutUrl,
+    fitMode,
+    isDocumentScanTab,
+    enhancePaperContrast,
     exam.id,
     exam.name,
     registerUrl,
@@ -441,9 +483,11 @@ export function ExamPhotoResizer({ exam, initialDocId }: ExamPhotoResizerProps) 
                 setSelectedDocId(doc.id);
                 setUserTargetKb(null);
                 setUserNameDateToggle(null);
+                setUserFitMode(null);
+                setEnhancePaperContrast(false);
                 setResult(null);
               }}
-              className={`flex-1 min-w-[120px] py-2 px-3 text-xs font-semibold rounded-[4px] transition-all flex items-center justify-center gap-1.5 ${
+              className={`min-h-[40px] flex-1 min-w-[120px] py-2 px-3 text-xs font-semibold rounded-[4px] transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 isSelected
                   ? 'bg-[#414FA8] text-white shadow-xs'
                   : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
@@ -585,8 +629,53 @@ export function ExamPhotoResizer({ exam, initialDocId }: ExamPhotoResizerProps) 
                 </div>
               </div>
 
+              {/* Fit Mode & Crisp Paper Clean-up */}
+              <div className="pt-2 border-t border-gray-100 space-y-2.5">
+                <div className="flex items-center justify-between text-xs font-semibold text-gray-700">
+                  <span>Framing Mode:</span>
+                  <div className="inline-flex rounded-[4px] border border-gray-200 bg-gray-50 p-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setUserFitMode('cover')}
+                      className={`px-2.5 py-1 text-[11px] font-semibold rounded-[3px] transition-colors cursor-pointer ${
+                        fitMode === 'cover'
+                          ? 'bg-[#414FA8] text-white'
+                          : 'text-gray-600 hover:text-gray-900'
+                      }`}
+                    >
+                      Fill Frame
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setUserFitMode('contain')}
+                      className={`px-2.5 py-1 text-[11px] font-semibold rounded-[3px] transition-colors cursor-pointer ${
+                        fitMode === 'contain'
+                          ? 'bg-[#414FA8] text-white'
+                          : 'text-gray-600 hover:text-gray-900'
+                      }`}
+                    >
+                      Full Fit (No Crop)
+                    </button>
+                  </div>
+                </div>
+
+                {isDocumentScanTab && (
+                  <label className="flex items-start gap-2 cursor-pointer select-none pt-1">
+                    <input
+                      type="checkbox"
+                      checked={enhancePaperContrast}
+                      onChange={(e) => setEnhancePaperContrast(e.target.checked)}
+                      className="mt-0.5 rounded border-gray-300 text-[#414FA8] focus:ring-[#414FA8]"
+                    />
+                    <span className="text-[11px] text-gray-700">
+                      <strong className="text-gray-900">Clean White Paper &amp; Ink Boost:</strong> Brightens dull shadows and sharpens pen strokes on mobile camera scans.
+                    </span>
+                  </label>
+                )}
+              </div>
+
               {/* Name & Date on Photo (DOP) Controls */}
-              {activeDoc.id === 'photo' && (
+              {(activeDoc.id === 'photo' || activeDoc.id === 'postcard') && (
                 <div className="pt-2 border-t border-gray-100 space-y-3">
                   <label className="flex items-start gap-2 cursor-pointer select-none">
                     <input
@@ -851,12 +940,14 @@ export function ExamPhotoResizer({ exam, initialDocId }: ExamPhotoResizerProps) 
                           setSelectedDocId(nextDoc.id);
                           setUserTargetKb(null);
                           setUserNameDateToggle(null);
+                          setUserFitMode(null);
+                          setEnhancePaperContrast(false);
                           setSourceImage(null);
                           setResult(null);
                           setCutoutUrl(null);
                           setUseWhiteBg(false);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#414FA8] hover:bg-[#343f88] text-white text-xs font-semibold rounded-[4px] transition-colors cursor-pointer"
+                        className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#414FA8] hover:bg-[#343f88] text-white text-xs font-semibold rounded-[4px] transition-colors cursor-pointer"
                       >
                         <span>Next: Resize {nextDoc.title} ({nextDoc.minKb}–{nextDoc.maxKb} KB)</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -864,15 +955,22 @@ export function ExamPhotoResizer({ exam, initialDocId }: ExamPhotoResizerProps) 
                     )}
                     <Link
                       prefetch={false}
+                      href="/tools/photo-compliance-checker"
+                      className="min-h-[40px] inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-gray-300 hover:border-[#414FA8] text-gray-800 hover:text-[#414FA8] text-xs font-semibold rounded-[4px] transition-colors"
+                    >
+                      <span>Verify Compliance</span>
+                    </Link>
+                    <Link
+                      prefetch={false}
                       href="/tools/id-card-front-back-merger"
-                      className="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-gray-300 hover:border-[#414FA8] text-gray-800 hover:text-[#414FA8] text-xs font-semibold rounded-[4px] transition-colors"
+                      className="min-h-[40px] inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-gray-300 hover:border-[#414FA8] text-gray-800 hover:text-[#414FA8] text-xs font-semibold rounded-[4px] transition-colors"
                     >
                       <span>Aadhaar/PAN 1-Page Print</span>
                     </Link>
                     <Link
                       prefetch={false}
                       href="/tools/compress-pdf-140kb"
-                      className="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-gray-300 hover:border-[#414FA8] text-gray-800 hover:text-[#414FA8] text-xs font-semibold rounded-[4px] transition-colors"
+                      className="min-h-[40px] inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-gray-300 hover:border-[#414FA8] text-gray-800 hover:text-[#414FA8] text-xs font-semibold rounded-[4px] transition-colors"
                     >
                       <span>Compress Marksheet PDF</span>
                     </Link>

@@ -19,6 +19,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.sizesnap.in/tools/compress-image-to-50kb',
+    languages: {
+      'en-IN': 'https://www.sizesnap.in/tools/compress-image-to-50kb',
+      'hi-IN': 'https://www.sizesnap.in/hi/tools/compress-image-to-50kb',
+      'x-default': 'https://www.sizesnap.in/tools/compress-image-to-50kb',
+    },
   },
   openGraph: {
     title: 'Compress Image to 50KB Online Free (50KB Photo Size) | SizeSnap',

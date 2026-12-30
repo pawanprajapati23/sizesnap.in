@@ -5,6 +5,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { Sidebar } from '@/components/Sidebar';
 import { ALL_TOOLS } from '@/data/tools';
+import { HINDI_TOOL_SLUGS } from '@/data/hindi-tools';
 import { ToolButton } from '@/components/ToolButton';
 import {
   ChevronRight,
@@ -48,6 +49,15 @@ export function buildUtilityMetadata(config: UtilitySeoConfig): Metadata {
     keywords: config.keywords,
     alternates: {
       canonical: canonicalUrl,
+      ...(HINDI_TOOL_SLUGS.has(config.slug)
+        ? {
+            languages: {
+              'en-IN': canonicalUrl,
+              'hi-IN': `https://www.sizesnap.in/hi/tools/${config.slug}`,
+              'x-default': canonicalUrl,
+            },
+          }
+        : {}),
     },
     openGraph: {
       title: config.metaTitle,

@@ -31,21 +31,21 @@ export function Footer() {
             <div className="p-2.5 bg-gray-800 rounded-full text-blue-400">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-sm text-gray-100">100% Client-Side Safe</h3>
+            <p className="font-bold text-sm text-gray-100">100% Client-Side Safe</p>
             <p className="text-[11px] text-gray-400 max-w-[250px]">Files never leave your browser. Zero server uploads.</p>
           </div>
           <div className="flex flex-col items-center gap-2">
             <div className="p-2.5 bg-gray-800 rounded-full text-amber-400">
               <Zap className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-sm text-gray-100">WASM Powered Speed</h3>
+            <p className="font-bold text-sm text-gray-100">WASM Powered Speed</p>
             <p className="text-[11px] text-gray-400 max-w-[250px]">Instant compression utilizing local device power.</p>
           </div>
           <div className="flex flex-col items-center gap-2">
             <div className="p-2.5 bg-gray-800 rounded-full text-emerald-400">
               <Lock className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-sm text-gray-100">Forever Free</h3>
+            <p className="font-bold text-sm text-gray-100">Forever Free</p>
             <p className="text-[11px] text-gray-400 max-w-[250px]">No hidden limits, no paywalls, no watermarks.</p>
           </div>
         </div>
@@ -59,7 +59,7 @@ export function Footer() {
           <div className="lg:col-span-2 space-y-5">
             <Link prefetch={false} href="/" className="inline-block group">
               <div className="flex items-center gap-2.5">
-                <Image src="/logo.png" alt="SizeSnap Logo" width={32} height={32} className="w-8 h-8 opacity-90 group-hover:opacity-100 transition-opacity" />
+                <Image src="/logo.png" alt="SizeSnap Logo" width={32} height={32} referrerPolicy="no-referrer" className="w-8 h-8 opacity-90 group-hover:opacity-100 transition-opacity" />
                 <span className="text-xl font-bold text-white tracking-tight">Size<span className="text-[#6366F1]">Snap</span></span>
               </div>
             </Link>
@@ -70,7 +70,7 @@ export function Footer() {
 
           {/* Compress Links */}
           <div className="space-y-4">
-            <h4 className="text-sm font-bold text-gray-100 tracking-wide">Core Resizers</h4>
+            <h2 className="text-sm font-bold text-gray-100 tracking-wide">Core Resizers</h2>
             <ul className="space-y-2.5 text-sm text-gray-400">
               <li><Link prefetch={false} href="/tools/compress-image-to-15kb" className="hover:text-[#6366F1] transition-colors">Resize Image to 15KB</Link></li>
               <li><Link prefetch={false} href="/tools/jpg-to-kb" className="hover:text-[#6366F1] transition-colors">JPG to KB Converter</Link></li>
@@ -86,7 +86,7 @@ export function Footer() {
 
           {/* Hubs & Guides */}
           <div className="space-y-4">
-            <h4 className="text-sm font-bold text-gray-100 tracking-wide">Explore Hubs</h4>
+            <h2 className="text-sm font-bold text-gray-100 tracking-wide">Explore Hubs</h2>
             <ul className="space-y-2.5 text-sm text-gray-400">
               <li><Link prefetch={false} href="/exams" className="hover:text-[#6366F1] transition-colors">Govt Exam Photo Presets</Link></li>
               <li><Link prefetch={false} href="/guides" className="hover:text-[#6366F1] transition-colors">Hindi &amp; English Exam Guides</Link></li>
@@ -106,7 +106,7 @@ export function Footer() {
         {/* Popular Tags */}
         <div className="mt-12 pt-8 border-t border-gray-800">
           <div className="flex flex-wrap gap-2 items-center">
-            <span className="text-xs text-gray-500 uppercase tracking-wider mr-2">Quick Tags:</span>
+            <span className="text-xs text-gray-400 uppercase tracking-wider mr-2">Quick Tags:</span>
             {KB_TAGS.map((tag) => (
               <Link prefetch={false}
                 key={tag.label}
@@ -134,7 +134,7 @@ export function Footer() {
               <a href="/feed.xml" className="hover:text-white transition-colors">RSS Feed</a>
             </div>
           </div>
-          <p className="text-[11px] text-gray-500 text-center sm:text-left leading-relaxed">
+          <p className="text-[11px] text-gray-400 text-center sm:text-left leading-relaxed">
             Independent Utility Notice: SizeSnap.in is privately operated and is not affiliated with SSC, UPSC, NTA, IBPS, Indian Railways, Sarathi Parivahan, or any government body.
           </p>
         </div>

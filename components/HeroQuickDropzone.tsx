@@ -88,15 +88,33 @@ export function HeroQuickDropzone() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const previewUrlRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (previewUrlRef.current) {
+        URL.revokeObjectURL(previewUrlRef.current);
+      }
+    };
+  }, []);
+
+  const clearPreviewUrl = useCallback(() => {
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+      previewUrlRef.current = null;
+    }
+  }, []);
 
   const handleFile = useCallback((file: File) => {
     if (!file.type.startsWith('image/')) {
       setErrorMsg('Please upload an image file (JPG, PNG, WebP).');
       return;
     }
+    clearPreviewUrl();
     setErrorMsg(null);
     setSelectedFile(file);
     const url = URL.createObjectURL(file);
+    previewUrlRef.current = url;
     setPreviewUrl(url);
 
     // Save to sessionStorage so destination page can instantly retrieve it
@@ -111,7 +129,7 @@ export function HeroQuickDropzone() {
       }
     };
     reader.readAsDataURL(file);
-  }, []);
+  }, [clearPreviewUrl]);
 
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
@@ -160,7 +178,7 @@ export function HeroQuickDropzone() {
       <div className="bg-gradient-to-r from-[#1E255E] via-[#2A3580] to-[#414FA8] px-4 py-3.5 sm:px-6 sm:py-4 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 mb-0.5">
-            <span className="inline-flex items-center gap-1 bg-[#F59E0B] text-gray-950 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1 bg-[#F59E0B] text-gray-950 text-[10px] font-bold px-2 py-0.5 rounded-sm uppercase tracking-wider">
               <Zap className="h-3 w-3 fill-current" /> Instant Resizer
             </span>
             <span className="text-xs text-indigo-100 font-medium hidden sm:inline">
@@ -294,6 +312,7 @@ export function HeroQuickDropzone() {
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
+                      clearPreviewUrl();
                       setSelectedFile(null);
                       setPreviewUrl(null);
                     }}

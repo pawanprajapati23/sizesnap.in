@@ -28,12 +28,37 @@ function WatermarkToolContent() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const originalImageRef = useRef<HTMLImageElement | null>(null);
   const logoImageRef = useRef<HTMLImageElement | null>(null);
+  const imageUrlRef = useRef<string | null>(null);
+  const logoUrlRef = useRef<string | null>(null);
+
+  const revokeImageUrl = () => {
+    if (imageUrlRef.current) {
+      URL.revokeObjectURL(imageUrlRef.current);
+      imageUrlRef.current = null;
+    }
+  };
+
+  const revokeLogoUrl = () => {
+    if (logoUrlRef.current) {
+      URL.revokeObjectURL(logoUrlRef.current);
+      logoUrlRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      revokeImageUrl();
+      revokeLogoUrl();
+    };
+  }, []);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    revokeImageUrl();
     const url = URL.createObjectURL(file);
+    imageUrlRef.current = url;
     const img = new Image();
     img.onload = () => {
       originalImageRef.current = img;
@@ -46,7 +71,9 @@ function WatermarkToolContent() {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    revokeLogoUrl();
     const url = URL.createObjectURL(file);
+    logoUrlRef.current = url;
     const img = new Image();
     img.onload = () => {
       logoImageRef.current = img;
@@ -61,10 +88,13 @@ function WatermarkToolContent() {
     if (!canvas || !img) return;
 
     setIsProcessing(true);
-    
+
     setTimeout(() => {
       const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+      if (!ctx) {
+        setIsProcessing(false);
+        return;
+      }
 
       canvas.width = img.width;
       canvas.height = img.height;
@@ -148,6 +178,10 @@ function WatermarkToolContent() {
                 <SlidersHorizontal className="w-4 h-4" /> Watermark
             </h3>
             <button onClick={() => {
+                revokeImageUrl();
+                revokeLogoUrl();
+                originalImageRef.current = null;
+                logoImageRef.current = null;
                 setImageSrc(null);
                 setLogoSrc(null);
             }} className="text-xs text-red-600 hover:underline">

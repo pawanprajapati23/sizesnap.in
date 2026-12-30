@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   UploadCloud,
   Download,
@@ -206,7 +206,6 @@ const EXAM_KITS: ExamKitConfig[] = [
 
 interface ProcessedDoc {
   file: File;
-  previewUrl: string;
   processedBlob: Blob | null;
   processedUrl: string | null;
   sizeKb: number;
@@ -229,6 +228,28 @@ export default function MultiDocExamKit() {
   const [applyDopStamp, setApplyDopStamp] = useState<boolean>(true);
 
   const fileInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
+  const urlsRef = useRef<Set<string>>(new Set());
+
+  const registerUrl = useCallback((url: string) => {
+    urlsRef.current.add(url);
+    return url;
+  }, []);
+
+  const revokeUrl = useCallback((url?: string | null) => {
+    if (!url) return;
+    if (urlsRef.current.has(url)) {
+      URL.revokeObjectURL(url);
+      urlsRef.current.delete(url);
+    }
+  }, []);
+
+  useEffect(() => {
+    const urls = urlsRef.current;
+    return () => {
+      urls.forEach((u) => URL.revokeObjectURL(u));
+      urls.clear();
+    };
+  }, []);
 
   const currentKit = EXAM_KITS.find((k) => k.id === selectedKitId) || EXAM_KITS[0];
 
@@ -246,6 +267,7 @@ export default function MultiDocExamKit() {
       reader.onload = (e) => {
         img.src = e.target?.result as string;
       };
+      reader.onerror = () => reject(new Error('Failed to read image file'));
 
       img.onload = async () => {
         try {
@@ -358,20 +380,41 @@ export default function MultiDocExamKit() {
   };
 
   const handleFileUpload = async (spec: DocSpec, file: File) => {
-    const previewUrl = URL.createObjectURL(file);
-    setDocStates((prev) => ({
-      ...prev,
-      [spec.id]: {
-        file,
-        previewUrl,
-        processedBlob: null,
-        processedUrl: null,
-        sizeKb: 0,
-        width: spec.targetWidth,
-        height: spec.targetHeight,
-        status: 'processing',
-      },
-    }));
+    if (!file.type.startsWith('image/')) {
+      setDocStates((prev) => {
+        revokeUrl(prev[spec.id]?.processedUrl);
+        return {
+          ...prev,
+          [spec.id]: {
+            file,
+            processedBlob: null,
+            processedUrl: null,
+            sizeKb: 0,
+            width: spec.targetWidth,
+            height: spec.targetHeight,
+            status: 'error',
+            errorMessage: 'Please select a valid image file (JPG, PNG, WebP).',
+          },
+        };
+      });
+      return;
+    }
+
+    setDocStates((prev) => {
+      revokeUrl(prev[spec.id]?.processedUrl);
+      return {
+        ...prev,
+        [spec.id]: {
+          file,
+          processedBlob: null,
+          processedUrl: null,
+          sizeKb: 0,
+          width: spec.targetWidth,
+          height: spec.targetHeight,
+          status: 'processing',
+        },
+      };
+    });
 
     try {
       const blob = await processImageForDoc(file, spec, selectedKitId, {
@@ -380,24 +423,27 @@ export default function MultiDocExamKit() {
         addStamp: applyDopStamp,
       });
 
-      const processedUrl = URL.createObjectURL(blob);
-      setDocStates((prev) => ({
-        ...prev,
-        [spec.id]: {
-          ...prev[spec.id],
-          processedBlob: blob,
-          processedUrl,
-          sizeKb: Number((blob.size / 1024).toFixed(1)),
-          status: 'ready',
-        },
-      }));
+      const processedUrl = registerUrl(URL.createObjectURL(blob));
+      setDocStates((prev) => {
+        revokeUrl(prev[spec.id]?.processedUrl);
+        return {
+          ...prev,
+          [spec.id]: {
+            ...prev[spec.id],
+            processedBlob: blob,
+            processedUrl,
+            sizeKb: Number((blob.size / 1024).toFixed(1)),
+            status: 'ready',
+          },
+        };
+      });
     } catch {
       setDocStates((prev) => ({
         ...prev,
         [spec.id]: {
           ...prev[spec.id],
           status: 'error',
-          errorMessage: 'Could not process image',
+          errorMessage: 'Could not process image. Please try another photo.',
         },
       }));
     }
@@ -423,17 +469,20 @@ export default function MultiDocExamKit() {
         addStamp: applyDopStamp,
       });
 
-      const processedUrl = URL.createObjectURL(blob);
-      setDocStates((prev) => ({
-        ...prev,
-        [photoSpec.id]: {
-          ...prev[photoSpec.id],
-          processedBlob: blob,
-          processedUrl,
-          sizeKb: Number((blob.size / 1024).toFixed(1)),
-          status: 'ready',
-        },
-      }));
+      const processedUrl = registerUrl(URL.createObjectURL(blob));
+      setDocStates((prev) => {
+        revokeUrl(prev[photoSpec.id]?.processedUrl);
+        return {
+          ...prev,
+          [photoSpec.id]: {
+            ...prev[photoSpec.id],
+            processedBlob: blob,
+            processedUrl,
+            sizeKb: Number((blob.size / 1024).toFixed(1)),
+            status: 'ready',
+          },
+        };
+      });
     } catch {
       setDocStates((prev) => ({
         ...prev,
@@ -467,6 +516,8 @@ export default function MultiDocExamKit() {
             <button
               key={kit.id}
               onClick={() => {
+                urlsRef.current.forEach((u) => URL.revokeObjectURL(u));
+                urlsRef.current.clear();
                 setSelectedKitId(kit.id);
                 setDocStates({});
               }}
@@ -638,6 +689,13 @@ export default function MultiDocExamKit() {
                             Calculating exact {spec.targetKb} KB size...
                           </span>
                         </div>
+                      ) : docState.status === 'error' ? (
+                        <div className="flex flex-col items-center gap-2 py-6 px-4 text-center">
+                          <AlertCircle className="w-7 h-7 text-red-500" />
+                          <span className="text-xs font-medium text-red-600">
+                            {docState.errorMessage || 'Could not process image'}
+                          </span>
+                        </div>
                       ) : docState.processedUrl ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img
@@ -683,8 +741,10 @@ export default function MultiDocExamKit() {
                       Download {spec.name} ({docState?.sizeKb ? `${docState.sizeKb} KB` : '...'})
                     </button>
                     <button
+                      type="button"
                       onClick={() => {
                         setDocStates((prev) => {
+                          revokeUrl(prev[spec.id]?.processedUrl);
                           const next = { ...prev };
                           delete next[spec.id];
                           return next;
@@ -692,6 +752,7 @@ export default function MultiDocExamKit() {
                       }}
                       className="p-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
                       title="Replace or Remove"
+                      aria-label={`Remove or replace ${spec.name}`}
                     >
                       <RefreshCw className="w-4 h-4" />
                     </button>

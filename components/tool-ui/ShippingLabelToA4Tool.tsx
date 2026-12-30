@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
-import { PDFDocument, PageSizes } from 'pdf-lib';
+import React, { useState, useRef, useEffect } from 'react';
+import { PDFDocument, PageSizes, rgb } from 'pdf-lib';
 import {
   Upload,
   Download,
@@ -37,11 +37,20 @@ export function ShippingLabelToA4Tool({ isMeesho = false }: Props) {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    return () => {
+      if (resultPdfUrl) {
+        URL.revokeObjectURL(resultPdfUrl);
+      }
+    };
+  }, [resultPdfUrl]);
+
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const uploadedFile = event.target.files?.[0];
     if (!uploadedFile) return;
 
-    if (uploadedFile.type !== 'application/pdf') {
+    const isPdf = uploadedFile.type === 'application/pdf' || uploadedFile.name.toLowerCase().endsWith('.pdf');
+    if (!isPdf) {
       setError('Please upload a valid PDF file.');
       return;
     }
@@ -73,6 +82,9 @@ export function ShippingLabelToA4Tool({ isMeesho = false }: Props) {
       const sourceBuffer = await file.arrayBuffer();
       const sourceDoc = await PDFDocument.load(sourceBuffer);
       const totalPages = sourceDoc.getPageCount();
+      if (totalPages === 0) {
+        throw new Error('The uploaded PDF has no pages.');
+      }
 
       const targetDoc = await PDFDocument.create();
 
@@ -109,7 +121,6 @@ export function ShippingLabelToA4Tool({ isMeesho = false }: Props) {
       const drawCutGuides = (page: any, x: number, y: number, w: number, h: number) => {
          if (!showCutGuides) return;
          const guideLength = 10;
-         const { rgb } = require('pdf-lib');
          const color = rgb(0.8, 0.8, 0.8);
 
          // Top left
@@ -182,6 +193,9 @@ export function ShippingLabelToA4Tool({ isMeesho = false }: Props) {
     setError(null);
     setTotalLabels(0);
     setTotalPagesGenerated(0);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
   };
 
   return (

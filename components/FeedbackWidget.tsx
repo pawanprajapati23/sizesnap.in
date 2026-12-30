@@ -142,11 +142,11 @@ export default function FeedbackWidget() {
           ) : (
             <form onSubmit={handleDownloadSubmit} className="space-y-2">
               <textarea
+                aria-label="What else can we improve?"
                 value={dlMessage}
                 onChange={(e) => setDlMessage(e.target.value)}
                 rows={2}
                 maxLength={1000}
-                autoFocus
                 required
                 className="w-full text-xs border border-gray-300 rounded-md p-2 focus:ring-1 focus:ring-[#414FA8] focus:border-[#414FA8] outline-none resize-none text-gray-900"
               />
@@ -173,10 +173,10 @@ export default function FeedbackWidget() {
       {isOpen && (
         <div className="bg-white border border-gray-200 shadow-xl rounded-lg p-4 w-72 sm:w-80 mb-2 mr-2">
           <div className="flex justify-between items-center mb-3 pb-2 border-b border-gray-100">
-            <h3 className="font-semibold text-gray-900 text-sm flex items-center gap-2">
+            <h2 className="font-semibold text-gray-900 text-sm flex items-center gap-2">
               <MessageSquare className="w-4 h-4 text-[#414FA8]" />
               <span>Feedback</span>
-            </h3>
+            </h2>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
@@ -197,6 +197,7 @@ export default function FeedbackWidget() {
           ) : (
             <form onSubmit={handleManualSubmit} className="space-y-3 w-full text-left">
               <textarea
+                aria-label="Feedback message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 rows={3}

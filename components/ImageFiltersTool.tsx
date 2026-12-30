@@ -19,12 +19,22 @@ function FilterToolContent() {
   
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const originalImageRef = useRef<HTMLImageElement | null>(null);
+  const objectUrlRef = useRef<string | null>(null);
+
+  const revokeCurrentUrl = () => {
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current);
+      objectUrlRef.current = null;
+    }
+  };
 
   useEffect(() => {
     let cancelled = false;
     consumeCachedHeroImage().then((file) => {
       if (!file || cancelled) return;
+      revokeCurrentUrl();
       const url = URL.createObjectURL(file);
+      objectUrlRef.current = url;
       const img = new Image();
       img.onload = () => {
         if (cancelled) return;
@@ -35,6 +45,7 @@ function FilterToolContent() {
     });
     return () => {
       cancelled = true;
+      revokeCurrentUrl();
     };
   }, []);
 
@@ -48,7 +59,9 @@ function FilterToolContent() {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    revokeCurrentUrl();
     const url = URL.createObjectURL(file);
+    objectUrlRef.current = url;
     const img = new Image();
     img.onload = () => {
       originalImageRef.current = img;
@@ -63,11 +76,14 @@ function FilterToolContent() {
     if (!canvas || !img) return;
 
     setIsProcessing(true);
-    
+
     // We use setTimeout to allow UI to show processing state if it takes long
     setTimeout(() => {
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      if (!ctx) return;
+      if (!ctx) {
+        setIsProcessing(false);
+        return;
+      }
 
       canvas.width = img.width;
       canvas.height = img.height;
@@ -178,8 +194,15 @@ function FilterToolContent() {
             <h3 className="font-bold text-sm text-gray-800 flex items-center gap-1.5">
                 <SlidersHorizontal className="w-4 h-4" /> Filters
             </h3>
-            <button onClick={() => setImageSrc(null)} className="text-xs text-red-600 hover:underline">
-                Clear
+            <button
+              onClick={() => {
+                revokeCurrentUrl();
+                originalImageRef.current = null;
+                setImageSrc(null);
+              }}
+              className="text-xs text-red-600 hover:underline"
+            >
+              Clear
             </button>
         </div>
         

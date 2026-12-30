@@ -2,8 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { ALL_TOOLS } from '@/data/tools';
-import { Search, Home, ArrowRight, Zap } from 'lucide-react';
+import { Home, ArrowRight, Zap } from 'lucide-react';
 
 const TOP_TOOLS = [
   { name: 'Compress Image', slug: 'compress-image', desc: 'Reduce file size quickly' },

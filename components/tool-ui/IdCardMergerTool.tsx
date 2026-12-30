@@ -620,7 +620,7 @@ export function IdCardMergerTool() {
           </style>
         </head>
         <body>
-          <img src="${result.previewImageUrl}" onload="window.print();setTimeout(()=>window.frameElement.remove(),500);" />
+          <img src="${result.previewImageUrl}" alt="Merged ID Card Print Sheet" onload="window.print();setTimeout(()=>window.frameElement.remove(),500);" />
         </body>
       </html>
     `);

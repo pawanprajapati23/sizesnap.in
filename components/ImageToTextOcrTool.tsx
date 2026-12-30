@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, Suspense } from 'react';
+import React, { useState, useRef, useEffect, Suspense } from 'react';
 import { Upload, Copy, Check, FileText, Settings2, RefreshCw } from 'lucide-react';
 
 function OcrToolContent() {
@@ -11,12 +11,26 @@ function OcrToolContent() {
   const [statusText, setStatusText] = useState('');
   const [language, setLanguage] = useState('eng');
   const [isCopied, setIsCopied] = useState(false);
-  
+  const objectUrlRef = useRef<string | null>(null);
+
+  const revokeCurrentUrl = () => {
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current);
+      objectUrlRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => revokeCurrentUrl();
+  }, []);
+
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    revokeCurrentUrl();
     const url = URL.createObjectURL(file);
+    objectUrlRef.current = url;
     setImageSrc(url);
     setText('');
     setProgress(0);
@@ -59,8 +73,23 @@ function OcrToolContent() {
     }
   };
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(text);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch {
+        // ignore
+      }
+      document.body.removeChild(ta);
+    }
     setIsCopied(true);
     setTimeout(() => setIsCopied(false), 2000);
   };
@@ -125,7 +154,14 @@ function OcrToolContent() {
                 {isProcessing ? 'Processing...' : 'Extract Text Now'}
             </button>
             
-            <button onClick={() => setImageSrc(null)} disabled={isProcessing} className="w-full mt-2 text-xs text-red-600 hover:underline disabled:opacity-50 text-center py-2">
+            <button
+              onClick={() => {
+                revokeCurrentUrl();
+                setImageSrc(null);
+              }}
+              disabled={isProcessing}
+              className="w-full mt-2 text-xs text-red-600 hover:underline disabled:opacity-50 text-center py-2"
+            >
                 Upload Different Image
             </button>
         </div>

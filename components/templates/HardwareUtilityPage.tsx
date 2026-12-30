@@ -55,11 +55,20 @@ export function buildUtilityMetadata(config: UtilitySeoConfig): Metadata {
       url: canonicalUrl,
       siteName: 'SizeSnap',
       type: 'website',
+      images: [
+        {
+          url: 'https://www.sizesnap.in/opengraph-image',
+          width: 1200,
+          height: 630,
+          alt: config.metaTitle,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: config.metaTitle,
       description: config.metaDescription,
+      images: ['https://www.sizesnap.in/twitter-image'],
     },
   };
 }
@@ -71,7 +80,9 @@ interface HardwareUtilityPageProps {
 
 export function HardwareUtilityPage({ config, children }: HardwareUtilityPageProps) {
   const canonicalUrl = `https://www.sizesnap.in/tools/${config.slug}`;
-  const relatedTools = ALL_TOOLS.filter((t) => config.relatedSlugs.includes(t.slug));
+  const relatedTools = ALL_TOOLS.filter(
+    (t) => t.status === 'production' && config.relatedSlugs.includes(t.slug)
+  );
 
   const jsonLd = {
     '@context': 'https://schema.org',

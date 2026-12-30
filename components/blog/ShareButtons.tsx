@@ -1,15 +1,33 @@
 'use client';
 
-import React from 'react';
-import { Twitter, Linkedin, Facebook, Link as LinkIcon } from 'lucide-react';
+import React, { useState } from 'react';
+import { Twitter, Linkedin, Facebook, Link as LinkIcon, Check } from 'lucide-react';
 
 export default function ShareButtons({ url, title, horizontal = false }: { url: string, title: string, horizontal?: boolean }) {
+  const [copied, setCopied] = useState(false);
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(url);
-    // Could add a toast here
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        setCopied(true);
+      } catch {
+        // ignore
+      }
+      document.body.removeChild(ta);
+    }
+    setTimeout(() => setCopied(false), 2000);
   };
 
   const containerClasses = horizontal
@@ -51,11 +69,12 @@ export default function ShareButtons({ url, title, horizontal = false }: { url: 
       </a>
 
       <button
+        type="button"
         onClick={handleCopy}
-        aria-label="Copy Link"
-        className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 hover:bg-gray-200 transition-all border border-gray-200 shadow-sm"
+        aria-label={copied ? 'Link copied' : 'Copy Link'}
+        className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 hover:bg-gray-200 transition-all border border-gray-200 shadow-sm cursor-pointer"
       >
-        <LinkIcon className="w-4 h-4" />
+        {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <LinkIcon className="w-4 h-4" />}
       </button>
     </div>
   );

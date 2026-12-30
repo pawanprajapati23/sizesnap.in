@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import crypto from 'crypto';
+import sanitizeHtml from 'sanitize-html';
 import { getResendClient, isResendConfigured, RESEND_FROM_EMAIL } from '@/lib/resend';
 import { saveEmailMessage } from '@/lib/firebase';
 
@@ -12,7 +14,13 @@ async function verifySvixSignature(req: NextRequest, rawBody: string, secret: st
   if (!Number.isFinite(tsNum) || Math.abs(Date.now() / 1000 - tsNum) > 300) return false;
 
   const keyBase64 = secret.startsWith('whsec_') ? secret.slice(6) : secret;
-  const keyBytes = Uint8Array.from(atob(keyBase64), (c) => c.charCodeAt(0));
+  let keyBytes: Uint8Array;
+  try {
+    keyBytes = Uint8Array.from(atob(keyBase64), (c) => c.charCodeAt(0));
+  } catch {
+    return false;
+  }
+
   const cryptoKey = await crypto.subtle.importKey(
     'raw',
     keyBytes,
@@ -23,27 +31,40 @@ async function verifySvixSignature(req: NextRequest, rawBody: string, secret: st
 
   const signedPayload = `${svixId}.${svixTimestamp}.${rawBody}`;
   const sigBuf = await crypto.subtle.sign('HMAC', cryptoKey, new TextEncoder().encode(signedPayload));
-  const expected = btoa(String.fromCharCode(...new Uint8Array(sigBuf)));
+  const expectedBuf = Buffer.from(btoa(String.fromCharCode(...new Uint8Array(sigBuf))), 'utf8');
 
   return svixSignature
     .split(' ')
     .map((part) => part.split(',')[1])
-    .filter(Boolean)
-    .some((candidate) => candidate === expected);
+    .filter((v): v is string => Boolean(v))
+    .some((candidate) => {
+      const candBuf = Buffer.from(candidate, 'utf8');
+      return candBuf.length === expectedBuf.length && crypto.timingSafeEqual(candBuf, expectedBuf);
+    });
 }
 
 export async function POST(req: NextRequest) {
   try {
     const rawBody = await req.text();
     const webhookSecret = process.env.RESEND_WEBHOOK_SECRET?.trim();
-    if (webhookSecret) {
-      const valid = await verifySvixSignature(req, rawBody, webhookSecret);
-      if (!valid) {
-        return NextResponse.json({ success: false, error: 'Invalid webhook signature' }, { status: 401 });
-      }
+    if (!webhookSecret) {
+      return NextResponse.json(
+        { success: false, error: 'Webhook verification secret is not configured.' },
+        { status: 503 }
+      );
     }
 
-    const body = JSON.parse(rawBody);
+    const valid = await verifySvixSignature(req, rawBody, webhookSecret);
+    if (!valid) {
+      return NextResponse.json({ success: false, error: 'Invalid webhook signature' }, { status: 401 });
+    }
+
+    let body: Record<string, any>;
+    try {
+      body = JSON.parse(rawBody);
+    } catch {
+      return NextResponse.json({ success: false, error: 'Invalid JSON payload' }, { status: 400 });
+    }
 
     const eventType = body?.type;
     const eventData = body?.data || {};
@@ -81,15 +102,28 @@ export async function POST(req: NextRequest) {
         }
       }
 
+      const sanitizedInboundHtml = fullEmailContent.html
+        ? sanitizeHtml(fullEmailContent.html, {
+            allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img']),
+            allowedAttributes: {
+              ...sanitizeHtml.defaults.allowedAttributes,
+              img: ['src', 'alt', 'width', 'height'],
+              a: ['href', 'name', 'target', 'rel'],
+            },
+            allowedSchemes: ['http', 'https', 'mailto'],
+            allowProtocolRelative: false,
+          })
+        : '';
+
       // Persist in Firebase Realtime Database
       await saveEmailMessage(
         {
           direction: 'inbound',
-          from: fullEmailContent.from,
+          from: String(fullEmailContent.from).slice(0, 320),
           to: fullEmailContent.to,
-          subject: fullEmailContent.subject,
-          text: fullEmailContent.text,
-          html: fullEmailContent.html,
+          subject: String(fullEmailContent.subject).slice(0, 500),
+          text: String(fullEmailContent.text || ''),
+          html: sanitizedInboundHtml,
           timestamp: Date.now(),
           messageId: fullEmailContent.message_id || emailId,
           folder: 'inbox',

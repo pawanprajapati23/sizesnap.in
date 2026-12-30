@@ -38,11 +38,16 @@ export async function POST(req: NextRequest) {
     if (isRateLimited(ip)) {
       return NextResponse.json(
         { success: false, error: 'Too many requests. Please wait a minute before creating more short links.' },
-        { status: 429 }
+        { status: 429, headers: { 'Retry-After': '60' } }
       );
     }
 
-    const body = await req.json();
+    let body: Record<string, unknown>;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json({ success: false, error: 'Invalid JSON request body.' }, { status: 400 });
+    }
     const rawUrl = typeof body?.url === 'string' ? body.url : '';
     const rawAlias = typeof body?.alias === 'string' ? body.alias.trim() : '';
 

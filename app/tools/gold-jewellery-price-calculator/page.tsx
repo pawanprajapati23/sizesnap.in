@@ -86,7 +86,7 @@ const CONFIG: UtilitySeoConfig = {
     'gst-invoice-generator',
     'fd-calculator',
     'sip-calculator',
-    'discount-calculator',
+    'income-tax-calculator',
     'rd-calculator',
   ],
 };

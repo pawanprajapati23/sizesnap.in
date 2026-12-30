@@ -61,6 +61,7 @@ export function MicTestTool() {
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const playbackAudioRef = useRef<HTMLAudioElement | null>(null);
+  const recordIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   /* ─── Enumerate Audio Devices ─── */
   const enumerateAudioDevices = useCallback(async () => {
@@ -257,9 +258,28 @@ export function MicTestTool() {
     }, 0);
     return () => {
       clearTimeout(timer);
+      if (recordIntervalRef.current) {
+        clearInterval(recordIntervalRef.current);
+        recordIntervalRef.current = null;
+      }
+      if (mediaRecorderRef.current && mediaRecorderRef.current.state === 'recording') {
+        try { mediaRecorderRef.current.stop(); } catch {}
+      }
+      if (playbackAudioRef.current) {
+        playbackAudioRef.current.pause();
+        playbackAudioRef.current = null;
+      }
       stopMicrophone();
     };
   }, [enumerateAudioDevices, stopMicrophone]);
+
+  useEffect(() => {
+    return () => {
+      if (recordedAudioUrl) {
+        URL.revokeObjectURL(recordedAudioUrl);
+      }
+    };
+  }, [recordedAudioUrl]);
 
   const handleDeviceChange = (newDeviceId: string) => {
     setSelectedDeviceId(newDeviceId);
@@ -305,10 +325,16 @@ export function MicTestTool() {
       setIsRecording(true);
       setRecordTimeLeft(5);
 
-      const interval = setInterval(() => {
+      if (recordIntervalRef.current) {
+        clearInterval(recordIntervalRef.current);
+      }
+      recordIntervalRef.current = setInterval(() => {
         setRecordTimeLeft((prev) => {
           if (prev <= 1) {
-            clearInterval(interval);
+            if (recordIntervalRef.current) {
+              clearInterval(recordIntervalRef.current);
+              recordIntervalRef.current = null;
+            }
             if (mediaRecorderRef.current && mediaRecorderRef.current.state === 'recording') {
               mediaRecorderRef.current.stop();
             }
@@ -521,16 +547,18 @@ export function MicTestTool() {
         <div className="bg-white p-4 sm:p-5 rounded-[6px] border border-gray-200 shadow-xs space-y-4">
           <div className="flex items-center gap-2 border-b border-gray-100 pb-2.5">
             <Settings2 className="h-4 w-4 text-[#414FA8]" />
-            <h4 className="text-xs font-bold text-gray-800 uppercase tracking-wider">
+            <h3 className="text-xs font-bold text-gray-800 uppercase tracking-wider">
               Microphone Device & Audio Specs
-            </h4>
+            </h3>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+            <label htmlFor="mic-device-select" className="block text-xs font-semibold text-gray-700 mb-1.5">
               Select Microphone
             </label>
             <select
+              id="mic-device-select"
+              aria-label="Select Microphone"
               value={selectedDeviceId}
               onChange={(e) => handleDeviceChange(e.target.value)}
               className="w-full text-xs font-medium bg-[#FAFAFC] border border-gray-200 rounded-[4px] p-2.5 text-gray-800 focus:outline-none focus:border-[#414FA8]"
@@ -576,9 +604,9 @@ export function MicTestTool() {
         <div className="bg-white p-4 sm:p-5 rounded-[6px] border border-gray-200 shadow-xs space-y-4">
           <div className="flex items-center gap-2 border-b border-gray-100 pb-2.5">
             <Activity className="h-4 w-4 text-[#414FA8]" />
-            <h4 className="text-xs font-bold text-gray-800 uppercase tracking-wider">
+            <h3 className="text-xs font-bold text-gray-800 uppercase tracking-wider">
               Microphone Health Diagnosis
-            </h4>
+            </h3>
           </div>
 
           {/* Dynamic Diagnosis Badge */}

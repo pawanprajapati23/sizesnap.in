@@ -27,19 +27,30 @@ const EXAM_RULES: ExamRule[] = [
   { name: 'NDA / NA (UPSC Defence)', minAge: 16.5, maxAgeGen: 19.5, obcRelax: 0, scstRelax: 0, pwbdRelax: 0, note: 'Unmarried 12th candidates' },
 ];
 
+function parseLocalYmd(str: string): { y: number; m: number; d: number; date: Date } | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str.trim());
+  if (!match) return null;
+  const y = Number(match[1]);
+  const m = Number(match[2]);
+  const d = Number(match[3]);
+  const date = new Date(y, m - 1, d);
+  if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) return null;
+  return { y, m: m - 1, d, date };
+}
+
 function computeExactAge(dobStr: string, cutoffStr: string) {
-  const dob = new Date(dobStr);
-  const cutoff = new Date(cutoffStr);
-  if (Number.isNaN(dob.getTime()) || Number.isNaN(cutoff.getTime()) || dob > cutoff) {
+  const dob = parseLocalYmd(dobStr);
+  const cutoff = parseLocalYmd(cutoffStr);
+  if (!dob || !cutoff || dob.date.getTime() > cutoff.date.getTime()) {
     return null;
   }
 
-  let years = cutoff.getFullYear() - dob.getFullYear();
-  let months = cutoff.getMonth() - dob.getMonth();
-  let days = cutoff.getDate() - dob.getDate();
+  let years = cutoff.y - dob.y;
+  let months = cutoff.m - dob.m;
+  let days = cutoff.d - dob.d;
 
   if (days < 0) {
-    const prevMonthLastDay = new Date(cutoff.getFullYear(), cutoff.getMonth(), 0).getDate();
+    const prevMonthLastDay = new Date(cutoff.y, cutoff.m, 0).getDate();
     days += prevMonthLastDay;
     months -= 1;
   }

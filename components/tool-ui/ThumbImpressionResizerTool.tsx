@@ -17,6 +17,7 @@ import {
   ZoomIn,
   Move,
   Check,
+  AlertCircle,
 } from 'lucide-react';
 import { formatBytes } from '@/lib/format-utils';
 import { padJpegBlob } from '@/lib/image-padding';
@@ -104,11 +105,20 @@ export function ThumbImpressionResizerTool() {
   const [enhanceInk, setEnhanceInk] = useState<boolean>(true);
   const [processing, setProcessing] = useState<boolean>(false);
   const [result, setResult] = useState<ProcessedThumbResult | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const lastActivityIdRef = useRef<string | null>(null);
 
   const activePreset = THUMB_PRESETS[examType];
+
+  useEffect(() => {
+    return () => {
+      if (result?.url) {
+        URL.revokeObjectURL(result.url);
+      }
+    };
+  }, [result]);
 
   const handleExamChange = (type: ExamType) => {
     setExamType(type);
@@ -118,13 +128,15 @@ export function ThumbImpressionResizerTool() {
       setCustomHeight(THUMB_PRESETS[type].height);
     }
     setResult(null);
+    setErrorMsg(null);
   };
 
   const handleFile = (file: File) => {
     if (!file.type.startsWith('image/')) {
-      alert('Please select a valid image file (JPG, PNG, JPEG, or WebP).');
+      setErrorMsg('Please select a valid image file (JPG, PNG, JPEG, or WebP).');
       return;
     }
+    setErrorMsg(null);
     setSelectedFile(file);
     const reader = new FileReader();
     reader.onload = (e) => {
@@ -153,8 +165,12 @@ export function ThumbImpressionResizerTool() {
         img.src = imageSrc;
       });
 
-      const targetW = examType === 'custom' ? customWidth : activePreset.width;
-      const targetH = examType === 'custom' ? customHeight : activePreset.height;
+      const targetW = examType === 'custom'
+        ? Math.max(50, Math.min(4000, Math.round(customWidth) || 240))
+        : activePreset.width;
+      const targetH = examType === 'custom'
+        ? Math.max(50, Math.min(4000, Math.round(customHeight) || 240))
+        : activePreset.height;
 
       const canvas = document.createElement('canvas');
       canvas.width = targetW;
@@ -372,6 +388,18 @@ export function ThumbImpressionResizerTool() {
         </p>
       </div>
 
+      {errorMsg && (
+        <div className="flex items-center justify-between gap-2 p-3 bg-red-50 border border-red-200 rounded text-xs text-red-700">
+          <span className="flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+            {errorMsg}
+          </span>
+          <button type="button" onClick={() => setErrorMsg(null)} className="font-bold hover:underline">
+            Dismiss
+          </button>
+        </div>
+      )}
+
       {/* 2. Upload Area or Workspace */}
       {!imageSrc ? (
         <div
@@ -511,8 +539,10 @@ export function ThumbImpressionResizerTool() {
                       </label>
                       <input
                         type="number"
+                        min={50}
+                        max={4000}
                         value={customWidth}
-                        onChange={(e) => setCustomWidth(Number(e.target.value))}
+                        onChange={(e) => setCustomWidth(Math.max(50, Math.min(4000, Number(e.target.value) || 240)))}
                         className="w-full p-2 text-xs border border-gray-300 rounded focus:border-[#414FA8] outline-none"
                       />
                     </div>
@@ -522,8 +552,10 @@ export function ThumbImpressionResizerTool() {
                       </label>
                       <input
                         type="number"
+                        min={50}
+                        max={4000}
                         value={customHeight}
-                        onChange={(e) => setCustomHeight(Number(e.target.value))}
+                        onChange={(e) => setCustomHeight(Math.max(50, Math.min(4000, Number(e.target.value) || 240)))}
                         className="w-full p-2 text-xs border border-gray-300 rounded focus:border-[#414FA8] outline-none"
                       />
                     </div>
@@ -604,7 +636,7 @@ export function ThumbImpressionResizerTool() {
               </button>
 
               <p className="text-[11px] text-gray-400 text-center">
-                SizeSnap guaranteed 0% rejection guarantee when stamped clearly on clean white paper.
+                Formatted for clean white-paper portal acceptance when stamped clearly.
               </p>
             </div>
           </div>

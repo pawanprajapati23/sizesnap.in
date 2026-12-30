@@ -23,7 +23,7 @@ export function CgpaCalculatorTool() {
   semesters.forEach(s => {
     const sg = parseFloat(s.sgpa);
     const cr = parseFloat(s.credits);
-    if (!isNaN(sg) && !isNaN(cr) && cr > 0) {
+    if (!isNaN(sg) && !isNaN(cr) && sg >= 0 && sg <= 10 && cr > 0) {
       totalCredits += cr;
       totalPoints += sg * cr;
     }
@@ -37,7 +37,7 @@ export function CgpaCalculatorTool() {
       <div className="bg-white p-6 rounded border border-gray-200 shadow-sm flex flex-col gap-6">
         <div className="flex items-center justify-between border-b pb-2">
           <h3 className="font-bold text-gray-800">Semester SGPA Inputs</h3>
-          <button onClick={addSemester} className="text-sm font-medium text-[#414FA8] flex items-center gap-1 hover:underline">
+          <button type="button" onClick={addSemester} className="text-sm font-medium text-[#414FA8] flex items-center gap-1 hover:underline">
             <Plus className="w-4 h-4" /> Add Semester
           </button>
         </div>
@@ -46,7 +46,7 @@ export function CgpaCalculatorTool() {
           {semesters.map((sem, idx) => (
             <div key={idx} className="flex flex-col sm:flex-row gap-4 items-end bg-gray-50 p-4 rounded border border-gray-100 relative">
               {semesters.length > 1 && (
-                <button onClick={() => removeSemester(idx)} className="absolute top-2 right-2 text-gray-400 hover:text-red-500">
+                <button type="button" aria-label={`Remove semester ${idx + 1}`} onClick={() => removeSemester(idx)} className="absolute top-2 right-2 text-gray-400 hover:text-red-500">
                   <Trash2 className="w-4 h-4" />
                 </button>
               )}

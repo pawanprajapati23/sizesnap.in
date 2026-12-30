@@ -26,7 +26,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
   { id: 'student-tools', title: 'Student Tools', description: 'Academic calculators, CGPA, attendance, and study tools' },
   { id: 'ecommerce', title: 'E-commerce Tools', description: 'Shipping label print formatters and product image tools for sellers' },
   { id: 'calculator', title: 'Finance & Calculators', description: 'Income Tax, SIP, EMI, GST, FD, PPF, and age calculators' },
-  { id: 'developer', title: 'Device & Hardware Tools', description: 'Speed test, UPI QR, speaker cleaner, sensor tests, and browser utilities' },
+  { id: 'developer', title: 'Device & Hardware Tools', description: 'UPI QR, Wi-Fi QR, speaker cleaner, sensor tests, and browser utilities' },
 ];
 
 export interface SidebarLink {

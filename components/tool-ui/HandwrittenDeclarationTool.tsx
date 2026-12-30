@@ -109,9 +109,22 @@ export function HandwrittenDeclarationTool() {
   const [processing, setProcessing] = useState<boolean>(false);
   const [result, setResult] = useState<ProcessedDeclarationResult | null>(null);
   const [copiedText, setCopiedText] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const lastActivityIdRef = useRef<string | null>(null);
+  const resultUrlRef = useRef<string | null>(null);
+
+  const revokeResultUrl = useCallback(() => {
+    if (resultUrlRef.current) {
+      URL.revokeObjectURL(resultUrlRef.current);
+      resultUrlRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => revokeResultUrl();
+  }, [revokeResultUrl]);
 
   const activePreset = DECLARATION_PRESETS[examType];
 
@@ -122,6 +135,7 @@ export function HandwrittenDeclarationTool() {
       setCustomWidth(DECLARATION_PRESETS[type].width);
       setCustomHeight(DECLARATION_PRESETS[type].height);
     }
+    revokeResultUrl();
     setResult(null);
   };
 
@@ -129,22 +143,34 @@ export function HandwrittenDeclarationTool() {
     try {
       await navigator.clipboard.writeText(OFFICIAL_DECLARATION_TEXT);
       setCopiedText(true);
-      setTimeout(() => setCopiedText(false), 2500);
     } catch {
-      // Fallback
-      setCopiedText(true);
-      setTimeout(() => setCopiedText(false), 2500);
+      const ta = document.createElement('textarea');
+      ta.value = OFFICIAL_DECLARATION_TEXT;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        setCopiedText(true);
+      } catch {
+        // ignore
+      }
+      document.body.removeChild(ta);
     }
+    setTimeout(() => setCopiedText(false), 2500);
   };
 
   const handleFile = (file: File) => {
     if (!file.type.startsWith('image/')) {
-      alert('Please select a valid image file (JPG, PNG, JPEG, or WebP).');
+      setErrorMsg('Please select a valid image file (JPG, PNG, JPEG, or WebP).');
       return;
     }
+    setErrorMsg(null);
     setSelectedFile(file);
     const reader = new FileReader();
     reader.onload = (e) => {
+      revokeResultUrl();
       setImageSrc(e.target?.result as string);
       setResult(null);
       setZoom(100);
@@ -173,8 +199,8 @@ export function HandwrittenDeclarationTool() {
         img.src = imageSrc;
       });
 
-      const targetW = examType === 'custom' ? customWidth : activePreset.width;
-      const targetH = examType === 'custom' ? customHeight : activePreset.height;
+      const targetW = examType === 'custom' ? Math.max(50, Math.min(4000, Number(customWidth) || 800)) : activePreset.width;
+      const targetH = examType === 'custom' ? Math.max(50, Math.min(4000, Number(customHeight) || 400)) : activePreset.height;
 
       const canvas = document.createElement('canvas');
       canvas.width = targetW;
@@ -271,7 +297,9 @@ export function HandwrittenDeclarationTool() {
         bestBlob = await padJpegBlob(bestBlob, targetBytes);
       }
 
+      revokeResultUrl();
       const url = URL.createObjectURL(bestBlob);
+      resultUrlRef.current = url;
       const filename = `ibps_handwritten_declaration_${targetW}x${targetH}.jpg`;
 
       const isWithin =
@@ -316,6 +344,7 @@ export function HandwrittenDeclarationTool() {
     panY,
     enhancePaper,
     selectedFile,
+    revokeResultUrl,
   ]);
 
   // Auto re-process when settings change
@@ -341,9 +370,11 @@ export function HandwrittenDeclarationTool() {
   };
 
   const handleReset = () => {
+    revokeResultUrl();
     setSelectedFile(null);
     setImageSrc(null);
     setResult(null);
+    setErrorMsg(null);
     setZoom(100);
     setPanX(0);
     setPanY(0);
@@ -354,6 +385,12 @@ export function HandwrittenDeclarationTool() {
 
   return (
     <div className="space-y-6">
+      {errorMsg && (
+        <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded">
+          <AlertTriangle className="w-4 h-4 shrink-0" />
+          <span>{errorMsg}</span>
+        </div>
+      )}
       {/* 1. Exam Type Selector Tabs */}
       <div className="bg-[#F8F9FE] p-2 rounded border border-gray-200">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -594,8 +631,10 @@ export function HandwrittenDeclarationTool() {
                       </label>
                       <input
                         type="number"
+                        min={50}
+                        max={4000}
                         value={customWidth}
-                        onChange={(e) => setCustomWidth(Number(e.target.value))}
+                        onChange={(e) => setCustomWidth(Math.max(50, Math.min(4000, Number(e.target.value) || 50)))}
                         className="w-full p-2 text-xs border border-gray-300 rounded focus:border-[#414FA8] outline-none"
                       />
                     </div>
@@ -605,8 +644,10 @@ export function HandwrittenDeclarationTool() {
                       </label>
                       <input
                         type="number"
+                        min={50}
+                        max={4000}
                         value={customHeight}
-                        onChange={(e) => setCustomHeight(Number(e.target.value))}
+                        onChange={(e) => setCustomHeight(Math.max(50, Math.min(4000, Number(e.target.value) || 50)))}
                         className="w-full p-2 text-xs border border-gray-300 rounded focus:border-[#414FA8] outline-none"
                       />
                     </div>

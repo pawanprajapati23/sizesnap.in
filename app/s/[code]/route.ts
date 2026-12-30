@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getShortLink, incrementShortLinkClicks } from '@/lib/url-shortener';
+import { getShortLink, incrementShortLinkClicks, isSafeRedirectTarget } from '@/lib/url-shortener';
 
 export async function GET(
   req: NextRequest,
@@ -8,7 +8,7 @@ export async function GET(
   const { code } = await context.params;
   const record = await getShortLink(code);
 
-  if (!record || !record.url) {
+  if (!record || !record.url || !isSafeRedirectTarget(record.url)) {
     return NextResponse.redirect(new URL('/tools/url-shortener?notfound=1', req.url), {
       status: 302,
       headers: {

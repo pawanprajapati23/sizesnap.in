@@ -62,6 +62,7 @@ export default function AboutPage() {
                 src="/pawan.jpeg" 
                 alt="Pawan Prajapati" 
                 fill
+                referrerPolicy="no-referrer"
                 className="object-cover"
               />
             </div>

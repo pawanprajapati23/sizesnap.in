@@ -11,15 +11,25 @@ export function Navbar() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
-  // Close dropdown on outside click
+  // Close dropdown and mobile drawer on outside click or Escape key
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
         setActiveDropdown(null);
       }
     }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setActiveDropdown(null);
+        setMobileMenuOpen(false);
+      }
+    }
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   // Prevent background scrolling when mobile menu is open
@@ -60,7 +70,9 @@ export function Navbar() {
               alt="SizeSnap Logo"
               width={32}
               height={32}
-              priority className="h-full w-full object-contain group-hover:scale-105 transition-transform"
+              referrerPolicy="no-referrer"
+              priority
+              className="h-full w-full object-contain group-hover:scale-105 transition-transform"
             />
           </div>
           <span className="text-[21px] font-extrabold tracking-tight text-gray-900 select-none">
@@ -105,7 +117,7 @@ export function Navbar() {
                 >
                   <span>{menu.label}</span>
                   {menu.label === 'Govt Exams' && (
-                    <span className="text-[10px] font-bold bg-amber-400 text-amber-950 px-1.5 py-0.5 rounded-full leading-tight">
+                    <span className="text-[10px] font-bold bg-amber-400 text-amber-950 px-1.5 py-0.5 rounded-sm leading-tight">
                       NEW
                     </span>
                   )}
@@ -165,15 +177,24 @@ export function Navbar() {
 
       {/* Mobile Drawer / Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[64px] bottom-0 z-40 bg-black/50 backdrop-blur-xs transition-opacity">
-          <div className="flex flex-col h-full bg-[#FAFAFA] border-t border-gray-200 shadow-2xl overflow-y-auto max-w-sm ml-auto sm:max-w-md w-full">
+        <div
+          className="lg:hidden fixed inset-x-0 top-[64px] bottom-0 z-40 bg-black/50 backdrop-blur-xs transition-opacity"
+          onClick={() => setMobileMenuOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+        >
+          <div
+            className="flex flex-col h-full bg-[#FAFAFA] border-t border-gray-200 shadow-2xl overflow-y-auto max-w-sm ml-auto sm:max-w-md w-full"
+            onClick={(e) => e.stopPropagation()}
+          >
             {/* Clean Mobile Header Banner - Removed the duplicate X button */}
             <div className="px-5 py-3.5 bg-white border-b border-gray-200 flex items-center justify-between">
               <div>
                 <p className="font-bold text-sm text-gray-900">Quick Navigation</p>
                 <p className="text-xs text-gray-500">Tap any tool to open immediately</p>
               </div>
-              <span className="text-[11px] font-semibold text-[#414FA8] bg-[#EEF1FB] px-2 py-0.5 rounded-full">
+              <span className="text-[11px] font-semibold text-[#414FA8] bg-[#EEF1FB] px-2 py-0.5 rounded-sm">
                 All Tools Free
               </span>
             </div>

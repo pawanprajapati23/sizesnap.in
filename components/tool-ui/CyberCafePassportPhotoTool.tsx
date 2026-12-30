@@ -622,7 +622,7 @@ export function CyberCafePassportPhotoTool() {
             </style>
           </head>
           <body>
-            <img src="${dataUrl}" onload="setTimeout(() => { window.print(); }, 150);" />
+            <img src="${dataUrl}" alt="Passport Photo Print Sheet" onload="setTimeout(() => { window.print(); }, 150);" />
           </body>
         </html>
       `);

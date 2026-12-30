@@ -110,7 +110,7 @@ const CONFIG: UtilitySeoConfig = {
     'lumpsum-calculator',
     'home-loan-emi-calculator',
     'salary-in-hand-calculator',
-    'simple-interest-calculator',
+    'rd-calculator',
   ],
 };
 

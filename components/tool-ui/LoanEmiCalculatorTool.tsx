@@ -44,9 +44,11 @@ export function LoanEmiCalculatorTool() {
   };
 
   const result = useMemo(() => {
-    const principal = Math.max(0, assetPrice - downPayment);
-    const months = Math.max(1, Math.round(tenureYears * 12));
-    const monthlyRate = interestRate / 12 / 100;
+    const safePrice = Math.max(0, Number(assetPrice) || 0);
+    const safeDown = Math.max(0, Number(downPayment) || 0);
+    const principal = Math.max(0, safePrice - safeDown);
+    const months = Math.max(1, Math.min(600, Math.round((Number(tenureYears) || 1) * 12)));
+    const monthlyRate = Math.max(0, Number(interestRate) || 0) / 12 / 100;
 
     let emi = 0;
     if (principal === 0) {
@@ -55,7 +57,7 @@ export function LoanEmiCalculatorTool() {
       emi = principal / months;
     } else {
       const factor = Math.pow(1 + monthlyRate, months);
-      emi = (principal * monthlyRate * factor) / (factor - 1);
+      emi = Number.isFinite(factor) ? (principal * monthlyRate * factor) / (factor - 1) : principal * monthlyRate;
     }
 
     const totalPayment = emi * months;

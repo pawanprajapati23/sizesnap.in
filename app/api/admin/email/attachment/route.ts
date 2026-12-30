@@ -85,7 +85,10 @@ export async function GET(req: NextRequest) {
     try {
       const upstreamRes = await fetch(downloadUrl);
       if (!upstreamRes.ok) {
-        return NextResponse.redirect(downloadUrl);
+        return NextResponse.json(
+          { success: false, error: `Upstream attachment server returned ${upstreamRes.status}` },
+          { status: 502 }
+        );
       }
 
       const buffer = await upstreamRes.arrayBuffer();
@@ -110,8 +113,11 @@ export async function GET(req: NextRequest) {
         headers,
       });
     } catch (streamErr) {
-      console.warn('Error streaming attachment, redirecting to CDN URL:', streamErr);
-      return NextResponse.redirect(downloadUrl);
+      console.error('Error streaming attachment:', streamErr);
+      return NextResponse.json(
+        { success: false, error: 'Failed to stream attachment safely' },
+        { status: 502 }
+      );
     }
   } catch (error: any) {
     console.error('Attachment route error:', error);

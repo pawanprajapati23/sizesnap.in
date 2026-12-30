@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import Image from 'next/image';
 import JSZip from 'jszip';
 import {
   Upload,
   Download,
   Trash2,
   CheckCircle2,
+  AlertCircle,
   RefreshCw,
   FileCheck,
   ShieldCheck,
@@ -109,6 +109,7 @@ export function PanCardResizerTool() {
 
   const [comboProcessing, setComboProcessing] = useState(false);
   const [isZipping, setIsZipping] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const comboPhotoInputRef = useRef<HTMLInputElement>(null);
@@ -116,6 +117,24 @@ export function PanCardResizerTool() {
   const lastActivityIdRef = useRef<string | null>(null);
 
   const activeSpec = PORTAL_SPECS[portal];
+
+  useEffect(() => {
+    return () => {
+      if (result?.url) URL.revokeObjectURL(result.url);
+    };
+  }, [result]);
+
+  useEffect(() => {
+    return () => {
+      if (comboPhotoResult?.url) URL.revokeObjectURL(comboPhotoResult.url);
+    };
+  }, [comboPhotoResult]);
+
+  useEffect(() => {
+    return () => {
+      if (comboSigResult?.url) URL.revokeObjectURL(comboSigResult.url);
+    };
+  }, [comboSigResult]);
 
   // Helper to resize single image on canvas
   const renderResizedBlob = async (
@@ -335,9 +354,10 @@ export function PanCardResizerTool() {
   // Single file handlers
   const handleSingleFile = (file: File) => {
     if (!file.type.startsWith('image/')) {
-      alert('Please select an image file (JPG, PNG, WebP).');
+      setErrorMsg('Please select a valid image file (JPG, PNG, WebP).');
       return;
     }
+    setErrorMsg(null);
     setSelectedFile(file);
     const reader = new FileReader();
     reader.onload = (e) => {
@@ -349,6 +369,11 @@ export function PanCardResizerTool() {
 
   // Combo file handlers
   const handleComboPhoto = (file: File) => {
+    if (!file.type.startsWith('image/')) {
+      setErrorMsg('Please select a valid image file for Photo (JPG, PNG, WebP).');
+      return;
+    }
+    setErrorMsg(null);
     setComboPhotoFile(file);
     const reader = new FileReader();
     reader.onload = (e) => setComboPhotoSrc(e.target?.result as string);
@@ -356,6 +381,11 @@ export function PanCardResizerTool() {
   };
 
   const handleComboSig = (file: File) => {
+    if (!file.type.startsWith('image/')) {
+      setErrorMsg('Please select a valid image file for Signature (JPG, PNG, WebP).');
+      return;
+    }
+    setErrorMsg(null);
     setComboSigFile(file);
     const reader = new FileReader();
     reader.onload = (e) => setComboSigSrc(e.target?.result as string);
@@ -403,9 +433,11 @@ export function PanCardResizerTool() {
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(zipUrl), 1000);
       trackDownload('pan-card-photo-resizer', lastActivityIdRef.current || undefined);
     } catch (err) {
       console.error('ZIP generation error:', err);
+      setErrorMsg('Failed to generate ZIP bundle. Please download files individually.');
     } finally {
       setIsZipping(false);
     }
@@ -491,6 +523,18 @@ export function PanCardResizerTool() {
       </div>
 
       <div className="p-4 sm:p-6 space-y-5">
+        {errorMsg && (
+          <div className="p-3 rounded-[4px] bg-red-50 border border-red-200 flex items-center justify-between gap-2 text-xs text-red-700">
+            <span className="flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+              {errorMsg}
+            </span>
+            <button type="button" onClick={() => setErrorMsg(null)} className="font-bold hover:underline">
+              Dismiss
+            </button>
+          </div>
+        )}
+
         {/* Active Portal Rules Banner */}
         <div className="p-3 rounded-[4px] bg-[#EEF1FB]/60 border border-[#414FA8]/20 flex items-start gap-2.5 text-xs text-gray-700">
           <Info className="w-4 h-4 text-[#414FA8] shrink-0 mt-0.5" />
@@ -498,7 +542,7 @@ export function PanCardResizerTool() {
             <span className="font-bold text-gray-900">
               {activeSpec.label} Rules Applied:
             </span>
-            <span className="ml-1">{activeSpec.description}. Guaranteed 100% portal pass.</span>
+            <span className="ml-1">{activeSpec.description}.</span>
           </div>
         </div>
 
@@ -538,12 +582,12 @@ export function PanCardResizerTool() {
                   <div className="flex flex-col items-center justify-center space-y-2 py-2">
                     <div className="w-[140px] h-[140px] border border-gray-300 rounded bg-white overflow-hidden shadow-xs relative flex items-center justify-center">
                       {comboPhotoResult ? (
-                        <Image
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
                           src={comboPhotoResult.url}
                           alt="PAN Photo Preview"
                           width={213}
                           height={213}
-                          unoptimized
                           className="object-contain max-h-full max-w-full"
                         />
                       ) : (
@@ -602,12 +646,12 @@ export function PanCardResizerTool() {
                   <div className="flex flex-col items-center justify-center space-y-2 py-2">
                     <div className="w-[180px] h-[90px] border border-gray-300 rounded bg-white overflow-hidden shadow-xs relative flex items-center justify-center">
                       {comboSigResult ? (
-                        <Image
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
                           src={comboSigResult.url}
                           alt="PAN Signature Preview"
                           width={activeSpec.sigW}
                           height={activeSpec.sigH}
-                          unoptimized
                           className="object-contain max-h-full max-w-full"
                         />
                       ) : (
@@ -730,12 +774,12 @@ export function PanCardResizerTool() {
                           height: mode === 'photo' ? 180 : 130,
                         }}
                       >
-                        <Image
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
                           src={result.url}
                           alt="PAN Preview"
                           width={result.width}
                           height={result.height}
-                          unoptimized
                           className="object-contain max-h-full max-w-full"
                         />
                       </div>

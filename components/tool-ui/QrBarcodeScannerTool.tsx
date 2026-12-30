@@ -150,6 +150,14 @@ export function QrBarcodeScannerTool() {
     };
   }, [stopCamera]);
 
+  useEffect(() => {
+    return () => {
+      if (imagePreviewUrl) {
+        URL.revokeObjectURL(imagePreviewUrl);
+      }
+    };
+  }, [imagePreviewUrl]);
+
   const recordScan = useCallback((rawValue: string, format: string) => {
     const clean = rawValue.trim();
     if (!clean) return;
@@ -334,6 +342,10 @@ export function QrBarcodeScannerTool() {
   };
 
   const handleImageUpload = async (file: File) => {
+    if (!file.type.startsWith('image/')) {
+      setErrorMsg('Please upload a valid image file (JPG, PNG, WebP).');
+      return;
+    }
     setErrorMsg(null);
     const readerUrl = URL.createObjectURL(file);
     setImagePreviewUrl(readerUrl);
@@ -341,10 +353,7 @@ export function QrBarcodeScannerTool() {
     const img = new Image();
     img.onload = async () => {
       const canvas = canvasRef.current;
-      if (!canvas) {
-        URL.revokeObjectURL(readerUrl);
-        return;
-      }
+      if (!canvas) return;
       const maxDim = 1400;
       const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
       canvas.width = Math.round(img.width * scale);
@@ -374,7 +383,20 @@ export function QrBarcodeScannerTool() {
       setCopiedId(id);
       window.setTimeout(() => setCopiedId(null), 1800);
     } catch {
-      // Clipboard blocked
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        setCopiedId(id);
+        window.setTimeout(() => setCopiedId(null), 1800);
+      } catch {
+        // Clipboard blocked
+      }
     }
   };
 

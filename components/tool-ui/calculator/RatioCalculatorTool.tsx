@@ -20,7 +20,7 @@ export function RatioCalculatorTool() {
   const [b, setB] = useState<number | ''>('');
 
   let result = '';
-  if (a !== '' && b !== '' && Number(a) === Math.floor(Number(a)) && Number(b) === Math.floor(Number(b))) {
+  if (a !== '' && b !== '' && Number.isSafeInteger(Number(a)) && Number.isSafeInteger(Number(b))) {
     const numA = Number(a);
     const numB = Number(b);
     if (numA === 0 && numB === 0) {
@@ -30,7 +30,9 @@ export function RatioCalculatorTool() {
       result = `${numA / divisor} : ${numB / divisor}`;
     }
   } else if (a !== '' && b !== '') {
-    result = 'Decimals not simplified'; // basic simplification works best on integers
+    result = Number.isFinite(Number(a)) && Number.isFinite(Number(b))
+      ? 'Enter whole numbers up to 15 digits'
+      : 'Invalid number';
   }
 
   return (

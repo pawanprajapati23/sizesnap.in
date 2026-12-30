@@ -106,7 +106,7 @@ const CONFIG: UtilitySeoConfig = {
     'ppf-calculator',
     'home-loan-emi-calculator',
     'salary-in-hand-calculator',
-    'compound-interest-calculator',
+    'swp-calculator',
   ],
 };
 

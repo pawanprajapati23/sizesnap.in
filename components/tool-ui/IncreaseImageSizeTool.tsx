@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Upload, Download, RefreshCw, Maximize, FileImage, Settings2 } from 'lucide-react';
 
 function formatBytes(bytes: number, decimals = 2) {
@@ -24,22 +24,48 @@ export function IncreaseImageSizeTool() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const originalImageRef = useRef<HTMLImageElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const imageUrlRef = useRef<string | null>(null);
+  const resultUrlRef = useRef<string | null>(null);
+
+  const revokeImageUrl = () => {
+    if (imageUrlRef.current) {
+      URL.revokeObjectURL(imageUrlRef.current);
+      imageUrlRef.current = null;
+    }
+  };
+
+  const revokeResultUrl = () => {
+    if (resultUrlRef.current) {
+      URL.revokeObjectURL(resultUrlRef.current);
+      resultUrlRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      revokeImageUrl();
+      revokeResultUrl();
+    };
+  }, []);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     if (!file.type.startsWith('image/')) {
-        setErrorMsg('Please upload a valid image file (JPG, PNG).');
-        return;
+      setErrorMsg('Please upload a valid image file (JPG, PNG).');
+      return;
     }
 
+    revokeImageUrl();
+    revokeResultUrl();
     setOriginalFile(file);
     setErrorMsg(null);
     setResultUrl(null);
     setResultSize(0);
 
     const url = URL.createObjectURL(file);
+    imageUrlRef.current = url;
     const img = new Image();
     img.onload = () => {
       originalImageRef.current = img;
@@ -53,11 +79,17 @@ export function IncreaseImageSizeTool() {
     const img = originalImageRef.current;
     if (!canvas || !img || !originalFile || !targetKB) return;
 
-    const targetBytes = Number(targetKB) * 1024;
-    
+    const numericKb = Number(targetKB);
+    if (!Number.isFinite(numericKb) || numericKb <= 0 || numericKb > 51200) {
+      setErrorMsg('Please enter a valid target size between 1 KB and 51,200 KB (50 MB).');
+      return;
+    }
+
+    const targetBytes = numericKb * 1024;
+
     if (originalFile.size >= targetBytes) {
-        setErrorMsg(`Your image is already ${formatBytes(originalFile.size)}. Please enter a target size greater than the original size.`);
-        return;
+      setErrorMsg(`Your image is already ${formatBytes(originalFile.size)}. Please enter a target size greater than the original size.`);
+      return;
     }
 
     setErrorMsg(null);
@@ -128,7 +160,9 @@ export function IncreaseImageSizeTool() {
         }
 
         if (bestBlob) {
+            revokeResultUrl();
             const url = URL.createObjectURL(bestBlob);
+            resultUrlRef.current = url;
             setResultUrl(url);
             setResultSize(bestBlob.size);
         }
@@ -144,6 +178,7 @@ export function IncreaseImageSizeTool() {
     a.download = `sizesnap_increased_${targetKB}kb.jpg`;
     document.body.appendChild(a);
     a.click();
+    document.body.removeChild(a);
   };
 
   return (
@@ -222,7 +257,18 @@ export function IncreaseImageSizeTool() {
                     {isProcessing ? 'Upscaling Image...' : `Increase Size to ${targetKB} KB`}
                 </button>
 
-                <button onClick={() => { setImageSrc(null); setResultUrl(null); setErrorMsg(null); }} className="w-full text-xs text-red-600 hover:underline py-1">
+                <button
+                  onClick={() => {
+                    revokeImageUrl();
+                    revokeResultUrl();
+                    originalImageRef.current = null;
+                    setOriginalFile(null);
+                    setImageSrc(null);
+                    setResultUrl(null);
+                    setErrorMsg(null);
+                  }}
+                  className="w-full text-xs text-red-600 hover:underline py-1"
+                >
                     Upload Different Image
                 </button>
             </div>

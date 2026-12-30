@@ -56,12 +56,12 @@ export const metadata: Metadata = {
 };
 
 const RELATED_SLUGS = [
-  'slug-generator',
-  'meta-tag-generator',
-  'canonical-url-generator',
-  'url-encoder',
-  'url-decoder',
+  'qr-barcode-scanner',
+  'wifi-qr-generator',
+  'upi-qr-generator',
   'speedometer',
+  'image-to-pdf',
+  'reduce-image-size-in-kb',
 ];
 
 const FAQS = [
@@ -88,7 +88,9 @@ const FAQS = [
 ];
 
 export default function UrlShortenerPage() {
-  const relatedTools = ALL_TOOLS.filter((t) => RELATED_SLUGS.includes(t.slug));
+  const relatedTools = ALL_TOOLS.filter(
+    (t) => t.status === 'production' && RELATED_SLUGS.includes(t.slug)
+  );
 
   const graphSchema = {
     '@context': 'https://schema.org',

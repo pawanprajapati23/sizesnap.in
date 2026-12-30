@@ -66,11 +66,11 @@ export function AdsterraBanner300x250({ className = '' }: { className?: string }
       className={`w-full flex flex-col items-center justify-center ${className}`}
       aria-label="Advertisement"
     >
-      <div className="bg-white border border-gray-200/90 rounded-[6px] px-3 pt-2 pb-3 shadow-2xs flex flex-col items-center">
+      <div className="bg-white border border-gray-200/90 rounded-[6px] px-1.5 sm:px-3 pt-2 pb-3 shadow-2xs flex flex-col items-center max-w-full overflow-hidden">
         <span className="text-[10px] font-medium uppercase tracking-widest text-gray-400 mb-1.5 leading-none select-none">
           Advertisement
         </span>
-        <div className="w-[300px] h-[250px] bg-gray-50/70 rounded-[4px] overflow-hidden flex items-center justify-center">
+        <div className="w-[300px] max-w-full h-[250px] bg-gray-50/70 rounded-[4px] overflow-hidden flex items-center justify-center">
           {shouldLoad && (
             <iframe
               key={pathname}
@@ -81,7 +81,7 @@ export function AdsterraBanner300x250({ className = '' }: { className?: string }
               scrolling="no"
               frameBorder={0}
               loading="lazy"
-              className="w-[300px] h-[250px] border-0 block"
+              className="w-[300px] max-w-full h-[250px] border-0 block"
             />
           )}
         </div>

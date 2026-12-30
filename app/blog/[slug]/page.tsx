@@ -88,11 +88,27 @@ export default async function ArticlePage({ params }: Props) {
     allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'iframe']),
     allowedAttributes: {
       ...sanitizeHtml.defaults.allowedAttributes,
-      '*': ['class', 'id', 'style'],
-      'img': ['src', 'alt', 'width', 'height'],
-      'iframe': ['src', 'width', 'height', 'allow', 'allowfullscreen', 'frameborder'],
-      'a': ['href', 'name', 'target', 'rel']
-    }
+      '*': ['class', 'id'],
+      img: ['src', 'alt', 'width', 'height', 'loading'],
+      iframe: ['src', 'width', 'height', 'allow', 'allowfullscreen', 'frameborder', 'title'],
+      a: ['href', 'name', 'target', 'rel'],
+    },
+    allowedSchemes: ['http', 'https', 'mailto'],
+    allowProtocolRelative: false,
+    allowedIframeHostnames: ['www.youtube.com', 'youtube.com', 'youtu.be', 'player.vimeo.com'],
+    transformTags: {
+      a: (tagName, attribs) => {
+        const href = attribs.href || '';
+        const isExternal = /^https?:\/\//i.test(href) && !href.includes('sizesnap.in');
+        return {
+          tagName,
+          attribs: {
+            ...attribs,
+            ...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {}),
+          },
+        };
+      },
+    },
   });
 
   const isBase64 = (str?: string) => str?.startsWith('data:');

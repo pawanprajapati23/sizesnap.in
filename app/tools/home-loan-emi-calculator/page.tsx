@@ -105,7 +105,7 @@ const CONFIG: UtilitySeoConfig = {
     },
   ],
   relatedSlugs: [
-    'emi-calculator',
+    'loan-emi-calculator',
     'salary-in-hand-calculator',
     'sip-calculator',
     'fd-calculator',

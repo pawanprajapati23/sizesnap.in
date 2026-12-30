@@ -43,21 +43,33 @@ export function generateShortCode(length = 6): string {
 }
 
 function isPrivateOrLocalHost(hostname: string): boolean {
-  const host = hostname.toLowerCase();
+  const host = hostname.toLowerCase().replace(/^\[|\]$/g, '');
   if (
     host === 'localhost' ||
-    host === '127.0.0.1' ||
-    host === '0.0.0.0' ||
-    host === '[::1]' ||
+    host.endsWith('.localhost') ||
     host === '::1' ||
+    host === '::' ||
+    host === '0.0.0.0' ||
     host.endsWith('.local') ||
-    host.endsWith('.internal')
+    host.endsWith('.internal') ||
+    host.endsWith('.arpa')
   ) {
     return true;
   }
 
-  // Block private IPv4 ranges
-  if (/^10\./.test(host) || /^192\.168\./.test(host) || /^169\.254\./.test(host)) {
+  // Block octal/hex dotted IP tricks (e.g. 0177.0.0.1, 0x7f.0.0.1)
+  if (/^(0[0-7]+|0x[0-9a-f]+)\./i.test(host)) {
+    return true;
+  }
+
+  // Block private, loopback, link-local, and CGNAT IPv4 ranges
+  if (
+    /^127\./.test(host) ||
+    /^0\./.test(host) ||
+    /^10\./.test(host) ||
+    /^192\.168\./.test(host) ||
+    /^169\.254\./.test(host)
+  ) {
     return true;
   }
   const match172 = host.match(/^172\.(\d+)\./);
@@ -65,8 +77,35 @@ function isPrivateOrLocalHost(hostname: string): boolean {
     const second = Number(match172[1]);
     if (second >= 16 && second <= 31) return true;
   }
+  const match100 = host.match(/^100\.(\d+)\./);
+  if (match100) {
+    const second = Number(match100[1]);
+    if (second >= 64 && second <= 127) return true;
+  }
+
+  // Block IPv6 private/ULA (fc00::/7), link-local (fe80::/10), and IPv4-mapped IPv6
+  if (
+    /^f[cd][0-9a-f]{2}:/i.test(host) ||
+    /^fe[89ab][0-9a-f]:/i.test(host) ||
+    host.startsWith('::ffff:')
+  ) {
+    return true;
+  }
 
   return false;
+}
+
+export function isSafeRedirectTarget(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+    if (parsed.username || parsed.password) return false;
+    if (!parsed.hostname || !parsed.hostname.includes('.')) return false;
+    if (isPrivateOrLocalHost(parsed.hostname)) return false;
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function validateAndNormalizeUrl(rawInput: string): { valid: true; url: string } | { valid: false; error: string } {
@@ -99,6 +138,10 @@ export function validateAndNormalizeUrl(rawInput: string): { valid: true; url: s
 
   if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
     return { valid: false, error: 'Only http:// and https:// URLs are supported.' };
+  }
+
+  if (parsed.username || parsed.password) {
+    return { valid: false, error: 'URLs containing embedded credentials are not allowed.' };
   }
 
   if (!parsed.hostname || !parsed.hostname.includes('.')) {
